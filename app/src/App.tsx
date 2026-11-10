@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { FORMATIONS, type Formation, type Pokemon, type SlotRole, type TrainerMoment } from './types/game'
-import { ALL_TRAINERS, getOpponentForRound } from './data/trainerRegistry'
+import { getOpponentForRound } from './data/trainerRegistry'
+import { loadPlayableTrainers } from './data/trainerRepository'
 import { simulateDuel, calculateTypeRedundancyPenalty, type DuelResult } from './engine/battle'
 import { chooseOpponentTrio } from './engine/ai'
 import { createDraftCandidate, isRosterSlotAlreadyInTeam } from './engine/draft'
@@ -24,7 +25,14 @@ interface MatchData {
   won: boolean
 }
 
+function randomItem<T>(items: T[]): T {
+  return items[Math.floor(Math.random() * items.length)]
+}
+
 export function App() {
+  const [trainers, setTrainers] = useState<TrainerMoment[]>([])
+  const [isCatalogLoading, setIsCatalogLoading] = useState(true)
+  const [catalogError, setCatalogError] = useState<string | null>(null)
   const [phase, setPhase] = useState<GamePhase>('formation')
   const [selectedFormation, setSelectedFormation] = useState<Formation>(FORMATIONS[0])
   const [battleMode, setBattleMode] = useState<BattleMode>('x1')
@@ -36,7 +44,7 @@ export function App() {
   const [momentRerolls, setMomentRerolls] = useState(2)
   
   // Estado do Draft
-  const [currentTrainer, setCurrentTrainer] = useState<TrainerMoment>(ALL_TRAINERS[0])
+  const [currentTrainer, setCurrentTrainer] = useState<TrainerMoment | null>(null)
   const [selectedPokemonToPlace, setSelectedPokemonToPlace] = useState<Pokemon | null>(null)
 
   // Tooltip Flutuante para Habilidades
@@ -53,8 +61,35 @@ export function App() {
   const [playerBattleSelection, setPlayerBattleSelection] = useState<number[]>([])
   const [currentDuelStep, setCurrentDuelStep] = useState<number>(0)
 
+  const reloadCatalog = useCallback(async () => {
+    try {
+      const remoteTrainers = await loadPlayableTrainers()
+      setTrainers(remoteTrainers)
+      setCurrentTrainer(remoteTrainers[0])
+    } catch (error) {
+      setTrainers([])
+      setCurrentTrainer(null)
+      setCatalogError(error instanceof Error ? error.message : 'Falha desconhecida ao carregar o catálogo.')
+    } finally {
+      setIsCatalogLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    // Sincroniza uma fonte externa; as atualizações ocorrem após a resposta assíncrona.
+    // oxlint-disable-next-line react/set-state-in-effect
+    void reloadCatalog()
+  }, [reloadCatalog])
+
+  const retryCatalog = () => {
+    setIsCatalogLoading(true)
+    setCatalogError(null)
+    void reloadCatalog()
+  }
+
   // Iniciar Nova Run
   const startNewRun = (formation: Formation) => {
+    if (trainers.length === 0) return
     setSelectedFormation(formation)
     setTeam([null, null, null, null, null, null])
     setTrainerRerolls(2)
@@ -66,29 +101,32 @@ export function App() {
 
   // Sortear Treinador
   const rollNewTrainer = () => {
-    const random = ALL_TRAINERS[Math.floor(Math.random() * ALL_TRAINERS.length)]
+    if (trainers.length === 0) return
+    const random = randomItem(trainers)
     setCurrentTrainer(random)
     setSelectedPokemonToPlace(null)
   }
 
   // Disponibilidade de Reroll (Só habilita se houver alternativa real no banco)
-  const availableOtherTrainers = ALL_TRAINERS.filter(t => t.id !== currentTrainer.id)
-  const availableOtherMomentsOfSameTrainer = ALL_TRAINERS.filter(
-    t => t.trainerName === currentTrainer.trainerName && t.id !== currentTrainer.id
-  )
+  const availableOtherTrainers = currentTrainer
+    ? trainers.filter(t => t.id !== currentTrainer.id)
+    : []
+  const availableOtherMomentsOfSameTrainer = currentTrainer
+    ? trainers.filter(t => t.trainerName === currentTrainer.trainerName && t.id !== currentTrainer.id)
+    : []
 
   const canRerollTrainer = trainerRerolls > 0 && availableOtherTrainers.length > 0
   const canRerollMoment = momentRerolls > 0 && availableOtherMomentsOfSameTrainer.length > 0
 
   const handleTrainerReroll = () => {
-    if (!canRerollTrainer) return
+    if (!currentTrainer || !canRerollTrainer) return
     setTrainerRerolls(prev => prev - 1)
-    setCurrentTrainer(availableOtherTrainers[Math.floor(Math.random() * availableOtherTrainers.length)])
+    setCurrentTrainer(randomItem(availableOtherTrainers))
     setSelectedPokemonToPlace(null)
   }
 
   const handleMomentReroll = () => {
-    if (!canRerollMoment) return
+    if (!currentTrainer || !canRerollMoment) return
     setMomentRerolls(prev => prev - 1)
     setCurrentTrainer(availableOtherMomentsOfSameTrainer[0])
     setSelectedPokemonToPlace(null)
@@ -134,6 +172,8 @@ export function App() {
 
   // Inicializar Campanha escalonada por dificuldade oficial do 7a0
   const initCampaign = (finalTeam: Pokemon[]) => {
+    if (trainers.length === 0) return
+
     const roundNames = [
       '1ª Batalha - Fase de Grupos',
       '2ª Batalha - Fase de Grupos',
@@ -149,7 +189,7 @@ export function App() {
       const slotsCount: 3 | 6 = isFinal ? 6 : 3
       
       // Oponente sorteado pela força da fase (campeões na semi/final!)
-      const oppTrainer = getOpponentForRound(idx)
+      const oppTrainer = getOpponentForRound(idx, trainers)
 
       const oppChosenIndices = isFinal 
         ? [0, 1, 2, 3, 4, 5] 
@@ -425,6 +465,38 @@ export function App() {
     a.download = `pokemon_7a0_log_${Date.now()}.json`
     a.click()
     URL.revokeObjectURL(url)
+  }
+
+  if (isCatalogLoading) {
+    return (
+      <main className="min-h-screen bg-[#EDE8D0] flex items-center justify-center p-6">
+        <section className="max-w-md w-full rounded-2xl border border-[#D8D2B4] bg-[#F7F4E9] p-8 text-center shadow-lg">
+          <RefreshCw className="w-8 h-8 mx-auto mb-4 text-[#E24E34] animate-spin" />
+          <h1 className="text-xl font-black">Carregando catálogo remoto</h1>
+          <p className="mt-2 text-sm text-[#736E58]">Buscando treinadores e elencos no Supabase.</p>
+        </section>
+      </main>
+    )
+  }
+
+  if (catalogError || !currentTrainer) {
+    return (
+      <main className="min-h-screen bg-[#EDE8D0] flex items-center justify-center p-6">
+        <section className="max-w-lg w-full rounded-2xl border border-red-200 bg-[#F7F4E9] p-8 text-center shadow-lg">
+          <ShieldAlert className="w-9 h-9 mx-auto mb-4 text-[#E24E34]" />
+          <h1 className="text-xl font-black">Catálogo indisponível</h1>
+          <p className="mt-2 text-sm text-[#736E58]">{catalogError ?? 'Nenhum treinador foi retornado pelo banco.'}</p>
+          <button
+            type="button"
+            onClick={retryCatalog}
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#111111] px-4 py-2 text-sm font-bold text-white"
+          >
+            <RefreshCw className="w-4 h-4" />
+            Tentar novamente
+          </button>
+        </section>
+      </main>
+    )
   }
 
   const filledTeam = team.filter((p): p is Pokemon => p !== null)

@@ -1,8 +1,12 @@
-import { FORMATIONS, type Pokemon, type SlotRole } from '../types/game.ts'
-import { ALL_TRAINERS, getOpponentForRound } from '../data/trainerRegistry.ts'
-import { simulateDuel, calculateTypeRedundancyPenalty } from './battle.ts'
-import { chooseOpponentTrio } from './ai.ts'
-import { createDraftCandidate, isRosterSlotAlreadyInTeam } from './draft.ts'
+import { FORMATIONS, type Pokemon, type SlotRole } from '../../app/src/types/game.ts'
+import { getOpponentForRound } from '../../app/src/data/trainerRegistry.ts'
+import { simulateDuel, calculateTypeRedundancyPenalty } from '../../app/src/engine/battle.ts'
+import { chooseOpponentTrio } from '../../app/src/engine/ai.ts'
+import { createDraftCandidate, isRosterSlotAlreadyInTeam } from '../../app/src/engine/draft.ts'
+import { POKEMON_DATASET } from '../database/seed/trainers.ts'
+import { EXPANDED_TRAINER_ROSTER } from '../database/seed/expandedTrainers.ts'
+
+const ALL_TRAINERS = [...POKEMON_DATASET, ...EXPANDED_TRAINER_ROSTER]
 
 interface CampaignRunLog {
   runId: number
@@ -108,7 +112,7 @@ export function runSingleCampaign(
   }
 
   for (let r = 0; r < 7; r++) {
-    const oppTrainer = getOpponentForRound(r)
+    const oppTrainer = getOpponentForRound(r, ALL_TRAINERS)
     const oppTeam = oppTrainer.roster
     const slotsCount = r === 6 ? 6 : 3
 

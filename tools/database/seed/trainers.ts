@@ -1,4 +1,4 @@
-import type { TrainerMoment } from '../types/game'
+import type { TrainerMoment } from '../../../app/src/types/game.ts'
 
 export const POKEMON_DATASET: TrainerMoment[] = [
   {

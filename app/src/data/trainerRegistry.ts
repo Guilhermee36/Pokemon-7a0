@@ -1,30 +1,22 @@
 import { type TrainerMoment } from '../types/game.ts'
-import { POKEMON_DATASET as BASE_TRAINERS } from './trainers.ts'
-import { EXPANDED_TRAINER_ROSTER } from './expandedTrainers.ts'
-
-// Junção de todos os treinadores catalogados
-export const ALL_TRAINERS: TrainerMoment[] = [
-  ...BASE_TRAINERS,
-  ...EXPANDED_TRAINER_ROSTER
-]
 
 export function getRosterAverageRating(trainer: TrainerMoment): number {
   return trainer.roster.reduce((sum, pokemon) => sum + pokemon.rating, 0) / trainer.roster.length
 }
 
-export function getOpponentPoolForRound(roundIndex: number): TrainerMoment[] {
+export function getOpponentPoolForRound(roundIndex: number, trainers: TrainerMoment[]): TrainerMoment[] {
   if (roundIndex <= 2) {
-    return ALL_TRAINERS.filter(trainer => getRosterAverageRating(trainer) <= 82)
+    return trainers.filter(trainer => getRosterAverageRating(trainer) <= 82)
   }
 
   if (roundIndex <= 4) {
-    return ALL_TRAINERS.filter(trainer => {
+    return trainers.filter(trainer => {
       const average = getRosterAverageRating(trainer)
       return average > 82 && average < 90.5 && trainer.roster.length >= 4
     })
   }
 
-  return ALL_TRAINERS.filter(
+  return trainers.filter(
     trainer => trainer.roster.length === 6 && getRosterAverageRating(trainer) >= 90.5
   )
 }
@@ -35,10 +27,12 @@ export function getOpponentPoolForRound(roundIndex: number): TrainerMoment[] {
  * - Rodadas 4 e 5 (Oitavas e Quartas): Treinadores intermediários (Giovanni, Volkner, etc.).
  * - Rodadas 6 e 7 (Semifinal e Final): Apenas lendas, campeões e monstros sagrados com 6 Pokémon (Leon, Cynthia, Red, Steven, Lance, Blue).
  */
-export function getOpponentForRound(roundIndex: number): TrainerMoment {
-  const pool = getOpponentPoolForRound(roundIndex)
+export function getOpponentForRound(roundIndex: number, trainers: TrainerMoment[]): TrainerMoment {
+  if (trainers.length === 0) throw new Error('Nenhum treinador disponível para a campanha.')
+
+  const pool = getOpponentPoolForRound(roundIndex, trainers)
 
   // Proteção para o cadastro continuar jogável durante futuras edições.
-  const candidates = pool.length > 0 ? pool : ALL_TRAINERS
+  const candidates = pool.length > 0 ? pool : trainers
   return candidates[Math.floor(Math.random() * candidates.length)]
 }

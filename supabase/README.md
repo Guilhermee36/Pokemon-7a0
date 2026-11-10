@@ -9,11 +9,24 @@ no navegador ou salva no repositório.
 
 ## Modelo inicial
 
-- `trainer_candidates`: uma linha por treinador, obra e momento.
-- `trainer_pokemon`: até seis vagas independentes por candidato, permitindo
-  espécies repetidas sem confundir a identidade de cada vaga.
+- `trainer_candidates`: uma linha por treinador, obra e momento; registros com
+  `status = approved` e `game_id` entram no jogo.
+- `trainer_pokemon`: até seis vagas independentes por candidato, com atributos
+  de batalha e identidade por slot. Espécies repetidas continuam independentes.
 
-A migração em `migrations/` habilita RLS, leitura pública e escrita somente
-para usuários autenticados. Ela ainda precisa ser aplicada ao projeto Supabase
-antes de importar a planilha.
+A migração em `migrations/` habilita RLS e leitura pública. Escritas pelo
+navegador permanecem bloqueadas; alterações administrativas devem passar por
+migrações, seed ou ambiente servidor com `service_role`.
+
+## Atualização e verificação
+
+```powershell
+cd app
+npm run db:seed:generate
+npm run db:verify
+```
+
+O seed é gerado a partir da planilha inspecionada e do catálogo jogável
+preservado em `tools/database/seed/`. O aplicativo não importa esses arquivos:
+em execução, treinadores e elencos são carregados exclusivamente do Supabase.
 

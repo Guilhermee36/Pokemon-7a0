@@ -32,7 +32,8 @@ Leia `docs/design/AUDITORIA_PROJETO.md` antes de ampliar o banco. Hoje o catálo
 
 ## Banco remoto
 
-O cliente Supabase está preparado em `app/src/lib/supabase.ts`. As credenciais
-locais ficam em `app/.env.local`, ignorado pelo Git. O esquema inicial em
-`supabase/migrations/` separa os candidatos das vagas de Pokémon e permite
-espécies repetidas em slots diferentes.
+O cliente Supabase está em `app/src/lib/supabase.ts`. As credenciais locais
+ficam em `app/.env.local`, ignorado pelo Git. O aplicativo busca treinadores
+aprovados e seus elencos no banco, sem importar catálogos locais no bundle.
+O esquema em `supabase/migrations/` separa candidatos das vagas de Pokémon e
+permite espécies repetidas em slots diferentes.
