@@ -1,0 +1,265 @@
+Sistema de Times por Treinador e Momento
+Esquema de design para geração de equipes via RNG — pools, treinadores lógicos, fanservice, pós-jogo e Torre de Batalha
+1. Conceito central
+O sistema é construído em cima de uma relação N:N entre duas entidades principais:
+Momento — um contexto específico do jogo (região, área, liga, pós-jogo, evento de Torre de Batalha, etc.).
+Treinador — uma identidade de oponente, que pode ser genérica ("lógica") ou nomeada ("fanservice").
+Cada Momento comporta vários Treinadores únicos possíveis, e cada Treinador pode aparecer em vários Momentos únicos ao longo do jogo. O cruzamento (Treinador × Momento) é o que define qual Pool de Pokémon o RNG usa para montar o time daquela instância de batalha — o mesmo treinador em dois momentos diferentes pode sortear de duas pools completamente distintas.
+Esse desenho segue precedentes já estabelecidos na própria franquia: treinadores nomeados que trocam de time inteiro por região (ex. protagonistas do anime), o mesmo treinador com times oficialmente diferentes dependendo da versão/contexto (ex. superchefões pós-jogo), e mecanismos de jogo que já implementam sorteio de time a partir de uma pool mestra (Fábrica de Batalha) ou troca de time condicionada ao progresso do jogador (sistema de revanches).
+2. Modelo conceitual (entidades)
+Cinco entidades cobrem o esquema: Treinador, Momento, a tabela associativa Treinador×Momento, Pool e PoolEntry (item individual dentro de uma pool).
+2.1 Treinador
+Campo
+Tipo
+Descrição
+id
+int (PK)
+Identificador único do treinador.
+nome
+string
+Nome de exibição. Pode ser genérico ("Treinador Ás") ou próprio (fanservice).
+tipo
+enum
+LOGICO | NOMEADO | HIBRIDO — ver seção 3.
+arquetipo
+string
+Classe/tema do treinador (Ás, Líder de Ginásio, Rival, Elite, NPC de Rota, etc.).
+tags_afinidade
+string[]
+Tipo dominante, tema e/ou região natal — usados para filtrar entradas de pool compatíveis.
+ancora_especie
+string | null
+Espécie fixa que sempre ocupa 1 slot do time deste treinador, independente do momento (opcional).
+tam_time_min / tam_time_max
+int
+Faixa de tamanho de equipe permitida para este treinador.
+
+2.2 Momento
+Campo
+Tipo
+Descrição
+id
+int (PK)
+Identificador único do momento.
+nome
+string
+Nome de exibição (ex. "Rota 3 — Bioma Floresta", "Liga Regional — Semifinal").
+tipo
+enum
+REGIAO_AREA | LIGA_TORNEIO | POS_JOGO | TORRE_FABRICA | EVENTO_FANSERVICE.
+faixa_nivel
+int, int
+Nível mínimo e máximo esperado para os Pokémon sorteados neste momento.
+tags_contexto
+string[]
+Tipo(s) dominante(s) da área, tema do evento, etc.
+flag_pos_jogo
+bool
+Indica se este momento só é acessível após a progressão principal.
+
+2.3 Treinador × Momento (tabela associativa)
+Campo
+Tipo
+Descrição
+treinador_id
+FK
+Referência ao Treinador.
+momento_id
+FK
+Referência ao Momento.
+pool_id
+FK
+Pool específica usada neste cruzamento (pode ser exclusiva do par ou compartilhada).
+estado_forte_disponivel
+bool
+Se este cruzamento pode acessar a sub-pool "forte" (ver seção 5).
+fixo
+bool
+Se true, ignora o RNG e usa sempre a mesma composição (uso típico em Eventos Fanservice).
+
+2.4 Pool
+Campo
+Tipo
+Descrição
+id
+int (PK)
+Identificador único da pool.
+escopo
+enum
+EXCLUSIVA (vinculada a um único par Treinador×Momento) | COMPARTILHADA (reutilizada por vários treinadores lógicos de um mesmo arquétipo/momento).
+entradas
+PoolEntry[]
+Lista de espécies candidatas — ver 2.5.
+
+2.5 PoolEntry
+Campo
+Tipo
+Descrição
+pool_id
+FK
+Pool à qual esta entrada pertence.
+especie
+string
+Espécie candidata a entrar no time.
+peso
+int
+Peso relativo de sorteio dentro da pool (maior = mais provável).
+nivel_min / nivel_max
+int
+Faixa de nível específica desta entrada (pode ser mais estreita que a do Momento).
+somente_estado_forte
+bool
+Se true, só entra no sorteio quando o cruzamento estiver em estado "forte".
+
+3. Tipos de treinador
+3.1 Treinadores lógicos (genéricos)
+Representam um arquétipo reutilizável ("Treinador Ás", "Pescador", "Ginasta de Elite") sem identidade fixa. São o volume principal do jogo.
+Pool grande — dezenas de espécies candidatas, filtradas por tema/tipo do arquétipo e do momento.
+Sorteio quase inteiramente aleatório dentro das restrições de tag; baixa curadoria manual.
+O mesmo arquétipo pode existir em vários Momentos com pools diferentes — o "Treinador Ás" da região inicial e o da região final usam pools distintas, adaptadas ao contexto.
+Normalmente sem ancora_especie fixa (ou âncora de baixo peso, apenas estatística).
+Mecanicamente equivalem ao Battle Factory/Noland: o time é regenerado a cada instância de batalha, sem persistência.
+3.2 Treinadores nomeados / fanservice
+Personagens com identidade fixa e reconhecível — o equivalente a NPCs "canônicos".
+Pool pequena e curada manualmente, geralmente com 1 ancora_especie obrigatória ocupando sempre 1 slot.
+Podem ter vários Momentos únicos ao longo da progressão (aparição inicial, retorno fortalecido no pós-jogo, evento especial de Torre de Batalha).
+Cada Momento consome uma Pool diferente, mais restrita — o time muda de fato entre aparições, mas o núcleo "âncora" se mantém, reforçando a identidade do personagem.
+O campo fixo da tabela Treinador×Momento pode ser usado para "congelar" um Momento específico (recriação de uma composição icônica, sem RNG).
+3.3 Treinadores híbridos
+Nomeados, porém com pool mais aberta que a de um fanservice puro — permitem variação real entre instâncias da mesma batalha (uso típico em rivais e revanches), sem abrir mão de uma âncora que preserve a identidade do personagem.
+4. Tipos de momento
+4.1 Região / Área
+Vinculado a um bioma ou rota específica. A pool tende a refletir a fauna dominante local (tags_contexto = tipo do bioma) e o nível de progressão daquele trecho do mapa.
+4.2 Liga / Torneio
+Fases eliminatórias com pool mais forte — reflete os "times finais" dos treinadores daquele momento, com peso maior para evoluções completas.
+4.3 Pós-jogo
+Desbloqueado após a conclusão da progressão principal. Dá acesso a pools de nível mais alto, com maior peso para evoluções finais, formas raras e — se o design permitir — lendários/míticos em pools específicas. Tecnicamente, é o campo flag_pos_jogo = true controlando o acesso.
+4.4 Torre / Fábrica de Batalha
+Usa uma pool COMPARTILHADA e ampla entre múltiplos treinadores lógicos sem identidade fixa. O sorteio ocorre a cada instância de batalha — sem persistência de time entre partidas — reproduzindo o mecanismo real do Noland/Battle Factory, inclusive podendo ser a mesma pool mestra usada para as opções de aluguel do próprio jogador.
+4.5 Evento fanservice
+Momento fixo e raro, ligado a um Treinador nomeado específico. A pool é extremamente restrita — em muitos casos fixo = true na tabela associativa, ou seja, sem RNG — usada para recriar ou homenagear uma composição icônica específica.
+5. Mecânica de "estado forte" (baseada no VS Seeker)
+Diferente do sistema original dos jogos — que evolui o time do treinador em até quatro revanches progressivas —, aqui o VS Seeker é usado apenas como gatilho binário: ele decide se o RNG sorteia da sub-pool padrão ou da sub-pool forte de um cruzamento Treinador×Momento. Não existem versões numeradas (1, 2, 3...); existem só dois estados.
+Estado padrão — sorteio usa todas as PoolEntry do cruzamento, exceto as marcadas somente_estado_forte = true.
+Estado forte — desbloqueado quando uma condição global de progresso é satisfeita (ex. número de badges, conclusão do Hall da Fama, ou avanço do jogador para o pós-jogo). Nesse estado, o sorteio passa a incluir também as PoolEntry marcadas somente_estado_forte = true, que tipicamente têm pesos maiores para evoluções finais, níveis mais altos e — quando aplicável — espécies mais raras.
+Na prática, o "estado forte" é resolvido no momento do sorteio: o sistema consulta o progresso do jogador, decide se o cruzamento está elegível, e só então filtra as PoolEntry disponíveis antes de aplicar os pesos. Isso mantém o VS Seeker fiel ao seu papel original (indicador de que o treinador está pronto para mostrar sua versão mais forte) sem herdar a complexidade de múltiplos tiers sequenciais.
+6. Algoritmo de sorteio (RNG)
+Pseudocódigo do processo executado para montar o time de uma instância de batalha:
+Recebe (treinador_id, momento_id, progresso_jogador).
+Busca o registro Treinador×Momento correspondente → obtém pool_id, estado_forte_disponivel e fixo.
+Se fixo = true → retorna a composição fixa cadastrada para este cruzamento (sem RNG) e encerra.
+Resolve estado ∈ {padrão, forte}, cruzando estado_forte_disponivel com progresso_jogador.
+Filtra as PoolEntry da pool: remove as marcadas somente_estado_forte quando estado = padrão; aplica filtros de tags_afinidade do treinador e tags_contexto do momento.
+Se o treinador tiver ancora_especie, reserva 1 slot fixo para essa espécie e remove candidatas duplicadas da lista filtrada.
+Sorteia os slots restantes (tam_time − 1, ou tam_time se não houver âncora) sem repetição de espécie, usando os pesos das PoolEntry como probabilidade relativa.
+Para cada espécie sorteada, define o nível dentro do intervalo nivel_min–nivel_max daquela entrada (ou do momento, se a entrada não especificar).
+Retorna o time montado.
+sortear_time(treinador_id, momento_id, progresso_jogador):
+  vinculo = buscar_treinador_momento(treinador_id, momento_id)
+  se vinculo.fixo: retornar vinculo.composicao_fixa
+  estado = 'forte' se (vinculo.estado_forte_disponivel and elegivel(progresso_jogador)) senao 'padrao'
+  candidatas = filtrar(pool(vinculo.pool_id), estado, tags(treinador, momento))
+  time = []
+  se treinador.ancora_especie: time.append(treinador.ancora_especie); remover(candidatas, ancora)
+  enquanto len(time) < tam_time_sorteado(treinador):
+      especie = sorteio_ponderado(candidatas, peso)
+      time.append(especie); remover(candidatas, especie)
+  retornar [definir_nivel(e, momento) para e em time]
+
+7. Exemplos com nomes do universo Pokémon
+Os exemplos abaixo usam nomes e times reais levantados na pesquisa anterior, pra mostrar o esquema já preenchido com dados existentes no cânone. Servem como referência de formato/escala — o próprio treinador pode ser adaptado ou reskinado pro seu jogo.
+7.1 Um treinador, vários momentos únicos — Ash Ketchum (fanservice)
+ancora_especie = Pikachu, presente em todos os momentos abaixo. Cada linha é uma Pool EXCLUSIVA — praticamente sem sobreposição de espécies entre um momento e outro.
+Treinador: Ash Ketchum — âncora: Pikachu
+Momento
+Pool (demais integrantes, além do Pikachu)
+Kanto / Liga Índigo + Ilhas Laranja
+Butterfree, Pidgeot, Bulbasaur, Charizard, Squirtle, Kingler, Primeape, Muk, Tauros (x30), Lapras, Snorlax
+Liga Johto
+Heracross, Bayleef, Quilava, Totodile, Noctowl, Donphan
+Liga Hoenn / Fábrica de Batalha
+Swellow, Sceptile, Corphish, Torkoal, Glalie
+Liga Sinnoh
+Staraptor, Torterra, Infernape, Buizel, Gliscor, Gible
+Liga Unova
+Boldore, Krookodile, Leavanny, Oshawott, Palpitoad, Pignite, Scraggy, Snivy, Unfezant
+Liga Kalos
+Greninja, Talonflame, Hawlucha, Noivern, Goodra
+Liga Alola
+Melmetal, Naganadel, Incineroar, Lycanroc, Rowlet
+Jornadas (era Galar) / Copa Mundial de Coroação
+Dragonite, Gengar, Lucario, Sirfetch'd, Dracovish
+
+7.2 Mesmo treinador, momentos = versões diferentes — Red (híbrido)
+Red ilustra bem o cruzamento com estado_forte_disponivel: mesmo treinador nomeado, times oficialmente diferentes dependendo do momento/versão em que ele aparece.
+Treinador: Red
+Momento
+Pool / diferença registrada
+Mt. Silver — Gold/Silver/Crystal (original)
+Inclui Espeon (espécie exclusiva desta versão)
+Mt. Silver — remake HeartGold/SoulSilver
+Espeon substituído por Lapras; estado forte (time mais alto de nível)
+Battle Tree — Sun/Moon/Ultra Sun/Ultra Moon
+Chefão ao lado de Blue; estado forte
+Pokémon Let's Go, Pikachu!/Eevee!
+Único inicial é Venusaur; treinador de nível mais alto do jogo
+Pokémon Origins (anime)
+Começa com Charmander, seguindo o jogo original
+
+É o exemplo mais próximo da mecânica de "estado forte" da seção 5: mesmo id de treinador, pools diferentes por momento, com uma sub-pool mais forte reservada pra remakes/pós-jogo.
+7.3 Momento mecânico — Fábrica de Batalha (Noland)
+Noland é o precedente oficial mais próximo de RNG puro: seu time é sorteado de uma lista mestra de Pokémon de aluguel a cada batalha — o mesmo pool do qual o jogador também sorteia as opções de aluguel dele.
+Treinador: Noland — Momento: Fábrica de Batalha
+Campo
+Tipo
+Descrição
+pool.escopo
+COMPARTILHADA
+Mesma lista mestra usada pelo jogador para montar o time de aluguel.
+sorteio
+por instância
+Refeito a cada batalha, sem persistência de time entre partidas.
+ancora_especie
+nenhuma
+Sem espécie fixa — reforça o caráter 100% aleatório do momento.
+
+7.4 Um momento, vários treinadores únicos
+O mesmo momento pode hospedar múltiplos treinadores independentes, cada um com sua própria pool. Ex.: o momento "Liga Kalos" teve, entre outros, Ash Ketchum (pool detalhada em 7.1) e Gary Oak/Blue como treinador à parte — este último também acumula e troca Pokémon pelas regiões conforme a jornada avança, só que com uma pool própria, independente da do Ash.
+8. Treinadores candidatos ao jogo (maior potencial de variedade)
+Da pesquisa feita, esses são os nomes com volume de dados documentado suficiente pra sustentar um bom número de momentos únicos e/ou uma pool ampla desde o início — cada um cobre um tipo de treinador diferente do esquema.
+
+Treinador
+Tipo sugerido
+Por que tem boa variedade
+Melhor uso no esquema
+Ash Ketchum
+Fanservice
+8 momentos únicos documentados (Kanto+Ilhas Laranja, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Jornadas), pools praticamente sem sobreposição e âncora natural (Pikachu).
+"Um treinador, muitos momentos únicos" — o caso mais rico do levantamento.
+Red
+Híbrido
+5 momentos/versões com diferenças reais registradas: Mt. Silver (GSC), Mt. Silver remake (HGSS, Espeon→Lapras), Battle Tree, Let's Go (só Venusaur), Pokémon Origins (Charmander).
+Ilustra a mecânica de "estado forte" entre versão original e remake/pós-jogo.
+Gary Oak / Blue
+Fanservice / Híbrido
+Acompanha as mesmas regiões do Ash, acumulando e trocando Pokémon pela jornada — variação documentada de forma mais geral.
+"Par" do Ash no mesmo Momento — dois treinadores únicos convivendo na mesma Liga.
+Noland (Fábrica de Batalha)
+Lógico
+Sem momentos regionais — 1 contexto fixo com pool mestra ampla, sorteada por instância de batalha, igual à pool de aluguel do jogador.
+RNG puro / Torre de Batalha, sem curadoria manual de roster.
+Frontier Brains (Geração IV)
+Híbrido
+3 dos 5 têm time fixo, mas o primeiro Pokémon mandado a campo é sorteado entre os três.
+Referência de randomização parcial — nem tudo precisa ser 100% fixo ou 100% aleatório.
+Treinadores de revanche (classe VS Seeker)
+Lógico (classe ampla)
+Categoria inteira do jogo já nasce com time que muda em até 4 estágios, ligados a marcos de progresso do jogador.
+Maior volume possível: a classe inteira de NPCs comuns reaproveita o mecanismo de "estado forte" da seção 5.
+
+Ash e Red cobrem os dois extremos do esquema (fanservice puro com muitos momentos vs. híbrido com poucos momentos mas diferenças oficiais bem marcadas); Noland e a classe de revanche cobrem o lado "lógico"/mecânico, que é o que dá volume e variedade em escala pro jogo sem exigir curadoria manual em cada treinador.
+9. Notas de implementação
+O campo tags_afinidade do Treinador e tags_contexto do Momento devem usar o mesmo vocabulário controlado (lista fixa de tipos/temas), para permitir filtro direto no passo 5 do algoritmo.
+Pools COMPARTILHADAS reduzem trabalho de curadoria (usadas por vários treinadores lógicos), enquanto pools EXCLUSIVAS são o investimento de design reservado para treinadores fanservice e momentos de maior peso narrativo.
+A condição de elegível(progresso_jogador) para o estado forte pode ser tão simples quanto uma flag global ("pós-jogo desbloqueado") ou tão granular quanto um contador por região — a estrutura do esquema suporta os dois sem mudança de schema.
+Vale registrar, junto de cada Pool, uma seed determinística por (treinador_id, momento_id, run_id) se for desejável reproduzir o mesmo sorteio em replays ou testes automatizados.

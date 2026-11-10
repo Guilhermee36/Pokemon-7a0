@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #EDE8D0;
+    color: #1A1A1A;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+  }
+}
+
+/* Scrollbar estilizada estilo retrô/7a0 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #E2DCBF;
+}
+::-webkit-scrollbar-thumb {
+  background: #B8B090;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #948C70;
+}

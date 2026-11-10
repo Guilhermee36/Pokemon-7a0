@@ -1,0 +1,112 @@
+DEFINIDO — 1.1 Conceito central
+A versão inicial deve preservar o básico, funcional e simples do 7a0, mantendo seu loop e sua estrutura como referência principal. Sempre que houver dúvida entre uma solução mais complexa e uma solução simples já validada pelo 7a0, o MVP deve priorizar a alternativa mais simples e próxima do original.
+Isso não significa copiar literalmente as regras do futebol. O universo Pokémon possui lógicas, propostas e necessidades próprias; portanto, adaptações serão feitas quando forem necessárias para que o sistema faça sentido nesse contexto. Mecânicas mais profundas ou expansões específicas de Pokémon devem ser adicionadas posteriormente, depois que o núcleo funcional estiver validado. 
+DEFINIDO — 1.2 Conceito central
+O jogo deve manter um tom competitivo e estatístico, próximo do 7a0, preservando a mesma base de leitura por números, desempenho, comparação e resultado.
+A UX e o front-end também devem partir de uma estrutura visual semelhante à do 7a0, adaptando identidade, nomenclaturas e elementos gráficos ao universo Pokémon sem redesenhar desnecessariamente a experiência no MVP. A prioridade inicial é reaproveitar a lógica de interface e interação já funcional, realizando mudanças maiores apenas quando as particularidades de Pokémon realmente exigirem.
+DEFINIDO — 1.3 Escopo do MVP
+A primeira versão jogável deve conter apenas o fluxo principal do jogo, sem os vários modos e variações que existem no 7a0.
+O foco do MVP é validar o núcleo da experiência:
+aleatoriedade do sorteio → escolha do Pokémon → encaixe por função/posição → composição do time → simulação/resultado.
+O ponto central do jogo deve estar na decisão de montagem: o jogador recebe opções aleatórias e precisa avaliar não apenas qual Pokémon é mais forte, mas qual escolha faz sentido dentro das funções, posições e necessidades do time.
+Modos adicionais do 7a0 — como Almanaque, Daily, multiplayer, rankings, progressão e outras variações — ficam fora do MVP e podem ser desenvolvidos posteriormente. A prioridade é fazer primeiro esse fluxo principal funcionar bem de ponta a ponta. 
+A versão Pokémon deve preservar a estrutura funcional da interface do 7a0: os retângulos/slots selecionáveis continuam existindo como área principal de composição, substituindo os jogadores de futebol pelos Pokémon.
+Ao lado direito, no espaço equivalente ao campo, haverá uma área visual de apresentação do time, inicialmente pensada como um ambiente inspirado em uma Liga Pokémon / Elite dos 4, com os sprites dos Pokémon escolhidos aparecendo dentro desse cenário.
+A ideia atual é utilizar 6 posições visuais fixas, preferencialmente organizadas em duas fileiras de 3, evitando uma única linha horizontal e reduzindo problemas causados pela grande diferença de tamanho e formato entre os sprites.
+Cada posição terá uma área visual delimitada. O sprite deverá ser redimensionado proporcionalmente para caber nesse espaço, evitando que Pokémon muito grandes cubram outros membros do time. Pequenas sobreposições podem existir como efeito de perspectiva, mas a sobreposição nunca deve prejudicar a leitura ou esconder outro Pokémon.
+Esta solução deve ser considerada provisória no nível visual. O conceito funcional está definido — slots do 7a0 + área de apresentação do time —, mas o cenário, distribuição exata dos sprites, perspectiva e acabamento da área direita poderão ser ajustados durante os testes de UI. 
+DEFINIDO — 2.1 Equivalente do “campo”
+A versão Pokémon deve preservar a estrutura funcional da interface do 7a0: os retângulos/slots selecionáveis continuam existindo como área principal de composição, substituindo os jogadores de futebol pelos Pokémon.
+Ao lado direito, no espaço equivalente ao campo, haverá uma área visual de apresentação do time, inicialmente pensada como um ambiente inspirado em uma Liga Pokémon / Elite dos 4, com os sprites dos Pokémon escolhidos aparecendo dentro desse cenário.
+A ideia atual é utilizar 6 posições visuais fixas, preferencialmente organizadas em duas fileiras de 3, evitando uma única linha horizontal e reduzindo problemas causados pela grande diferença de tamanho e formato entre os sprites.
+Cada posição terá uma área visual delimitada. O sprite deverá ser redimensionado proporcionalmente para caber nesse espaço, evitando que Pokémon muito grandes cubram outros membros do time. Pequenas sobreposições podem existir como efeito de perspectiva, mas a sobreposição nunca deve prejudicar a leitura ou esconder outro Pokémon.
+Esta solução deve ser considerada provisória no nível visual. O conceito funcional está definido — slots do 7a0 + área de apresentação do time —, mas o cenário, distribuição exata dos sprites, perspectiva e acabamento da área direita poderão ser ajustados durante os testes de UI.
+DEFINIDO — 2.2 Equivalente dos “jogadores”
+A unidade sorteável do jogo não será apenas a espécie Pokémon. Cada peça deve representar uma versão contextualizada:
+Pokémon + Treinador + Saga/recorte
+Assim, diferentes versões de uma mesma espécie podem existir separadamente e possuir forças diferentes. Exemplos: Pikachu do Ash em diferentes sagas, Charizard do Ash, Charizard do Alain, Charizard do Leon etc. Até o mesmo Pokémon narrativamente pode possuir versões distintas conforme o período considerado.
+O rating seguirá o mesmo princípio dos jogadores no 7a0: representa a força daquela versão específica e poderá considerar feitos, relevância e desempenho no respectivo contexto. Ele não deve ser alterado artificialmente pela composição do time.
+Além do rating, cada versão deverá possuir atributos técnicos usados pelo motor:
+Ofensividade = média entre Ataque Físico e Ataque Especial. 
+Defesa = média entre Defesa Física e Defesa Especial. 
+Velocidade = atributo individual utilizado também na composição da velocidade média do time. 
+Tipo(s) = usado principalmente como elemento estratégico dos confrontos, e não como modificador direto do rating. 
+As médias de Ofensividade e Defesa dos seis Pokémon formarão indicadores visuais do equilíbrio da equipe. Eles ajudam o jogador a perceber, por exemplo, que montou um time extremamente ofensivo e pouco defensivo.
+A Velocidade média dos 6 Pokémon será usada, inicialmente, como critério para determinar qual equipe possui a iniciativa no início das batalhas.
+Na batalha real, Ataque e Defesa serão comparados individualmente. Um valor defensivo equivalente ao ataque adversário neutraliza a vantagem ofensiva, mas defesa excedente não se transforma em poder de ataque. A diferença entre ataque e defesa servirá posteriormente como uma das bases para ajustar probabilidades.
+A tipagem deve entrar principalmente no matchup de batalha. Portanto, montar uma equipe com muitos Pokémon do mesmo tipo não reduz automaticamente o rating do time; o risco aparece naturalmente quando essa composição encontra adversários que exploram suas fraquezas.
+Também fica previsto que poderão existir dois níveis de informação durante o draft:
+modo normal, permitindo visualizar melhor características ofensivas/defensivas; 
+modo difícil/Almanaque, ocultando parte dessas informações e exigindo maior conhecimento do jogador. 
+Fórmulas finais de probabilidade, limites de atributos, classificação Baixa/Média/Alta e demais variáveis de batalha ainda não estão fechadas e serão debatidas nas seções correspondentes.
+Essa definição amplia a opção de “espécie + contexto” prevista originalmente no questionário.
+DEFINIDO — 2.3 Equivalente de “seleção + Copa”
+Na versão Pokémon, a equivalência principal será:
+Seleção → TreinadorCopa/ano → Momento específico
+O Momento representa o recorte contextual daquela versão do treinador e pode corresponder a uma saga, jogo, arco, torneio ou outra fase específica relevante.
+Exemplos:
+Ash — Sun & Moon 
+Ash — Ilhas Laranja 
+Cynthia — Diamond & Pearl 
+Cynthia — Journeys / Masters Eight 
+Alain — XY 
+A combinação Treinador + Momento define o pool de Pokémon válidos daquele sorteio.
+O RNG deve funcionar conceitualmente em duas etapas:
+sorteia o Treinador; 
+depois sorteia um Momento compatível com aquele treinador. 
+Visualmente, isso deve preservar o estilo de roleta do 7a0: os nomes percorrem rapidamente uma lista até parar no treinador sorteado; depois ocorre o mesmo para o Momento. A animação é apenas visual — o resultado deve ser determinado pelo RNG antes da apresentação.
+A escolha por sortear primeiro o treinador é deliberada, pois a variedade de treinadores tende a ser muito maior que a quantidade de momentos disponíveis para cada um.
+O jogador poderá futuramente manipular essas duas dimensões separadamente:
+Trocar Treinador mantendo o Momento, desde que existam outros treinadores compatíveis; 
+Trocar Momento mantendo o Treinador, desde que aquele treinador possua outros momentos; 
+eventualmente poderá existir um reroll completo. 
+Exemplo:
+Ash — Sun & Moon→ jogador troca apenas o Momento→ Ash — Ilhas Laranja
+Depois:
+Ash — Ilhas Laranja→ jogador troca apenas o Treinador→ outro treinador válido daquele Momento.
+O banco deverá portanto tratar Treinador × Momento como uma relação válida, e não como duas listas independentes. Combinações inexistentes não podem ser sorteadas.
+Como requisito de conteúdo, os Momentos usados no pool principal devem possuir variedade suficiente de treinadores para manter o RNG e os rerolls interessantes. Como referência provisória, buscamos algo em torno de 6–7 ou mais treinadores válidos por Momento, sem transformar esse número em regra definitiva ainda.
+Nem todo treinador precisa possuir vários Momentos:
+treinadores com vários contextos terão várias versões; 
+treinadores com apenas um contexto continuam válidos; 
+se necessário, treinadores sem divisões temporais claras podem receber internamente um contexto único/base, cuja nomenclatura será definida depois. 
+Também não é obrigatório que cada combinação Treinador + Momento possua seis Pokémon. O pool pode variar aproximadamente de 1 a 6, conforme os Pokémon legitimamente associados àquela versão. Conceitos como “Momento Master” ou versões definitivas podem ser explorados posteriormente, mas não fazem parte do foco atual.
+Essa solução substitui a proposta original de usar região/geração como agrupamento principal e preserva melhor a lógica histórica/contextual do 7a0. 
+DEFINIDO — 2.4 Equivalente das Copas/eras
+A organização do conteúdo será separada entre o que o jogador vê durante o jogo e como os dados são estruturados internamente.
+No fluxo visual do jogo:
+Treinador → Momento → Pokémon
+Esse deve continuar sendo o caminho simples apresentado ao jogador durante o sorteio e o draft.
+Para banco de dados, estatísticas, filtros e curadoria:
+Geração → Treinador → Momento → Pokémon contextualizado
+A Geração não representa a cronologia interna/lore do universo Pokémon. Ela representa a época de lançamento daquele conteúdo.
+Portanto, um jogo ou obra ambientado em outra época ou região histórica continua pertencendo à geração correspondente ao período em que foi lançado. Isso é importante porque mecânicas, espécies disponíveis e regras da franquia evoluem conforme o lançamento do conteúdo.
+Exemplo conceitual: um conteúdo relacionado a Sinnoh lançado durante uma geração posterior não deve voltar artificialmente para a geração de Diamond/Pearl apenas por causa da região ou lore.
+Cada Momento deve pertencer obrigatoriamente a uma única Geração de lançamento, mantendo a estrutura do banco clara e evitando ambiguidades.
+Ápice / versão dourada
+O sistema também poderá registrar versões consideradas de Ápice, utilizadas principalmente para estatísticas e colecionismo.
+Poderão existir, de forma independente:
+Ápice do Treinador: momento considerado o auge daquele treinador; 
+Ápice do Pokémon: versão contextualizada considerada o auge daquele Pokémon. 
+Esses registros podem posteriormente gerar estatísticas como quantidade de treinadores dourados ou Pokémon dourados obtidos/encontrados pelo jogador.
+O selo de Ápice não concede bônus mecânico por si só. Ele representa uma classificação derivada dos dados, feitos e força já atribuídos àquela versão. Portanto, o Pokémon não é mais forte porque é dourado; ele recebe a classificação dourada porque aquela versão já foi considerada seu ápice.
+O conceito de Ápice deve permanecer inicialmente como metadado estatístico/colecionável, podendo ganhar maior destaque visual ou novos usos posteriormente.
+Essa estrutura substitui o eixo originalmente proposto de geração/região como representação direta das “eras” e passa a usar Geração principalmente como organização cronológica do acervo.
+DEFINIDO — 2.5 Equivalente da formação
+A versão Pokémon manterá o princípio de formações selecionáveis do 7a0, mas adaptadas para funções próprias do projeto. A formação define quantos dos 6 slots pertencem a cada função, e o jogador escolhe essa distribuição antes do draft. Isso preserva a lógica do 7a0 em que a formação determina a quantidade de espaços por função. 
+As funções-base serão:
+Ofensivo — compatibilidade derivada principalmente da capacidade ofensiva do Pokémon. 
+Defensivo — compatibilidade derivada principalmente da capacidade defensiva. 
+Veloz — compatibilidade derivada principalmente da Velocidade. 
+Suporte — Pokémon cujo valor está em utilidade, sustain, debuffs, buffs, controle ou outras funções estratégicas que não dependem necessariamente de ATQ, DEF ou Velocidade elevados. 
+Livre — aceita qualquer Pokémon compatível com o time e funciona como espaço de flexibilidade. 
+Cada Pokémon poderá possuir mais de uma função compatível, assim como jogadores do 7a0 podem atuar em mais de uma posição. Exemplos:
+Ofensivo + VelozDefensivo + SuporteVeloz + Suporte
+A compatibilidade Ofensiva, Defensiva e Veloz deverá ser derivada dos atributos já definidos. Os limites que transformam os valores em categorias suficientes para habilitar cada função — por exemplo Baixo/Médio/Alto — serão definidos posteriormente a partir da distribuição real dos dados.
+A função Suporte terá uma classificação interna própria, pois não pode ser determinada apenas pelos três atributos principais. Ela poderá considerar elementos como cura, sustain, debuff, buff, controle e utilidade. Pokémon de suporte poderão futuramente possuir um efeito simplificado de suporte no motor de batalha, sem exigir no MVP uma reprodução completa das abilities e movimentos oficiais.
+O Rating não muda por causa da função. Um Pokémon de rating menor pode ser estrategicamente mais valioso caso preencha uma necessidade da formação.
+As formações serão diferentes distribuições dos seis slots. Exemplos conceituais:
+2 Ofensivos / 1 Defensivo / 1 Veloz / 1 Suporte / 1 Livre
+ou configurações mais agressivas, defensivas ou voltadas a suporte. As distribuições exatas poderão ser definidas e balanceadas posteriormente.
+O slot Livre deve existir inicialmente como mecanismo de flexibilidade, reduzindo situações em que o RNG torna impossível aproveitar uma boa oportunidade.
+Na interface, os seis retângulos/slots indicarão suas funções e destacarão quais posições podem receber o Pokémon atualmente selecionado. A formação funcional não precisa controlar a posição física dos sprites na área visual do time; os sprites podem continuar organizados separadamente no cenário definido anteriormente.

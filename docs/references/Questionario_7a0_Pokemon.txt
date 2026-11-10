@@ -1,0 +1,49 @@
+Definições e perguntas do projeto Pokémon 7a0
+O MVP adapta o draft do 7a0 para Pokémon e termina em uma campanha de sete confrontos. As respostas consolidadas estão abaixo; preencha apenas as pendências das próximas páginas.
+O que já está respondido
+Conceito e escopo. Preservar o loop simples, o tom competitivo e estatístico e a base de interface do 7a0. O MVP cobre montagem, simulação e resultado. Almanaque, Daily, multiplayer, rankings e metaprogressão ficam para depois.
+Fluxo. Escolher formação → sortear Treinador → sortear Momento → exibir elenco → escolher 1 Pokémon → encaixar em slot compatível. Repetir até preencher 6 slots; simular a campanha e revelar os resultados, sem etapa obrigatória extra.
+Sorteio e elenco. Treinador × Momento define o elenco completo, sem limite fixo de candidatos e sem filtros posteriores de rating, tipo, função ou geração. Se houver apenas um Momento válido, ele é automático. Todo treinador terá ao menos um Momento interno.
+Rerolls. São separados e limitados: trocar Treinador mantendo Momento ou trocar Momento mantendo Treinador, sempre com alternativa válida. Não é permitido pular a rodada. Um reroll de cada por run é referência provisória; reroll completo fica para depois.
+Peças e rating. Cada peça é Pokémon + Treinador + Momento. O rating representa a força contextual, considerando feitos e desempenho; não muda pela função ou composição. Atributos técnicos e tipos pertencem à espécie/forma, não ao treinador ou período.
+Formação. São 6 slots distribuídos entre Ofensivo, Defensivo, Veloz, Suporte e Livre, escolhidos antes do draft. Pokémon podem cumprir várias funções. A escassez de slots cria a estratégia, sem orçamento, custo por força ou limite artificial de tipos. Não há seletor separado de estilo.
+Atributos e batalha. Ofensividade é a média dos ataques físico e especial; Defesa, a média das defesas. O time mostra médias de Ofensividade e Defesa; a Velocidade média orienta a iniciativa inicial. Ataque e defesa são comparados individualmente; defesa excedente não vira ataque. Tipos afetam confrontos, sem reduzir o rating por repetição no time. As fórmulas ainda estão abertas.
+Campanha e sucesso. Sete confrontos, com grupos e mata-mata até a final, sem aventura por ginásios. Indicadores: campeão, invicto, sete vitórias, run perfeita e saldo de nocautes. Run perfeita significa sete vitórias sem sofrer nocaute; essa regra e o saldo de KOs dependem do motor final.
+Interface e acervo. Slots selecionáveis e cenário à direita com sprites proporcionais; duas fileiras de três são provisórias. Geração organiza por lançamento; cada Momento pertence a uma geração. Título contextual é apresentação. Ápice do treinador ou Pokémon é metadado, sem bônus mecânico.
+
+Pendências de gameplay
+As perguntas abaixo complementam as decisões existentes. Respostas curtas bastam; os números de balanceamento podem continuar provisórios.
+1. Acervo e formas — parcialmente respondido. O acervo será definido por pesquisa nas regiões e nos spin-offs, buscando variedade de Treinador + Momento para o RNG, sem recorte prévio de região ou época. Lendários e míticos entram normalmente quando pertencem ao elenco legítimo desse contexto. Pendente: quais evoluções e formas alternativas poderão integrar os elencos?
+Resposta: ________________________________________________________________________
+2. Repetições no time. A mesma espécie pode ocupar mais de um slot com treinadores, Momentos ou formas diferentes? Haverá limite de lendários/míticos por time?
+Resposta: ________________________________________________________________________
+3. Formações e compatibilidade. Quais distribuições de slots estarão disponíveis? Quais valores habilitam Ofensivo, Defensivo e Veloz, e qual critério define Suporte? Encaixe incompatível será bloqueado?
+Resposta: ________________________________________________________________________
+4. Draft sem encaixe. O que acontece se nenhum candidato couber nos slots restantes e não houver reroll? Será possível mover escolhas entre slots ou trocar a formação após o primeiro pick?
+Resposta: ________________________________________________________________________
+5. Escalas e rerolls. Qual escala de rating e atributos será usada? Como atribuir o rating contextual? Quantos rerolls de cada tipo haverá por run?
+Resposta: ________________________________________________________________________
+6. Formato da batalha. Como os seis Pokémon se enfrentam: duelos sequenciais ou outro formato? Como definir ordem, nocautes, vitória e desempates, inclusive empate de iniciativa? O placar será em KOs?
+Resposta: ________________________________________________________________________
+7. Mecânicas e probabilidades. Como rating, ataque, defesa, velocidade e tipos entram no cálculo? A tabela de tipos será completa ou simplificada? Qual efeito de Suporte entra no MVP, e haverá movimentos, habilidades, status ou itens? Quais limites terão as probabilidades?
+Resposta: ________________________________________________________________________
+8. Campanha e adversários. Como funcionam classificação, eliminação e distribuição dos sete confrontos? Como gerar os times adversários e aumentar sua força por fase? Qual dificuldade de título se deseja?
+Resposta: ________________________________________________________________________
+
+Pendências de implementação
+9. Seed e reprodução. A mesma seed, escolhas e versão de conteúdo devem reproduzir a run? Usaremos RNG separado para draft, adversários, batalhas e eventos? Quais sorteios terão pesos diferentes?
+Resposta: ________________________________________________________________________
+10. Dados e assets. Qual será a fonte de stats, tipos e sprites? Quem fará a curadoria de elencos e ratings? Como versionar conteúdo e regras para preservar runs salvas?
+Resposta: ________________________________________________________________________
+11. Armazenamento e backend. O que roda localmente e o que usa Supabase? O MVP terá conta? O que salvar: draft em andamento, time, resultados, histórico e estatísticas? Haverá sincronização entre dispositivos?
+Resposta: ________________________________________________________________________
+12. Apresentação. Quais dados aparecem nos cards e quando as médias são atualizadas? Como mostrar elencos grandes, adaptar ao celular e revelar os confrontos: instantaneamente ou com eventos e opção de pular?
+Resposta: ________________________________________________________________________
+13. Validação do MVP. Quais critérios validarão o protótipo: conclusão do draft, funcionamento da campanha, reprodução por seed e taxas de vitória? Haverá testes com jogadores para ajustar formações, rerolls e dificuldade?
+Resposta: ________________________________________________________________________
+Ponto a resolver sobre o documento de RNG
+O Sistema_Treinador_Momento_RNG propõe pools ponderadas, treinadores genéricos, âncoras fixas, níveis e estado forte por progresso. Esse modelo não substitui o draft já definido, que mostra todo o elenco legítimo sem filtros extras. Sua aplicação à geração de adversários permanece em aberto na pergunta 8; pós-jogo e progressão não integram o MVP atual.
+Assuntos para depois
+Já fora do MVP: Almanaque, Daily, multiplayer, rankings e metaprogressão. Para uma rodada posterior de definição: nome final e marca da run perfeita, raridades visuais, compartilhamento, temas, PWA, analytics e recursos sociais. Acessibilidade e permissões de dados devem ser detalhadas na implementação da interface e do armazenamento.
+Referência das respostas
+Definições_Questionario, itens 1.1 a 5.3, incluindo 2.7.1; Definições_pokemon_7a0, itens 1.1 a 2.5. A definição 4.1 substitui o antigo limite aproximado de 1 a 6 candidatos por elenco; a 4.5 distingue rating contextual de atributos da espécie/forma.

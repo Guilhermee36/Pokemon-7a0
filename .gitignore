@@ -1,0 +1,18 @@
+# Dependências e builds
+app/node_modules/
+app/dist/
+
+# Configuração local
+.env
+.env.*
+!.env.example
+
+# Arquivos de execução e diagnóstico
+runtime/logs/*.json
+artifacts/**/*.inspect.ndjson
+
+# Temporários de ferramentas
+*.tsbuildinfo
+__pycache__/
+*.pyc
+
