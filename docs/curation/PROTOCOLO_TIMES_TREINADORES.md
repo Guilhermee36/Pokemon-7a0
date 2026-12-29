@@ -1,0 +1,207 @@
+# Protocolo de curadoria de times de treinadores
+
+Este documento permite que outra IA continue a definição dos times sem depender do histórico do chat.
+
+## Objetivo
+
+Definir times de Pokémon por **treinador e momento específico**, em lotes de dez momentos, com fontes canônicas, atributos comparáveis e rastreamento de aprovação. O SQL só deve ser criado depois da aprovação humana do lote.
+
+## Estado atual
+
+- Lote atual: `1`.
+- Escopo: dez momentos de Ash Ketchum.
+- Resultado: 10 momentos e 55 slots.
+- Aprovados: os dez momentos do lote 1.
+- Arquivo de progresso: `data/curation/ash_roster_progress.csv`.
+- Arquivo de slots: `data/curation/ash_roster_slots.csv`.
+- Planilha de revisão: `outputs/ash-roster-curation-20261110/ash_ketchum_10_momentos_lote_01.xlsx`.
+- Gerador da planilha: `tools/catalog/build_ash_roster_tracker.mjs`.
+- Migração do lote: `supabase/migrations/202612290001_add_ash_rosters_batch_01.sql`, gerada por `tools/database/generate_curation_migration.mjs`. Ainda não aplicada no banco remoto.
+
+## Ordem obrigatória do trabalho
+
+1. Ler este protocolo.
+2. Ler `docs/design/Definicoes_Consolidadas_Pokemon_7a0.md` e `docs/design/AUDITORIA_PROJETO.md`.
+3. Ler os dois CSVs de `data/curation/` e identificar o último lote e os status existentes.
+4. Executar `node tools/catalog/validate_roster_curation.mjs` antes de alterar dados.
+5. Selecionar até dez novos momentos. Priorizar personagens com muitas versões para encerrar suas variações primeiro.
+6. Pesquisar cada momento em fontes específicas. Preferir páginas oficiais; quando não forem suficientes, usar Bulbapedia e páginas de episódios, torneios ou personagens.
+7. Separar fatos canônicos de projeções. Nunca apresentar projeção como confirmação.
+8. Propor time, atributos, funções e ás. Não gerar SQL nesta etapa.
+9. Atualizar os CSVs e a planilha de revisão.
+10. Executar novamente o validador e revisar visualmente a planilha.
+11. Entregar o lote ao usuário com um resumo curto e aguardar aprovação.
+12. Somente depois da aprovação, alterar o status para `APROVADO` e preparar uma migração SQL idempotente.
+
+## Unidade de curadoria
+
+Uma linha de progresso representa um **treinador em um momento**, não apenas uma pessoa.
+
+Exemplos válidos:
+
+- Ash Ketchum — Liga Índigo.
+- Ash Ketchum — final da Liga Kalos.
+- Ash Ketchum — final dos Oito Mestres.
+
+O mesmo personagem pode aparecer várias vezes quando a obra, era, batalha ou elenco muda.
+
+## Seleção do time
+
+- Usar pelo menos três Pokémon.
+- Se o cânone mostrar apenas um ou dois, aceitar o time curto e usar a regra `CANONICAL_EXCEPTION` com justificativa nas notas.
+- Batalhas canônicas 3×3 ou 4×4 permanecem com três ou quatro slots. Não completar artificialmente para seis.
+- Não incluir Pokémon capturados ou obtidos depois do momento selecionado.
+- Quando existir uma batalha completa representativa, preferir o time realmente utilizado nela.
+- Quando o momento for uma campanha sem batalha completa única, escolher o elenco mais representativo e explicar o recorte.
+- Espécies repetidas são permitidas quando forem indivíduos ou slots diferentes.
+
+## Cânone e projeção
+
+`source_kind`:
+
+- `CANONICAL`: Pokémon confirmado naquele momento.
+- `PROJECTED`: preenchimento inferido para um treinador sem time canônico completo.
+
+`canonical_status`:
+
+- `CONFIRMED`: confirmação direta da fonte.
+- `INFERRED`: inferência forte, mas não mostrada diretamente.
+- `PROJECTED`: criação necessária para completar o design do jogo.
+
+Times projetados devem ficar identificados. Não misturar projeções silenciosamente com slots canônicos.
+
+## Rating e atributos
+
+Todos os atributos variam de 0 a 99.
+
+```text
+base = 40% ataque + 35% defesa + 25% velocidade
+rating = arredondar(base) + bônus de desempenho canônico
+bônus = nocautes + 1 se venceu o duelo decisivo (máximo 5)
+```
+
+### Bônus de desempenho
+
+O bônus mede só o que o Pokémon fez na batalha registrada em `battle`:
+
+- 1 ponto por adversário nocauteado.
+- Nocaute duplo também vale 1 ponto.
+- 1 ponto extra para quem vence o duelo que decide a batalha a favor do treinador.
+- 0 para quem não nocauteou ninguém. Não usar o bônus para compensar velocidade ou outro atributo baixo.
+- O bônus é limitado a 5 e o rating final a 99.
+
+Registrar em `notes` os adversários vencidos ou, sem vitórias, para quem o Pokémon perdeu.
+
+Exceção: `ash_anime_kanto_indigo` foi aprovado antes desta regra, como campanha sem batalha única, e mantém seus valores. Ainda não há regra de contagem para campanhas; definir com o usuário antes de curar outra.
+
+O rating mede capacidade de batalha. Confiabilidade narrativa, obediência ou instabilidade devem ficar nas notas. Exemplo: o Charizard de Kanto pode ter capacidade alta e baixa confiabilidade por desobediência.
+
+Faixas:
+
+| Rating | Interpretação |
+| --- | --- |
+| 60–69 | Em desenvolvimento |
+| 70–79 | Competitivo regional |
+| 80–86 | Nível de Liga |
+| 87–92 | Elite regional |
+| 93–96 | Nível de campeão |
+| 97–99 | Mundial ou ápice |
+
+Os valores devem considerar feitos mostrados até aquele momento. O mesmo Pokémon pode receber ratings diferentes em momentos diferentes.
+
+## Funções táticas
+
+Funções permitidas:
+
+- `Ofensivo`
+- `Defensivo`
+- `Veloz`
+- `Suporte`
+
+`roles` pode conter duas funções separadas por `|`. `primary_role` deve ser uma das funções presentes em `roles`.
+
+Cada momento precisa ter exatamente um `is_apex=true`. O ás não precisa ser obrigatoriamente o Pokémon com maior atributo bruto, mas a escolha deve refletir desempenho e importância naquele recorte.
+
+## Esquema de `roster_progress.csv`
+
+| Campo | Regra |
+| --- | --- |
+| `batch` | Número sequencial do lote |
+| `order` | Ordem dentro do lote, de 1 a 10 |
+| `trainer_moment_id` | Identificador único em `snake_case` |
+| `trainer_name` | Nome descritivo do treinador e momento |
+| `media` | Anime, jogo, mangá, filme ou outra mídia |
+| `series` | Obra ou série |
+| `arc` | Arco, região ou período |
+| `battle` | Batalha ou recorte usado |
+| `roster_size` | Quantidade de slots correspondente ao segundo CSV |
+| `status` | `PROPOSTO`, `APROVADO`, `REVISAR` ou `REJEITADO` |
+| `rule` | `CANONICAL_FULL`, `CANONICAL_SHORT`, `CANONICAL_EXCEPTION` ou `PROJECTED` |
+| `source_url` | Fonte principal do momento |
+| `notes` | Recorte, exceções e ressalvas |
+
+## Esquema de `roster_slots.csv`
+
+| Campo | Regra |
+| --- | --- |
+| `batch` | Mesmo lote do progresso |
+| `trainer_moment_id` | Chave para o momento |
+| `trainer_name` | Mesmo nome descritivo do progresso |
+| `slot` | Sequência contínua começando em 1 |
+| `pokedex_id` | Número nacional da espécie |
+| `species` | Espécie em inglês, conforme o código atual |
+| `form` | Forma especial, vazia quando não aplicável |
+| `display_name` | Nome exibido no jogo |
+| `source_kind` | `CANONICAL` ou `PROJECTED` |
+| `rating` | Resultado da fórmula |
+| `offense` | Ataque, de 0 a 99 |
+| `defense` | Defesa, de 0 a 99 |
+| `speed` | Velocidade, de 0 a 99 |
+| `performance_bonus` | Inteiro de 0 a 5, pela contagem de nocautes |
+| `types` | Tipos em inglês separados por `|` |
+| `roles` | Funções separadas por `|` |
+| `primary_role` | Função tática principal |
+| `is_apex` | `true` para exatamente um slot por momento |
+| `canonical_status` | `CONFIRMED`, `INFERRED` ou `PROJECTED` |
+| `source_url` | Fonte que sustenta o slot ou o time |
+| `notes` | Feitos, limitações ou justificativas |
+
+## Pesquisa mínima por momento
+
+Confirmar antes de preencher:
+
+1. Qual é o momento exato?
+2. O confronto é 1×1, 3×3, 4×4 ou 6×6?
+3. Quais Pokémon foram realmente usados?
+4. Quais formas especiais existiam naquele instante?
+5. Quem decidiu ou teve maior peso no confronto?
+6. Há desobediência, lesão, evolução durante a batalha ou outra ressalva?
+7. A fonte mostra diretamente o fato ou exige inferência?
+
+## Critérios de aprovação do lote
+
+- No máximo dez momentos novos.
+- Todos os momentos possuem fonte.
+- Quantidade de slots coincide com `roster_size`.
+- Slots começam em 1 e são contínuos.
+- Mínimo de três, exceto `CANONICAL_EXCEPTION` justificado.
+- Exatamente um ás por momento.
+- Rating coincide com a fórmula.
+- Bônus está entre 0 e 5 e segue a contagem de nocautes, com os adversários citados em `notes`.
+- Função principal pertence a `roles`.
+- Nenhum Pokémon posterior foi antecipado para uma era anterior.
+- Projeções estão explicitamente marcadas.
+- SQL ainda não foi criado.
+
+## Depois da aprovação
+
+Quando o usuário aprovar:
+
+1. Alterar os status correspondentes para `APROVADO`.
+2. Reexecutar o validador.
+3. Mapear `trainer_moment_id` para o candidato existente ou criar o candidato ausente.
+4. Gerar SQL idempotente, usando chaves estáveis e `upsert`/`on conflict` quando aplicável.
+5. Nunca apagar outros treinadores ou slots fora do lote.
+6. Validar o SQL contra o esquema de `supabase/migrations/`.
+7. Executar a verificação remota somente depois de o usuário aplicar ou autorizar a aplicação.
+
