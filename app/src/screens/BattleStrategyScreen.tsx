@@ -1,4 +1,5 @@
 import { Swords } from 'lucide-react'
+import { PokemonSprite } from '../components/PokemonSprite'
 import type { Campaign } from '../engine/campaign'
 
 interface BattleStrategyScreenProps {
@@ -85,7 +86,7 @@ export function BattleStrategyScreen({
                   <span className="text-[10px] font-black text-[#111111] bg-[#EDE8D0] px-1 py-0.2 rounded">
                     {poke.rating}
                   </span>
-                  <img src={poke.sprite} alt="" className="w-12 h-12 object-contain my-1" />
+                  <PokemonSprite src={poke.sprite} className="w-12 h-12 object-contain my-1" />
                   <p className="text-xs font-black text-[#111111] truncate w-full">{poke.species}</p>
                   <span className="text-[9px] font-bold text-[#736E58] uppercase">
                     {poke.types.join('/')}
@@ -125,7 +126,7 @@ export function BattleStrategyScreen({
                 <span className="text-[10px] font-black text-[#111] bg-[#EDE8D0] px-1 py-0.2 rounded">
                   {oppPoke.rating}
                 </span>
-                <img src={oppPoke.sprite} alt="" className="w-12 h-12 object-contain my-1" />
+                <PokemonSprite src={oppPoke.sprite} className="w-12 h-12 object-contain my-1" />
                 <p className="text-xs font-black text-[#111111] truncate w-full">{oppPoke.species}</p>
                 <span className="text-[9px] font-bold text-[#736E58] uppercase">
                   {oppPoke.types.join('/')}

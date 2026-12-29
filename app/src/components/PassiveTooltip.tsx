@@ -17,6 +17,9 @@ export function PassiveTooltip({ passive }: PassiveTooltipProps) {
         {passive.name}
       </div>
       <p className="text-slate-200 leading-relaxed text-[11px]">{passive.desc}</p>
+      <p className="mt-1.5 pt-1.5 border-t border-white/20 font-bold text-[11px]">
+        No jogo: +{passive.value.toLocaleString('pt-BR')} para o time todo, no slot Suporte. Com outro suporte de bônus maior, conta só uma parte.
+      </p>
     </div>
   )
 }

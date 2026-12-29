@@ -1,13 +1,23 @@
-import { Download, Trophy } from 'lucide-react'
+import { Download, History, Trophy } from 'lucide-react'
 import { summarizeCampaign, type Campaign } from '../engine/campaign'
+import type { SaveStatus } from './gameTypes'
+
+const SAVE_LABELS: Record<SaveStatus, string> = {
+  salvando: 'Salvando no histórico…',
+  salva: 'Partida salva no histórico.',
+  local: 'Partida salva no histórico, só neste navegador.',
+  falhou: 'Não foi possível salvar esta partida no histórico.',
+}
 
 interface ResultsScreenProps {
   campaign: Campaign
+  saveStatus: SaveStatus
   onPlayAgain: () => void
+  onOpenHistory: () => void
   onExportLog: () => void
 }
 
-export function ResultsScreen({ campaign, onPlayAgain, onExportLog }: ResultsScreenProps) {
+export function ResultsScreen({ campaign, saveStatus, onPlayAgain, onOpenHistory, onExportLog }: ResultsScreenProps) {
   const {
     champion: isChampion,
     unbeaten: isUnbeaten,
@@ -82,22 +92,31 @@ export function ResultsScreen({ campaign, onPlayAgain, onExportLog }: ResultsScr
       </div>
 
       {/* Ações Finais: Jogar de novo + Exportar Log JSON */}
-      <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3">
         <button
           onClick={onPlayAgain}
-          className="w-full sm:w-auto py-3 px-8 rounded-xl bg-[#E24E34] hover:bg-[#C93B23] text-white font-black text-sm uppercase tracking-wider transition-all shadow-md active:scale-98 cursor-pointer"
+          className="w-full sm:w-auto whitespace-nowrap py-3 px-8 rounded-xl bg-[#E24E34] hover:bg-[#C93B23] text-white font-black text-sm uppercase tracking-wider transition-all shadow-md active:scale-98 cursor-pointer"
         >
           Jogar Nova Temporada
         </button>
 
         <button
+          onClick={onOpenHistory}
+          className="w-full sm:w-auto whitespace-nowrap py-3 px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FAF8F2] border-2 border-[#1A1A1A] text-[#111111] font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-xs active:scale-98 cursor-pointer"
+        >
+          <History className="w-4 h-4 text-[#E24E34]" />
+          Histórico
+        </button>
+
+        <button
           onClick={onExportLog}
-          className="w-full sm:w-auto py-3 px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FAF8F2] border-2 border-[#1A1A1A] text-[#111111] font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-xs active:scale-98 cursor-pointer"
+          className="w-full sm:w-auto whitespace-nowrap py-3 px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FAF8F2] border-2 border-[#1A1A1A] text-[#111111] font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-xs active:scale-98 cursor-pointer"
         >
           <Download className="w-4 h-4 text-[#E24E34]" />
           Baixar Log JSON de Teste
         </button>
       </div>
+      <p role="status" className="text-xs font-semibold text-[#736E58]">{SAVE_LABELS[saveStatus]}</p>
     </div>
   )
 }

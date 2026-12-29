@@ -1,32 +1,51 @@
 # Aplicativo Pokémon 7a0
 
-Front-end do draft de seis Pokémon e da campanha de sete batalhas.
+A interface e as regras do jogo, em React, TypeScript e Vite. Para instalar e abrir
+pela primeira vez, siga o [`README.md`](../README.md) da raiz.
 
 ## Comandos
 
-```powershell
-npm run dev
-npm test
-npm run lint
-npm run build
-```
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Abre o jogo no computador, com atualização automática |
+| `npm test` | Roda os testes das regras e dos dados |
+| `npm run lint` | Procura erros comuns no código |
+| `npm run build` | Confere os tipos e gera a versão final em `dist/` |
+| `npm run preview` | Abre a versão gerada em `dist/` |
+| `npm run db:verify` | Confere o Supabase, sem alterar nada |
+| `npm run db:seed:generate` | Gera de novo o `supabase/seed.sql` |
 
 ## Organização do código
 
-- `src/data/`: elencos usados em tempo de execução e seleção de adversários.
-- `src/engine/`: draft, IA e resolução probabilística dos duelos.
-- `src/types/`: contratos de dados compartilhados.
-- `src/App.tsx`: fluxo e interface da campanha.
+- `src/App.tsx`: fluxo entre as telas.
+- `src/screens/`: uma tela por arquivo.
+- `src/components/`: peças usadas pelas telas.
+- `src/engine/`: sorteio, draft, duelos, desempate, campanha e IA. As telas não têm
+  regra própria. Os pesos ficam em `engine/config.ts`.
+- `src/data/`: leitura dos treinadores e gravação do histórico no Supabase.
+- `src/lib/supabase.ts`: conexão com o Supabase.
+- `src/types/`: tipos compartilhados.
 
-O catálogo de curadoria fica em `../data/catalog/`. O aplicativo carrega apenas
-os momentos aprovados e seus elencos diretamente do Supabase. Consulte a
-auditoria em `../docs/design/AUDITORIA_PROJETO.md`.
+As regras estão explicadas em
+[`docs/design/DECISOES.md`](../docs/design/DECISOES.md).
 
 ## Supabase
 
-Copie `.env.example` para `.env.local` e configure `VITE_SUPABASE_URL` e
-`VITE_SUPABASE_PUBLISHABLE_KEY`. O cliente compartilhado fica em
-`src/lib/supabase.ts`; o modelo inicial do banco está em `../supabase/`.
+O jogo precisa de duas variáveis, no `.env.local` ou no serviço de hospedagem:
 
-Sem acesso ao banco, a interface mostra um estado de erro e permite tentar
-novamente. Não existe fallback silencioso para treinadores embutidos no bundle.
+- `VITE_SUPABASE_URL`: endereço do projeto.
+- `VITE_SUPABASE_PUBLISHABLE_KEY`: chave pública.
+
+As duas ficam visíveis para quem abre o jogo. Isso é esperado: quem protege os dados
+são as regras de acesso do banco. A chave `service_role` ignora essas regras e nunca
+deve ser usada aqui.
+
+O valor é gravado no jogo durante o `npm run build`. Se uma variável mudar, gere a
+versão de novo. Sem elas o build termina, mas o jogo não abre.
+
+O aplicativo carrega só os momentos aprovados. Se o banco não responder, aparece uma
+tela de erro com a opção de tentar de novo; não há treinadores embutidos como reserva.
+
+Ao terminar, cada campanha é gravada em `campaign_runs`, com login anônimo. Se a
+gravação falhar, o jogo continua. Para ligar o histórico, siga
+[`supabase/README.md`](../supabase/README.md).

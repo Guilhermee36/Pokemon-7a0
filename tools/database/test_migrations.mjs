@@ -82,6 +82,66 @@ function checkAccess(database) {
   }
 }
 
+// Imita o login do Supabase: o jogador vem do token, aqui guardado em request.jwt.claims.
+const AUTH_STUB = `
+  create schema auth;
+  grant usage on schema auth to anon, authenticated;
+  create table auth.users (id uuid primary key);
+  create function auth.uid() returns uuid language sql stable as $$
+    select (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')::uuid
+  $$;
+  -- O Supabase libera tudo por padrão nas tabelas novas; a migração precisa fechar.
+  alter default privileges in schema public grant all on tables to anon, authenticated;`
+
+const [ANA, BIA] = ['a', 'b'].map((digit) => `${digit.repeat(8)}-0000-4000-8000-000000000000`)
+
+function checkRuns(database) {
+  query(database, `insert into auth.users values ('${ANA}'), ('${BIA}')`)
+  const as = (user, sql) => psql(database, ['-At', '-c', 'set role authenticated',
+    '-c', `select set_config('request.jwt.claims', '{"sub":"${user}"}', false)`, '-c', sql])
+  const last = (run) => {
+    assert.ok(run.ok, run.err)
+    return run.out.split('\n').slice(1).join('\n')
+  }
+  const array = (size) => `'${JSON.stringify(Array(size).fill({}))}'`
+  const insert = (id, values = {}) => {
+    const run = {
+      id: `'${id.repeat(8)}-0000-4000-8000-000000000000'`, formation_id: "'f'", difficulty: "'medio'",
+      battle_mode: "'x1'", wins: 2, losses: 2, ko_balance: 0, champion: false, unbeaten: false,
+      perfect: false, team: array(6), rounds: array(4), ...values,
+    }
+    return `insert into public.campaign_runs (${Object.keys(run)}) values (${Object.values(run)})`
+  }
+  const count = 'select count(*) from public.campaign_runs'
+
+  last(as(ANA, insert('1')))
+  last(as(ANA, insert('2')))
+  last(as(BIA, insert('3', { wins: 7, losses: 0, champion: true, unbeaten: true, perfect: true, rounds: array(7) })))
+  assert.equal(last(as(ANA, count)), '2', 'Ana só deveria ver as próprias partidas')
+  assert.equal(last(as(BIA, count)), '1', 'Bia só deveria ver as próprias partidas')
+  assert.equal(last(as(BIA, `${count} where user_id = '${ANA}'`)), '0', 'Bia leu partidas da Ana')
+
+  const refused = {
+    'gravar em nome de outro': [insert('4', { user_id: `'${ANA}'` }), /permission denied/],
+    'escolher a data': [insert('4', { created_at: 'now()' }), /permission denied/],
+    'repetir uma partida': [insert('3'), /duplicate key/],
+    'alterar': ['update public.campaign_runs set wins = 7', /permission denied/],
+    'apagar': ['delete from public.campaign_runs', /permission denied/],
+    'esvaziar': ['truncate public.campaign_runs', /permission denied/],
+    'conquista falsa': [insert('4', { unbeaten: true, champion: true }), /achievements_check/],
+    'time incompleto': [insert('4', { team: array(5) }), /team_check/],
+    'time que não é lista': [insert('4', { team: "'{}'" }), /team_check/],
+    'partidas a menos': [insert('4', { rounds: array(3) }), /rounds_check/],
+    'texto enorme': [insert('4', { team: `jsonb_build_array(repeat('x', 9000),1,2,3,4,5)` }), /team_check/],
+  }
+  for (const [name, [sql, error]] of Object.entries(refused)) {
+    assert.match(as(BIA, sql).err, error, `não deveria conseguir: ${name}`)
+  }
+  for (const sql of [count, insert('4')]) {
+    assert.match(psql(database, ['-c', 'set role anon', '-c', sql]).err, /permission denied/, `sem login: ${sql}`)
+  }
+}
+
 const orders = {
   // Ordem do banco atual: esquema, seed e depois os lotes.
   'seed antes dos lotes': [...schema, seed, ...rosters],
@@ -98,6 +158,7 @@ for (const [name, files] of Object.entries(orders)) {
   const database = `teste_7a0_${process.pid}_${snapshots.length}`
   must('postgres', ['-c', `create database ${database}`])
   try {
+    query(database, AUTH_STUB)
     for (const file of files) apply(database, file)
     const totals = check(database)
     const first = query(database, SNAPSHOT)
@@ -105,6 +166,10 @@ for (const [name, files] of Object.entries(orders)) {
     assert.deepEqual(check(database), totals)
     assert.equal(query(database, SNAPSHOT), first, 'a segunda execução mudou os dados')
     checkAccess(database)
+    checkRuns(database)
+    // O histórico não pode sumir se a migração for executada outra vez.
+    for (const file of schema) apply(database, file)
+    assert.equal(query(database, 'select count(*) from public.campaign_runs'), '3')
     snapshots.push(first)
     console.log(`ok: ${name}, duas execuções`, JSON.stringify(totals))
   } finally {
@@ -112,4 +177,5 @@ for (const [name, files] of Object.entries(orders)) {
   }
 }
 assert.equal(new Set(snapshots).size, 1, 'a ordem de execução mudou o resultado')
+console.log('ok: histórico, cada jogador só alcança as próprias partidas')
 console.log('ok: as duas ordens dão o mesmo conteúdo')

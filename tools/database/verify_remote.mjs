@@ -115,6 +115,23 @@ for (const batch of await loadBatches()) {
   if (problems.length === before) appliedBatches.push(batch.batch)
 }
 
+// O histórico é opcional: sem ele o jogo funciona, só não salva as partidas.
+async function checkRunHistory() {
+  const table = await fetch(`${baseUrl}/rest/v1/campaign_runs?select=id&limit=1`, { headers: { apikey: publishableKey } })
+  // Com a tabela criada, quem não fez login recebe "sem permissão" (42501).
+  const { code } = table.ok ? {} : await table.json().catch(() => ({}))
+  if (table.ok) return 'ATENÇÃO, a tabela está aberta para quem não fez login. Execute de novo a migração do histórico.'
+  if (code !== '42501') return 'desligado. Execute supabase/migrations/202612290002_create_campaign_runs.sql.'
+
+  const settings = await fetch(`${baseUrl}/auth/v1/settings`, { headers: { apikey: publishableKey } })
+  if (!settings.ok) return `não foi possível conferir o login anônimo (HTTP ${settings.status}).`
+  const { external, disable_signup: signupDisabled } = await settings.json()
+  if (!external?.anonymous_users) return 'desligado. Ative o login anônimo no painel do Supabase.'
+  if (signupDisabled) return 'desligado. Permita novos usuários no painel do Supabase.'
+  return 'ligado.'
+}
+console.log(`Histórico de partidas: ${await checkRunHistory()}`)
+
 const summary = JSON.stringify({ ...result, lanceDragonites: lanceDragonites.length, appliedBatches })
 if (problems.length > 0) {
   console.error(`Banco com ${problems.length} pendência(s):`)

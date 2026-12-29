@@ -1,5 +1,29 @@
+import type { ReactNode } from 'react'
 import { BookOpen, X } from 'lucide-react'
-import { DUEL_CONFIG, ELIMINATION_CONFIG, formatPlayerBonus, SUPPORT_CONFIG, TYPE_CONFIG } from '../engine/config'
+import {
+  DRAFT_CONFIG,
+  DUEL_CONFIG,
+  ELIMINATION_CONFIG,
+  formatPlayerBonus,
+  ROUNDS,
+  SUPPORT_CONFIG,
+  TYPE_CONFIG,
+} from '../engine/config'
+
+const { initiative } = DUEL_CONFIG
+const groupRounds = ROUNDS.filter(round => round.stage === 'grupo').length
+const format = (value: number) => value.toLocaleString('pt-BR')
+/** Chance, em %, de vencer um duelo igual com essa margem a favor. */
+const chance = (margin: number) => Math.round(100 / (1 + Math.exp(-margin / DUEL_CONFIG.logisticScale)))
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
+      <h3 className="font-black text-sm text-[#111111]">{title}</h3>
+      {children}
+    </section>
+  )
+}
 
 interface RulebookModalProps {
   onClose: () => void
@@ -13,7 +37,7 @@ export function RulebookModal({ onClose }: RulebookModalProps) {
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-[#E24E34]" />
             <h2 className="text-xl font-black text-[#111111] uppercase tracking-tight">
-              Manual de Variáveis & Mecânicas do Motor
+              Guia de Regras
             </h2>
           </div>
           <button
@@ -25,50 +49,62 @@ export function RulebookModal({ onClose }: RulebookModalProps) {
         </div>
 
         <div className="space-y-4 text-xs text-[#2A2A2A] leading-relaxed">
-          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
-            <h3 className="font-black text-sm text-[#111111]">1. Overall (Rating 50-99) — O Maior Peso</h3>
-            <p>O Rating é a métrica principal. Cada ponto de diferença ajusta a margem do duelo em {DUEL_CONFIG.ratingWeight}. Os bônus abaixo são pontos dessa margem, não porcentagem.</p>
-          </div>
+          <Section title="1. Sorteio e draft">
+            <p>Cada sorteio traz um treinador, em um momento da carreira. Escolha um Pokémon dele e encaixe em um slot que aceite uma das suas funções.</p>
+            <p>• São {DRAFT_CONFIG.trainerRerolls} trocas de treinador e {DRAFT_CONFIG.momentRerolls} de momento para o draft inteiro.</p>
+            <p>• Para abrir espaço, clique em um Pokémon do campo e mova-o para outro slot, ou troque dois de lugar.</p>
+            <p>• Se ninguém couber e as trocas não resolverem, o próximo sorteio é grátis e traz alguém que cabe.</p>
+          </Section>
 
-          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
-            <h3 className="font-black text-sm text-[#111111]">2. Triângulo Tático Simétrico</h3>
-            <p>• <strong>Veloz vs Ofensivo Frágil</strong>: Veloz ganha iniciativa (+{DUEL_CONFIG.initiative.bonus}) sobre atacantes com defesa baixa.</p>
-            <p>• <strong>Tanque anula Velocidade</strong>: Se a Defesa for ≥ {DUEL_CONFIG.tankDefense}, a velocidade do rival perde relevância.</p>
-            <p>• <strong>Defesa</strong>: Defesa excedente anula o ataque rival, mas não vira ataque próprio.</p>
-          </div>
+          <Section title="2. Rating: o maior peso">
+            <p>Cada ponto de diferença no Rating muda a margem do duelo em {format(DUEL_CONFIG.ratingWeight)}. Todos os bônus deste guia são pontos dessa margem, não porcentagem: em um duelo igual, +3 leva a chance de 50% para cerca de {chance(3)}%, e +15, para cerca de {chance(15)}%.</p>
+          </Section>
 
-          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
-            <h3 className="font-black text-sm text-[#111111]">3. Passiva de Suporte Exige Slot de Suporte!</h3>
-            <p>Quem ocupa o slot <strong>Suporte</strong> ajuda o time todo, mesmo sem ser escalado na partida. Sem passiva própria, vale +{SUPPORT_CONFIG.defaultBonus}.</p>
-          </div>
+          <Section title="3. Ataque, defesa e velocidade">
+            <p>• <strong>Ataque</strong>: conta o que passar da Defesa do rival, com peso {format(DUEL_CONFIG.attackVsDefenseWeight)}. Defesa sobrando não vira ataque.</p>
+            <p>• <strong>Velocidade</strong>: tem peso {format(DUEL_CONFIG.speedWeight)}, que cai para {format(DUEL_CONFIG.speedWeightAgainstTank)} contra um tanque (Defesa {DUEL_CONFIG.tankDefense} ou mais).</p>
+            <p>• <strong>Iniciativa</strong>: +{format(initiative.bonus)} para quem tem Velocidade {initiative.minSpeed} ou mais contra um atacante frágil (Ataque {initiative.minTargetOffense} ou mais e Defesa abaixo de {initiative.maxTargetDefense}).</p>
+          </Section>
 
-          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
-            <h3 className="font-black text-sm text-[#111111]">4. Níveis de Dificuldade</h3>
+          <Section title="4. Função ideal e suporte">
+            <p>• <strong>Função ideal (★)</strong>: o Pokémon no slot da sua função principal ganha +{format(DUEL_CONFIG.positionBonus)}.</p>
+            <p>• <strong>Suporte</strong>: quem ocupa um slot Suporte ajuda o time todo, mesmo sem ser escalado. Vale o número da habilidade dele ou, sem habilidade, +{format(SUPPORT_CONFIG.defaultBonus)}. Fora do slot Suporte, a habilidade não conta.</p>
+            <p>Com dois ou mais suportes, o maior bônus conta inteiro e cada um dos outros conta {format(SUPPORT_CONFIG.extraSupportShare * 100)}% do seu valor.</p>
+            <p>O adversário segue a mesma regra, com cada Pokémon na sua função principal.</p>
+          </Section>
+
+          <Section title="5. Tipos">
+            <p>Um golpe supereficaz vale {format(TYPE_CONFIG.superEffective)}, cada resistência tira {format(TYPE_CONFIG.resisted)} e a imunidade tira {format(TYPE_CONFIG.immune)}. A vantagem de um lado desconta a do outro, e o total fica entre -{TYPE_CONFIG.cap} e +{TYPE_CONFIG.cap}.</p>
+            <p>Repetir tipo custa caro: com {TYPE_CONFIG.repeatedFrom} Pokémon do mesmo tipo o time perde {format(TYPE_CONFIG.penaltyPerRepeated)}, e mais {format(TYPE_CONFIG.penaltyPerRepeated)} a cada repetição seguinte.</p>
+          </Section>
+
+          <Section title="6. Dificuldade">
             <p>Cada nível soma ou tira pontos do jogador em todos os duelos.</p>
-            <p>• <strong>Fácil ({formatPlayerBonus('facil')})</strong>: IA escolhe ao acaso.</p>
-            <p>• <strong>Médio ({formatPlayerBonus('medio')})</strong>: IA escala seus melhores Pokémon e counters diretos.</p>
-            <p>• <strong>Difícil ({formatPlayerBonus('dificil')})</strong>: IA dá mais peso aos counters e, contra times muito ofensivos, também a Velozes e Tanques.</p>
+            <p>• <strong>Fácil ({formatPlayerBonus('facil')})</strong>: o adversário escala ao acaso.</p>
+            <p>• <strong>Médio ({formatPlayerBonus('medio')})</strong>: ele prefere os melhores ratings e quem tem vantagem de tipo contra o seu time.</p>
+            <p>• <strong>Difícil ({formatPlayerBonus('dificil')})</strong>: a vantagem de tipo pesa mais e ele valoriza Suportes. Contra times muito ofensivos, também busca Velozes e tanques.</p>
             <p>Dificuldade e modo ficam travados quando a campanha começa.</p>
-          </div>
+          </Section>
 
-          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
-            <h3 className="font-black text-sm text-[#111111]">5. Tipos</h3>
-            <p>A vantagem de tipo vai de -{TYPE_CONFIG.cap} a +{TYPE_CONFIG.cap}, contando fraquezas, resistências e imunidades dos dois lados.</p>
-            <p>A partir de {TYPE_CONFIG.repeatedFrom} Pokémon do mesmo tipo, o time perde {TYPE_CONFIG.penaltyPerRepeated} por repetição.</p>
-          </div>
-
-          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
-            <h3 className="font-black text-sm text-[#111111]">6. Campanha e Eliminação</h3>
-            <p>São 7 partidas. No grupo, é preciso vencer {ELIMINATION_CONFIG.groupWinsNeeded} das 3.</p>
+          <Section title="7. Campanha e eliminação">
+            <p>São {ROUNDS.length} partidas: {groupRounds} de grupo, oitavas, quartas, semifinal e final. Você escala 3 Pokémon por partida; na final, entram os 6.</p>
+            {ELIMINATION_CONFIG.groupWinsNeeded > 0 && (
+              <p>No grupo, é preciso vencer {ELIMINATION_CONFIG.groupWinsNeeded} das {groupRounds}.</p>
+            )}
             <p>{ELIMINATION_CONFIG.knockoutLossEnds ? 'Das oitavas em diante, uma derrota encerra a campanha.' : 'Das oitavas em diante, a campanha segue mesmo com derrota.'}</p>
-          </div>
+            <p>"Pular Campanha Toda" joga o que falta com as mesmas regras, escalando os seus 3 melhores ratings.</p>
+          </Section>
 
-          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
-            <h3 className="font-black text-sm text-[#111111]">7. Modos e Desempate</h3>
-            <p>• <strong>1v1</strong>: cada Pokémon luta uma vez.</p>
-            <p>• <strong>Contínuo</strong>: quem vence continua, com fadiga de {DUEL_CONFIG.fatiguePerWin} por vitória seguida.</p>
-            <p>• <strong>Desempate</strong>: a final em 1v1 pode empatar. Os 6 voltam, do mais veloz ao mais lento, no formato Contínuo.</p>
-          </div>
+          <Section title="8. Modos e desempate">
+            <p>• <strong>1v1</strong>: cada Pokémon luta uma vez, na ordem em que foi escolhido.</p>
+            <p>• <strong>Contínuo</strong>: quem vence continua, com {DUEL_CONFIG.fatiguePerWin} pontos a menos por vitória seguida, até um time ficar sem Pokémon.</p>
+            <p>• <strong>Desempate</strong>: a final em 1v1 pode terminar empatada. Os 6 voltam, do mais veloz ao mais lento, no formato Contínuo.</p>
+          </Section>
+
+          <Section title="9. Conquistas">
+            <p>• <strong>Invicto</strong>: vencer as {ROUNDS.length} partidas. • <strong>Run Perfeita</strong>: vencer todas sem perder nenhuma luta.</p>
+            <p>• <strong>Saldo de KOs</strong>: lutas vencidas menos perdidas, sem contar o desempate.</p>
+          </Section>
         </div>
 
         <div className="pt-2 flex justify-end">

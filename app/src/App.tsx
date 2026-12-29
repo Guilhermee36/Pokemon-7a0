@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import confetti from 'canvas-confetti'
 import { GameHeader } from './components/GameHeader'
 import { PassiveTooltip } from './components/PassiveTooltip'
 import { RulebookModal } from './components/RulebookModal'
+import { toRunInsert } from './data/runHistory'
+import { saveRun } from './data/runRepository'
 import { loadPlayableTrainers } from './data/trainerRepository'
 import { createCampaign, playRound, skipCampaign, type Campaign } from './engine/campaign'
 import {
@@ -19,14 +21,20 @@ import {
   type DraftState,
 } from './engine/draft'
 import { exportBattleLog } from './screens/battleLog'
+import { readStored, writeStored } from './screens/browserStorage'
 import { BattleRunningScreen } from './screens/BattleRunningScreen'
 import { BattleStrategyScreen } from './screens/BattleStrategyScreen'
 import { CatalogErrorScreen } from './screens/CatalogErrorScreen'
 import { CatalogLoadingScreen } from './screens/CatalogLoadingScreen'
 import { DraftScreen } from './screens/DraftScreen'
 import { FormationScreen } from './screens/FormationScreen'
-import type { GamePhase, HoveredPassive } from './screens/gameTypes'
+import type { GamePhase, HoveredPassive, SaveStatus } from './screens/gameTypes'
+import { HistoryScreen } from './screens/HistoryScreen'
+import { addLocalRun, removeLocalRun } from './screens/localHistory'
+import { prefersReducedMotion } from './screens/motion'
 import { ResultsScreen } from './screens/ResultsScreen'
+import type { RouletteKind } from './screens/roulette'
+import { restoreDraft, SAVED_DRAFT_KEY, toSavedDraft } from './screens/savedDraft'
 import type { BattleMode, Difficulty, Formation, Pokemon, TrainerMoment } from './types/game'
 
 /** As telas só guardam o estado e mostram o resultado: as regras ficam em `engine/`. */
@@ -42,6 +50,9 @@ export function App() {
   const [draft, setDraft] = useState<DraftState | null>(null)
   const [selectedPokemonToPlace, setSelectedPokemonToPlace] = useState<Pokemon | null>(null)
   const [movingSlot, setMovingSlot] = useState<number | null>(null)
+  const [roulette, setRoulette] = useState<RouletteKind | null>(null)
+  const [storedDraft, setStoredDraft] = useState(() => readStored(SAVED_DRAFT_KEY))
+  const savedDraft = useMemo(() => restoreDraft(storedDraft, trainers), [storedDraft, trainers])
 
   // Tooltip Flutuante para Habilidades
   const [hoveredPassive, setHoveredPassive] = useState<HoveredPassive | null>(null)
@@ -54,6 +65,9 @@ export function App() {
   const [shownRound, setShownRound] = useState(0)
   const [playerLineup, setPlayerLineup] = useState<number[]>([])
   const [currentDuelStep, setCurrentDuelStep] = useState(0)
+  const [saveStatus, setSaveStatus] = useState<{ campaign: Campaign | null; status: SaveStatus }>({ campaign: null, status: 'salvando' })
+  /** Tela para onde o histórico volta. */
+  const [historyOrigin, setHistoryOrigin] = useState<GamePhase>('formation')
 
   const reloadCatalog = useCallback(async () => {
     try {
@@ -72,22 +86,44 @@ export function App() {
     void reloadCatalog()
   }, [reloadCatalog])
 
+  // Fechar ou recarregar a página no meio do draft não perde o time.
+  useEffect(() => {
+    if (phase === 'draft' && draft) {
+      writeStored(SAVED_DRAFT_KEY, toSavedDraft({ draft, difficulty, battleMode }))
+    }
+  }, [phase, draft, difficulty, battleMode])
+
+  const forgetDraft = () => {
+    writeStored(SAVED_DRAFT_KEY, null)
+    setStoredDraft(null)
+  }
+
   const retryCatalog = () => {
     setIsCatalogLoading(true)
     setCatalogError(null)
     void reloadCatalog()
   }
 
-  /** Atualiza o draft depois de um sorteio e limpa o que estava selecionado. */
-  const updateDraft = (next: DraftState) => {
+  /** Atualiza o draft, gira a roleta se houve sorteio e limpa o que estava selecionado. */
+  const updateDraft = (next: DraftState, spin: RouletteKind | null) => {
     setDraft(next)
+    setRoulette(prefersReducedMotion() ? null : spin)
     setSelectedPokemonToPlace(null)
     setMovingSlot(null)
     setHoveredPassive(null)
   }
 
   const startNewRun = (formation: Formation) => {
-    updateDraft(startDraft(trainers, formation, `${Date.now()}-${Math.random()}`))
+    updateDraft(startDraft(trainers, formation, `${Date.now()}-${Math.random()}`), 'treinador')
+    setCampaign(null)
+    setPhase('draft')
+  }
+
+  const resumeDraft = () => {
+    if (!savedDraft) return
+    setDifficulty(savedDraft.difficulty)
+    setBattleMode(savedDraft.battleMode)
+    updateDraft(savedDraft.draft, null)
     setCampaign(null)
     setPhase('draft')
   }
@@ -123,8 +159,9 @@ export function App() {
       return
     }
 
-    updateDraft(pick.state)
-    if (isDraftComplete(pick.state)) startCampaign(pick.state)
+    const isComplete = isDraftComplete(pick.state)
+    updateDraft(pick.state, isComplete ? null : 'treinador')
+    if (isComplete) startCampaign(pick.state)
   }
 
   const startCampaign = ({ team, formation }: DraftState) => {
@@ -135,6 +172,7 @@ export function App() {
       difficulty,
       mode: battleMode,
     }, Math.random))
+    forgetDraft()
     setPlayerLineup([])
     setPhase('battle-strategy')
   }
@@ -163,7 +201,25 @@ export function App() {
     setPhase('battle-running')
   }
 
+  /** Guarda primeiro no navegador, e tira de lá quando o banco confirma. */
+  const storeRun = async (finished: Campaign) => {
+    const localId = crypto.randomUUID()
+    const isLocal = addLocalRun(toRunInsert(finished, localId))
+    setSaveStatus({ campaign: finished, status: 'salvando' })
+    const { saved } = await saveRun(finished)
+    if (saved) removeLocalRun(localId)
+    const status = saved ? 'salva' : isLocal ? 'local' : 'falhou'
+    // Uma resposta atrasada não pode mudar o aviso da campanha seguinte.
+    setSaveStatus(current => (current.campaign === finished ? { campaign: finished, status } : current))
+  }
+
+  const openHistory = () => {
+    setHistoryOrigin(phase)
+    setPhase('history')
+  }
+
   const showResults = (finished: Campaign) => {
+    void storeRun(finished)
     setPhase('results')
     if (finished.status === 'campeao') {
       void confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } })
@@ -201,7 +257,7 @@ export function App() {
         team={draft?.team ?? []}
         difficulty={difficulty}
         battleMode={battleMode}
-        showTeamStatus={phase !== 'formation'}
+        showTeamStatus={phase !== 'formation' && phase !== 'history'}
         isLocked={phase === 'battle-strategy' || phase === 'battle-running'}
         onDifficultyChange={setDifficulty}
         onBattleModeChange={setBattleMode}
@@ -211,10 +267,24 @@ export function App() {
       {showRulebook && <RulebookModal onClose={() => setShowRulebook(false)} />}
 
       <main className="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
-        {phase === 'formation' && <FormationScreen onSelectFormation={startNewRun} />}
+        {phase === 'formation' && (
+          <FormationScreen
+            onSelectFormation={startNewRun}
+            savedDraft={savedDraft?.draft ?? null}
+            onResumeDraft={resumeDraft}
+            onDiscardDraft={forgetDraft}
+            onOpenHistory={openHistory}
+          />
+        )}
+
+        {phase === 'history' && <HistoryScreen onBack={() => setPhase(historyOrigin)} />}
 
         {phase === 'draft' && draft && (
           <DraftScreen
+            catalog={trainers}
+            roulette={roulette}
+            drawKey={`${draft.seed}:${draft.draws}`}
+            onRouletteDone={() => setRoulette(null)}
             formation={draft.formation}
             team={draft.team}
             currentTrainer={draft.current}
@@ -225,9 +295,9 @@ export function App() {
             canRerollTrainer={canRerollTrainer(draft, trainers)}
             canRerollMoment={canRerollMoment(draft, trainers)}
             isStuck={isDraftStuck(draft, trainers)}
-            onTrainerReroll={() => updateDraft(rerollTrainer(draft, trainers))}
-            onMomentReroll={() => updateDraft(rerollMoment(draft, trainers))}
-            onForceDraw={() => updateDraft(forceDraw(draft, trainers))}
+            onTrainerReroll={() => updateDraft(rerollTrainer(draft, trainers), 'treinador')}
+            onMomentReroll={() => updateDraft(rerollMoment(draft, trainers), 'momento')}
+            onForceDraw={() => updateDraft(forceDraw(draft, trainers), 'treinador')}
             onSelectPokemon={pokemon => {
               setSelectedPokemonToPlace(pokemon)
               setMovingSlot(null)
@@ -260,6 +330,8 @@ export function App() {
         {phase === 'results' && campaign && (
           <ResultsScreen
             campaign={campaign}
+            saveStatus={saveStatus.status}
+            onOpenHistory={openHistory}
             onPlayAgain={() => setPhase('formation')}
             onExportLog={() => exportBattleLog(campaign)}
           />

@@ -2,6 +2,7 @@ import { RefreshCw, RotateCcw, Sparkles, Star } from 'lucide-react'
 import { canFitInTeam, getRosterCandidates, isCompatible, isRosterSlotAlreadyInTeam, type Team } from '../engine/draft'
 import type { HoveredPassive } from '../screens/gameTypes'
 import type { Formation, Pokemon, TrainerMoment } from '../types/game'
+import { PokemonSprite } from './PokemonSprite'
 
 interface TrainerDraftPanelProps {
   formation: Formation
@@ -128,7 +129,7 @@ export function TrainerDraftPanel({
                 }`}
               >
                 <div className="flex items-center gap-2.5 overflow-hidden">
-                  <img src={poke.sprite} alt="" className="w-10 h-10 object-contain" />
+                  <PokemonSprite src={poke.sprite} className="w-10 h-10 object-contain" />
                   <div>
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-xs font-black text-[#111111]">{poke.species}</span>
@@ -157,6 +158,7 @@ export function TrainerDraftPanel({
                           onHoverPassive({
                             name: poke.passive!.name,
                             desc: poke.passive!.description,
+                            value: poke.passive!.value,
                             x: rect.right,
                             y: rect.top
                           })

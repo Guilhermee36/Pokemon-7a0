@@ -1,11 +1,24 @@
+import { History, Play } from 'lucide-react'
 import { FormationCard } from '../components/FormationCard'
+import type { DraftState } from '../engine/draft'
 import { FORMATIONS, type Formation } from '../types/game'
 
 interface FormationScreenProps {
   onSelectFormation: (formation: Formation) => void
+  /** Draft interrompido que ainda pode continuar. */
+  savedDraft: DraftState | null
+  onResumeDraft: () => void
+  onDiscardDraft: () => void
+  onOpenHistory: () => void
 }
 
-export function FormationScreen({ onSelectFormation }: FormationScreenProps) {
+export function FormationScreen({
+  onSelectFormation,
+  savedDraft,
+  onResumeDraft,
+  onDiscardDraft,
+  onOpenHistory,
+}: FormationScreenProps) {
   return (
     <div className="max-w-4xl mx-auto w-full text-center space-y-5">
       <div className="space-y-1.5">
@@ -17,6 +30,33 @@ export function FormationScreen({ onSelectFormation }: FormationScreenProps) {
           Defina a distribuição dos 6 slots funcionais no campo de batalha 3x2.
         </p>
       </div>
+
+      {savedDraft && (
+        <section className="max-w-2xl mx-auto bg-[#FFFFFF] border-2 border-[#E24E34] rounded-xl p-4 text-left shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-black text-[#111111]">Você tem um draft pela metade</h3>
+            <p className="text-xs text-[#736E58] font-medium">
+              {savedDraft.formation.name}, com {savedDraft.team.filter(pokemon => pokemon !== null).length} de 6 Pokémon.
+              Escolher uma formação abaixo começa outro no lugar dele.
+            </p>
+          </div>
+          <div className="flex gap-2 shrink-0">
+            <button
+              onClick={onDiscardDraft}
+              className="py-2 px-3 rounded-lg bg-[#F7F4E9] hover:bg-[#EFEAD8] border border-[#D5CFB1] text-xs font-black uppercase text-[#4A4533] cursor-pointer"
+            >
+              Descartar
+            </button>
+            <button
+              onClick={onResumeDraft}
+              className="flex-1 py-2 px-4 rounded-lg bg-[#E24E34] hover:bg-[#C93B23] text-white text-xs font-black uppercase flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Play className="w-3.5 h-3.5" />
+              Continuar draft
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Grid 3 em cima e 2 embaixo */}
       <div className="space-y-3">
@@ -34,6 +74,14 @@ export function FormationScreen({ onSelectFormation }: FormationScreenProps) {
           ))}
         </div>
       </div>
+
+      <button
+        onClick={onOpenHistory}
+        className="inline-flex items-center gap-2 py-2 px-4 rounded-lg bg-[#FFFFFF] hover:bg-[#FAF8F2] border-2 border-[#1A1A1A] text-xs font-black uppercase cursor-pointer shadow-xs"
+      >
+        <History className="w-4 h-4 text-[#E24E34]" />
+        Histórico de partidas
+      </button>
     </div>
   )
 }

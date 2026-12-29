@@ -1,0 +1,88 @@
+{
+  "batch": 3,
+  "migration": "202612290004_add_rosters_batch_03.sql",
+  "description": "10 momentos, 4 do anime e 6 dos jogos",
+  "replaces": [],
+  "moments": {
+    "gary_anime_silver_ash": {
+      "name": "Gary Oak",
+      "trainerKey": "gary",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "tyson_anime_hoenn_ash": {
+      "name": "Tyson",
+      "trainerKey": "tyson",
+      "content": "Ruby and Sapphire",
+      "moment": "Hoenn e Grande Festival",
+      "generation": 3,
+      "apex": false
+    },
+    "brandon_anime_frontier_ash": {
+      "name": "Brandon",
+      "trainerKey": "brandon",
+      "content": "Ruby and Sapphire",
+      "moment": "Battle Frontier de Kanto",
+      "generation": 3,
+      "apex": false
+    },
+    "cameron_anime_unova_ash": {
+      "name": "Cameron",
+      "trainerKey": "cameron",
+      "content": "Black & White",
+      "moment": "Unova e Liga Vertress",
+      "generation": 5,
+      "apex": false
+    },
+    "guzma_game_sm_aether": {
+      "name": "Guzma",
+      "trainerKey": "guzma",
+      "content": "Sun/Moon",
+      "moment": "Alola — desafios das ilhas e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "wallace_game_emerald_champion": {
+      "name": "Wallace",
+      "trainerKey": "wallace",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "iris_game_b2w2_champion": {
+      "name": "Iris",
+      "trainerKey": "iris",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "diantha_game_xy_champion": {
+      "name": "Diantha",
+      "trainerKey": "diantha",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "volo_game_pla_temple": {
+      "name": "Volo",
+      "trainerKey": "volo",
+      "content": "Legends: Arceus",
+      "moment": "Hisui — expedição e pós-jogo",
+      "generation": 8,
+      "apex": false
+    },
+    "kieran_game_sv_champion": {
+      "name": "Kieran",
+      "trainerKey": "kieran",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    }
+  }
+}

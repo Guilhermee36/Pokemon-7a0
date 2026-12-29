@@ -1,16 +1,18 @@
 import { isCompatible, movePokemon, type Team } from '../engine/draft'
 import type { Formation, Pokemon } from '../types/game'
+import { PokemonSprite } from './PokemonSprite'
 
 interface StadiumFieldProps {
   formation: Formation
   team: Team
   selectedPokemonToPlace: Pokemon | null
   movingSlot: number | null
+  isDrawing: boolean
   onSlotClick: (slotIndex: number) => void
 }
 
 /** Lado direito do draft: estádio com os 6 slots em grade 3x2. */
-export function StadiumField({ formation, team, selectedPokemonToPlace, movingSlot, onSlotClick }: StadiumFieldProps) {
+export function StadiumField({ formation, team, selectedPokemonToPlace, movingSlot, isDrawing, onSlotClick }: StadiumFieldProps) {
   const filledCount = team.filter(pokemon => pokemon !== null).length
   const movingPokemon = movingSlot === null ? null : team[movingSlot]
   const pokemonToFit = movingPokemon ?? selectedPokemonToPlace
@@ -27,6 +29,8 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
               ? `Mova ${movingPokemon.species} para um slot destacado, ou clique nele de novo para cancelar`
               : selectedPokemonToPlace
               ? `Encaixe ${selectedPokemonToPlace.species} em um slot compatível (${selectedPokemonToPlace.roles.join(', ')})`
+              : isDrawing
+              ? 'Sorteando quem oferece o próximo Pokémon…'
               : filledCount > 0
               ? 'Escolha um Pokémon à esquerda, ou clique em um do campo para mudá-lo de lugar'
               : 'Escolha um Pokémon à esquerda para alocar no campo'}
@@ -90,7 +94,7 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
 
                 {poke ? (
                   <div className="flex flex-col items-center text-center">
-                    <img src={poke.sprite} alt="" className="w-16 h-16 object-contain filter drop-shadow-md my-0.5" />
+                    <PokemonSprite src={poke.sprite} className="w-16 h-16 object-contain filter drop-shadow-md my-0.5" />
                     <p className="text-[11px] font-black text-white leading-tight">{poke.species}</p>
                     {poke.primaryRole === role && (
                       <span className="text-[8px] font-black text-amber-300 uppercase tracking-widest mt-0.5">

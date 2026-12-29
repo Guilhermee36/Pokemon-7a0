@@ -1,0 +1,88 @@
+{
+  "batch": 2,
+  "migration": "202612290003_add_rosters_batch_02.sql",
+  "description": "10 momentos de dez treinadores do anime",
+  "replaces": [],
+  "moments": {
+    "ritchie_anime_indigo_ash": {
+      "name": "Ritchie",
+      "trainerKey": "ritchie",
+      "content": "The Beginning",
+      "moment": "Kanto e Liga Índigo",
+      "generation": 1,
+      "apex": false
+    },
+    "bugsy_anime_azalea_ash": {
+      "name": "Bugsy",
+      "trainerKey": "bugsy",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "whitney_anime_goldenrod_ash": {
+      "name": "Whitney",
+      "trainerKey": "whitney",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "norman_anime_petalburg_ash": {
+      "name": "Norman",
+      "trainerKey": "norman",
+      "content": "Ruby and Sapphire",
+      "moment": "Hoenn e Grande Festival",
+      "generation": 3,
+      "apex": false
+    },
+    "gardenia_anime_eterna_ash": {
+      "name": "Gardenia",
+      "trainerKey": "gardenia",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "elesa_anime_nimbasa_ash": {
+      "name": "Elesa",
+      "trainerKey": "elesa",
+      "content": "Black & White",
+      "moment": "Unova e Liga Vertress",
+      "generation": 5,
+      "apex": false
+    },
+    "ramos_anime_coumarine_ash": {
+      "name": "Ramos",
+      "trainerKey": "ramos",
+      "content": "XY",
+      "moment": "Kalos e Liga Lumiose",
+      "generation": 6,
+      "apex": false
+    },
+    "drake_anime_orange_ash": {
+      "name": "Drake",
+      "trainerKey": "drake",
+      "content": "The Beginning",
+      "moment": "Ilhas Laranja",
+      "generation": 1,
+      "apex": false
+    },
+    "paul_anime_sinnoh_ash": {
+      "name": "Paul",
+      "trainerKey": "paul",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "alain_anime_kalos_ash": {
+      "name": "Alain",
+      "trainerKey": "alain",
+      "content": "XY",
+      "moment": "Kalos e Liga Lumiose",
+      "generation": 6,
+      "apex": false
+    }
+  }
+}

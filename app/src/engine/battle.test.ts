@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { simulateDuel } from './battle.ts'
-import { TYPE_CONFIG } from './config.ts'
+import { formatPlayerBonus, SUPPORT_CONFIG, TYPE_CONFIG } from './config.ts'
 import { makePokemon } from './fixtures.ts'
 import { getOpponentSlotRoles, getSupportBonus } from './support.ts'
 import { getTypeMargin, getTypeMultiplier, TYPE_CHART, TYPE_IMMUNE, TYPE_RESISTED_BY } from './types.ts'
@@ -47,14 +47,24 @@ test('duelo usa o gerador recebido', () => {
   assert.equal(duel(0.5).winner, 'opponent')
 })
 
-test('suporte segue a mesma regra nos dois lados', () => {
+test('suporte segue a mesma regra nos dois lados, e o segundo vale só uma parte', () => {
   const passive = { id: 'p', name: 'p', description: '', effectType: 'team_rating' as const, value: 4 }
   const team = [
     makePokemon({ primaryRole: 'Suporte', passive }),
     makePokemon({ primaryRole: 'Suporte' }), // sem efeito próprio: 3
     makePokemon({ primaryRole: 'Defensivo', passive }), // fora da função: 0
   ]
-  assert.equal(getSupportBonus(team, getOpponentSlotRoles(team)), 7)
-  assert.equal(getSupportBonus(team, ['Suporte', 'Suporte', 'Defensivo']), 7)
+  const both = 4 + SUPPORT_CONFIG.defaultBonus * SUPPORT_CONFIG.extraSupportShare
+  assert.equal(getSupportBonus(team, getOpponentSlotRoles(team)), both)
+  assert.equal(getSupportBonus(team, ['Suporte', 'Suporte', 'Defensivo']), both)
+  assert.equal(getSupportBonus(team, ['Ofensivo', 'Suporte', 'Ofensivo']), 3)
+  assert.equal(getSupportBonus(team, ['Ofensivo', 'Ofensivo', 'Ofensivo']), 0)
   assert.equal(getSupportBonus(team, ['Ofensivo', 'Ofensivo', 'Suporte']), 4)
+})
+
+test('ajuste da dificuldade aparece com sinal e vírgula', () => {
+  for (const difficulty of ['facil', 'medio', 'dificil'] as const) {
+    assert.match(formatPlayerBonus(difficulty), /^(0|[+-]\d+(,\d+)?)$/)
+  }
+  assert.ok(formatPlayerBonus('facil').startsWith('+'))
 })

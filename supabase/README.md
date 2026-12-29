@@ -13,9 +13,11 @@ no navegador ou salva no repositório.
   `status = approved` e `game_id` entram no jogo.
 - `trainer_pokemon`: até seis vagas independentes por candidato, com atributos
   de batalha e identidade por slot. Espécies repetidas continuam independentes.
+- `campaign_runs`: uma linha por campanha terminada, com time, partidas e
+  conquistas. Cada jogador só lê e inclui as próprias linhas.
 
-A migração em `migrations/` habilita RLS e leitura pública. Escritas pelo
-navegador permanecem bloqueadas; alterações administrativas devem passar por
+As migrações habilitam RLS. O catálogo tem leitura pública e escritas pelo
+navegador bloqueadas; alterações administrativas devem passar por
 migrações, seed ou ambiente servidor com `service_role`.
 
 ## Verificação
@@ -27,15 +29,49 @@ npm run db:verify
 
 O comando só lê o banco, com a chave pública do jogo. Ele confere os totais, os
 elencos, os lotes aprovados na curadoria e as versões que eles substituem. Se
-faltar um lote, diz qual arquivo executar e termina com erro.
+faltar um lote, diz qual arquivo executar e termina com erro. A linha "Histórico
+de partidas" diz se ele está ligado ou o que falta; ela não gera erro, porque o
+jogo funciona sem o histórico.
+
+## Ligar o histórico de partidas
+
+Não depende de nenhum lote e pode ser feito antes ou depois deles.
+
+1. No painel do Supabase, abra **SQL Editor** e uma consulta nova. Cole
+   `migrations/202612290002_create_campaign_runs.sql` inteiro e clique em **Run**.
+2. Abra **Authentication**, a página dos provedores de login
+   (<https://supabase.com/dashboard/project/_/auth/providers>), ligue **Allow
+   anonymous sign-ins** e salve. **Allow new users to sign up** também precisa
+   estar ligado.
+3. Rode `npm run db:verify`. Deve aparecer "Histórico de partidas: ligado."
+
+O jogo cria um jogador anônimo na primeira campanha terminada, sem pedir
+cadastro. O histórico fica preso àquele navegador: limpar os dados dele ou trocar
+de aparelho começa um histórico novo. Os resultados vêm do navegador, então não
+servem de prova para um ranking.
+
+O Supabase aceita, por padrão, 30 logins anônimos por hora em cada IP e não apaga
+jogadores antigos sozinho. Antes de publicar o jogo, avalie ligar o CAPTCHA, que
+também exige mudança no jogo.
+
+Para parar todas as gravações sem perder nada:
+
+```sql
+revoke insert on public.campaign_runs from authenticated;
+```
+
+Para voltar a gravar, execute a migração do histórico de novo.
 
 ## Aplicar um lote no Supabase
 
-1. Rode `npm run db:verify`. Antes do lote, a única pendência deve ser
+1. Rode `npm run db:verify`. Antes do lote, a única pendência da lista deve ser
    "Lote N ainda não foi aplicado".
 2. No painel do Supabase, abra o projeto, **SQL Editor** e uma consulta nova.
 3. Cole o arquivo inteiro do lote, de `begin;` a `commit;`, e clique em **Run**.
    Lote 1: `migrations/202612290001_add_ash_rosters_batch_01.sql`.
+   Lote 2: `migrations/202612290003_add_rosters_batch_02.sql`.
+   Lote 3: `migrations/202612290004_add_rosters_batch_03.sql`.
+   Aplique os lotes em ordem.
 4. Rode `npm run db:verify` de novo. Deve aparecer "Banco conferido".
 
 Se algo falhar no meio, nada é gravado. O arquivo pode ser executado de novo.
@@ -48,6 +84,25 @@ begin;
 update public.trainer_candidates set status = 'candidate' where game_id like 'ash\_anime\_%';
 update public.trainer_candidates set status = 'approved' where game_id in ('ash-kanto', 'ash-journeys');
 commit;
+```
+
+Os lotes 2 e 3 não trocam ninguém. Para tirar um deles do jogo sem apagar nada,
+use os identificadores do mapa em `tools/database/batches/`. Exemplo do lote 2:
+
+```sql
+update public.trainer_candidates set status = 'candidate'
+where game_id in (
+  'ritchie_anime_indigo_ash',
+  'bugsy_anime_azalea_ash',
+  'whitney_anime_goldenrod_ash',
+  'norman_anime_petalburg_ash',
+  'gardenia_anime_eterna_ash',
+  'elesa_anime_nimbasa_ash',
+  'ramos_anime_coumarine_ash',
+  'drake_anime_orange_ash',
+  'paul_anime_sinnoh_ash',
+  'alain_anime_kalos_ash'
+);
 ```
 
 ## Preparar um lote novo
@@ -73,7 +128,8 @@ node tools/database/test_migrations.mjs postgresql://postgres@localhost:5432/pos
 ```
 
 O teste cria e apaga bancos temporários, por isso só aceita um PostgreSQL local.
-Ele roda tudo do zero e duas vezes seguidas, e confere que o navegador não grava.
+Ele roda tudo do zero e duas vezes seguidas, confere que o navegador não altera o
+catálogo e testa o histórico com dois jogadores diferentes.
 
 ## Seed
 

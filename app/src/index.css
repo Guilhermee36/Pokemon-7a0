@@ -25,3 +25,39 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #948C70;
 }
+
+/* Roleta do sorteio e luta. Só roda depois de `prefersReducedMotion()` liberar. */
+.roulette-reel {
+  animation: roulette-spin cubic-bezier(0.12, 0.7, 0.15, 1) both;
+}
+@keyframes roulette-spin {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--reel-end)); }
+}
+
+/* `--side` é 1 para quem ataca da esquerda e -1 para quem ataca da direita. */
+.duel-attack {
+  animation: duel-attack 1500ms ease-in-out both;
+}
+@keyframes duel-attack {
+  0% { transform: translateX(calc(var(--side) * -3rem)); opacity: 0; }
+  25%, 40% { transform: translateX(0); opacity: 1; }
+  52% { transform: translateX(calc(var(--side) * 2.5rem)) scale(1.08); }
+  64% { transform: translateX(0); }
+  76% { transform: translateX(calc(var(--side) * 2.5rem)) scale(1.08); }
+  90%, 100% { transform: translateX(0); }
+}
+
+.duel-lost {
+  filter: grayscale(1);
+  opacity: 0.45;
+  transform: translateY(0.5rem);
+  transition: all 300ms ease-out;
+}
+.duel-won {
+  transform: scale(1.1);
+  transition: transform 300ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .duel-lost, .duel-won { transition: none; }
+}

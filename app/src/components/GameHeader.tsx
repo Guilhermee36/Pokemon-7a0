@@ -38,7 +38,7 @@ export function GameHeader({
     : {}
 
   return (
-    <header className="border-b border-[#D8D2B4] bg-[#F7F4E9] px-6 py-3 flex items-center justify-between shadow-xs">
+    <header className="border-b border-[#D8D2B4] bg-[#F7F4E9] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 shadow-xs">
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 rounded-lg bg-[#E24E34] text-white flex items-center justify-center font-black text-lg shadow-xs">
           7
@@ -53,8 +53,8 @@ export function GameHeader({
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
-        <div className="hidden sm:flex items-center bg-[#E5E0C8] p-0.5 rounded-lg border border-[#D5CFB1] text-[10px] font-black uppercase">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="flex items-center bg-[#E5E0C8] p-0.5 rounded-lg border border-[#D5CFB1] text-[10px] font-black uppercase">
           <button
             {...lockProps}
             onClick={() => onDifficultyChange('facil')}
@@ -87,28 +87,30 @@ export function GameHeader({
         </button>
 
         {showTeamStatus && (
-          <div className="hidden md:flex items-center gap-3 text-xs font-bold text-[#4A4533]">
-            <div className="flex items-center bg-[#E5E0C8] p-0.5 rounded-lg border border-[#D5CFB1]">
-              <button
-                {...lockProps}
-                onClick={() => onBattleModeChange('x1')}
-                className={`px-2 py-0.5 rounded text-[10px] font-black uppercase transition-all disabled:cursor-not-allowed ${
-                  battleMode === 'x1' ? 'bg-[#111111] text-white shadow-xs' : 'text-[#736E58] hover:text-black'
-                }`}
-              >
-                1v1
-              </button>
-              <button
-                {...lockProps}
-                onClick={() => onBattleModeChange('continuo')}
-                className={`px-2 py-0.5 rounded text-[10px] font-black uppercase transition-all disabled:cursor-not-allowed ${
-                  battleMode === 'continuo' ? 'bg-[#E24E34] text-white shadow-xs' : 'text-[#736E58] hover:text-black'
-                }`}
-              >
-                Contínuo
-              </button>
-            </div>
+          <div className="flex items-center bg-[#E5E0C8] p-0.5 rounded-lg border border-[#D5CFB1]">
+            <button
+              {...lockProps}
+              onClick={() => onBattleModeChange('x1')}
+              className={`px-2 py-0.5 rounded text-[10px] font-black uppercase transition-all disabled:cursor-not-allowed ${
+                battleMode === 'x1' ? 'bg-[#111111] text-white shadow-xs' : 'text-[#736E58] hover:text-black'
+              }`}
+            >
+              1v1
+            </button>
+            <button
+              {...lockProps}
+              onClick={() => onBattleModeChange('continuo')}
+              className={`px-2 py-0.5 rounded text-[10px] font-black uppercase transition-all disabled:cursor-not-allowed ${
+                battleMode === 'continuo' ? 'bg-[#E24E34] text-white shadow-xs' : 'text-[#736E58] hover:text-black'
+              }`}
+            >
+              Contínuo
+            </button>
+          </div>
+        )}
 
+        {showTeamStatus && (
+          <div className="hidden md:flex items-center gap-3 text-xs font-bold text-[#4A4533]">
             <div className="flex items-center gap-1.5 bg-[#EDE8D0] px-3 py-1 rounded border border-[#D5CFB1]">
               <span className="text-[10px] text-[#736E58] uppercase">Rating:</span>
               <span className="text-sm font-black text-[#111111]">{avgRating || '--'}</span>
