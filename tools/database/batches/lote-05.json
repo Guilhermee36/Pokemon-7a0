@@ -1,0 +1,248 @@
+{
+  "batch": 5,
+  "migration": "202612290006_add_rosters_batch_05.sql",
+  "description": "30 momentos dos jogos de Kanto, Johto e Hoenn",
+  "replaces": [],
+  "moments": {
+    "koga_game_rb_fuchsia": {
+      "name": "Koga",
+      "trainerKey": "koga",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false
+    },
+    "blaine_game_rb_cinnabar": {
+      "name": "Blaine",
+      "trainerKey": "blaine",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false
+    },
+    "lorelei_game_rb_elite4": {
+      "name": "Lorelei",
+      "trainerKey": "lorelei",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false
+    },
+    "bruno_game_rb_elite4": {
+      "name": "Bruno",
+      "trainerKey": "bruno",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false
+    },
+    "agatha_game_rb_elite4": {
+      "name": "Agatha",
+      "trainerKey": "agatha",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false
+    },
+    "morty_game_crystal_ecruteak": {
+      "name": "Morty",
+      "trainerKey": "morty",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "jasmine_game_crystal_olivine": {
+      "name": "Jasmine",
+      "trainerKey": "jasmine",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "pryce_game_crystal_mahogany": {
+      "name": "Pryce",
+      "trainerKey": "pryce",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "clair_game_crystal_blackthorn": {
+      "name": "Clair",
+      "trainerKey": "clair",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "will_game_crystal_elite4": {
+      "name": "Will",
+      "trainerKey": "will",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "karen_game_crystal_elite4": {
+      "name": "Karen",
+      "trainerKey": "karen",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "janine_game_crystal_fuchsia": {
+      "name": "Janine",
+      "trainerKey": "janine",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "silver_game_crystal_indigo": {
+      "name": "Silver",
+      "trainerKey": "silver",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "eusine_game_crystal_cianwood": {
+      "name": "Eusine",
+      "trainerKey": "eusine",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "archer_game_crystal_radio_tower": {
+      "name": "Archer",
+      "trainerKey": "archer",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "ariana_game_crystal_radio_tower": {
+      "name": "Ariana",
+      "trainerKey": "ariana",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "petrel_game_crystal_radio_tower": {
+      "name": "Petrel",
+      "trainerKey": "petrel",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "brawly_game_emerald_dewford": {
+      "name": "Brawly",
+      "trainerKey": "brawly",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "wattson_game_emerald_mauville": {
+      "name": "Wattson",
+      "trainerKey": "wattson",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "flannery_game_emerald_lavaridge": {
+      "name": "Flannery",
+      "trainerKey": "flannery",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "winona_game_emerald_fortree": {
+      "name": "Winona",
+      "trainerKey": "winona",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "juan_game_emerald_sootopolis": {
+      "name": "Juan",
+      "trainerKey": "juan",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "sidney_game_emerald_elite4": {
+      "name": "Sidney",
+      "trainerKey": "sidney",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "phoebe_game_emerald_elite4": {
+      "name": "Phoebe",
+      "trainerKey": "phoebe",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "glacia_game_emerald_elite4": {
+      "name": "Glacia",
+      "trainerKey": "glacia",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "maxie_game_emerald_magma_hideout": {
+      "name": "Maxie",
+      "trainerKey": "maxie",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "archie_game_emerald_seafloor": {
+      "name": "Archie",
+      "trainerKey": "archie",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "tabitha_game_emerald_magma_hideout": {
+      "name": "Tabitha",
+      "trainerKey": "tabitha",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "brendan_game_emerald_lilycove": {
+      "name": "Brendan",
+      "trainerKey": "brendan",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "may_game_emerald_lilycove": {
+      "name": "May",
+      "trainerKey": "may",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    }
+  }
+}

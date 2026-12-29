@@ -67,7 +67,8 @@ for (const prefix of slotsPrefixes) if (!progressPrefixes.includes(prefix)) erro
 for (const batch of new Set(progress.map(row => row.batch))) {
   const rows = progress.filter(row => row.batch === batch)
   if (!/^[1-9]\d*$/.test(batch)) errors.push(`Lote inválido: ${batch || '(vazio)'}.`)
-  if (rows.length > 10) errors.push(`Lote ${batch}: ${rows.length} momentos; o máximo é 10.`)
+  const maxMoments = Number(batch) >= 5 ? 30 : 10
+  if (rows.length > maxMoments) errors.push(`Lote ${batch}: ${rows.length} momentos; o máximo é ${maxMoments}.`)
   if (new Set(rows.map(row => row.prefix)).size > 1) errors.push(`Lote ${batch}: aparece em mais de um par de arquivos.`)
   const orders = rows.map(row => Number(row.order)).sort((a, b) => a - b)
   if (orders.some((order, index) => order !== index + 1)) errors.push(`Lote ${batch}: order deve ir de 1 a ${rows.length}, sem repetir.`)

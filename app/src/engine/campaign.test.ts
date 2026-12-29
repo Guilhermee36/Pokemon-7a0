@@ -125,14 +125,15 @@ test('desempate usa só os Pokémon escalados na partida', () => {
   assert.equal(match.won, true)
 })
 
-test('o ajuste da dificuldade ajuda no fácil e pesa cada vez mais no médio e no difícil', () => {
+test('o ajuste da dificuldade ajuda no fácil, pesa no difícil e fica no meio no médio', () => {
   const bonus = (difficulty: Difficulty) => playMatch({
     playerTeam: team, formation, playerLineup: [0], opponent: trainers[0], opponentLineup: [0], mode: 'x1', difficulty,
   }, WIN).duels[0].breakdown.difficultyBonus
   assert.equal(bonus('facil'), DIFFICULTY_CONFIG.facil.playerBonus)
   assert.ok(bonus('facil') > 0)
-  assert.ok(bonus('medio') < 0)
+  assert.ok(bonus('medio') < bonus('facil'))
   assert.ok(bonus('dificil') < bonus('medio'))
+  assert.ok(bonus('dificil') < 0)
 })
 
 test('final com elenco curto repete a ordem em vez de falhar', () => {

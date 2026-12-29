@@ -32,7 +32,7 @@ Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e 
 - Suporte com efeito próprio vale o valor cadastrado. Sem efeito próprio, vale 3 pontos.
 - Com dois ou mais suportes, o maior bônus conta inteiro e cada um dos outros conta um quarto. Sem isso, a formação Tática, com dois slots de Suporte, ganhava até o dobro de títulos das outras.
 - Todos os efeitos de suporte são um bônus geral para o time. As descrições mais específicas do catálogo (fadiga, velocidade, escudo de tipo) ainda não têm efeito diferente.
-- Em todos os duelos, a dificuldade soma ou tira pontos do jogador: +3 no fácil, -1 no médio e -6 no difícil.
+- Em todos os duelos, a dificuldade soma ou tira pontos do jogador: +5 no fácil, +1 no médio e -4 no difícil.
 - **Meta de título:** cerca de 25% no fácil, 12% no médio e 5% no difícil, para quem faz um bom draft. A meta é medida com um jogador que escala os melhores ratings, nos dois modos. Resultados e forma de ajustar em `BALANCEAMENTO.md`.
 
 ## Sorteio e draft

@@ -1,0 +1,88 @@
+{
+  "batch": 4,
+  "migration": "202612290005_add_rosters_batch_04.sql",
+  "description": "10 momentos dos jogos",
+  "replaces": [],
+  "moments": {
+    "erika_game_rb_celadon": {
+      "name": "Erika",
+      "trainerKey": "erika",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false
+    },
+    "surge_game_rb_vermilion": {
+      "name": "Lt. Surge",
+      "trainerKey": "surge",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false
+    },
+    "roxanne_game_emerald_rustboro": {
+      "name": "Roxanne",
+      "trainerKey": "roxanne",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "sabrina_game_rb_saffron": {
+      "name": "Sabrina",
+      "trainerKey": "sabrina",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false
+    },
+    "wally_game_emerald_victory": {
+      "name": "Wally",
+      "trainerKey": "wally",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "cyrus_game_platinum_distortion": {
+      "name": "Cyrus",
+      "trainerKey": "cyrus",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "raihan_game_swsh_hammerlocke": {
+      "name": "Raihan",
+      "trainerKey": "raihan",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "geeta_game_sv_champion": {
+      "name": "Geeta",
+      "trainerKey": "geeta",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "n_game_black_castle": {
+      "name": "N",
+      "trainerKey": "n",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "alder_game_bw_champion": {
+      "name": "Alder",
+      "trainerKey": "alder",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    }
+  }
+}

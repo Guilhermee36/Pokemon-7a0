@@ -4,7 +4,7 @@ Este documento permite que outra IA continue a definição dos times sem depende
 
 ## Objetivo
 
-Definir times de Pokémon por **treinador e momento específico**, em lotes de dez momentos, com fontes canônicas, atributos comparáveis e rastreamento de aprovação. O SQL só deve ser criado depois da aprovação humana do lote.
+Definir times de Pokémon por **treinador e momento específico**, em lotes de até dez momentos (até trinta a partir do lote 5), com fontes canônicas, atributos comparáveis e rastreamento de aprovação. O SQL só deve ser criado depois da aprovação humana do lote.
 
 ## Estado atual
 
@@ -13,15 +13,21 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de d
 | 1 | Ash Ketchum | 10 | 55 | APROVADO | `ash_roster_progress.csv` e `ash_roster_slots.csv` |
 | 2 | Dez treinadores que não são o Ash | 10 | 39 | APROVADO | `lote_02_roster_progress.csv` e `lote_02_roster_slots.csv` |
 | 3 | Seis adversários de oitavas e quartas e quatro de semifinal e final | 10 | 55 | APROVADO | `lote_03_roster_progress.csv` e `lote_03_roster_slots.csv` |
+| 4 | Dez treinadores dos jogos principais, para as três faixas | 10 | 45 | APROVADO | `lote_04_roster_progress.csv` e `lote_04_roster_slots.csv` |
+| 5 | Trinta treinadores dos jogos principais (Kanto, Johto e Hoenn) | 30 | 127 | APROVADO | `lote_05_roster_progress.csv` e `lote_05_roster_slots.csv` |
 
 - Cada lote novo é um par `lote_NN_roster_progress.csv` e `lote_NN_roster_slots.csv`. O validador lê todos os pares da pasta.
 - Planilha do lote 1: `outputs/ash-roster-curation-20261110/ash_ketchum_10_momentos_lote_01.xlsx`, gerada por `tools/catalog/build_ash_roster_tracker.mjs`.
-- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. Do lote 3: `outputs/lote-03-curadoria/curadoria_lote_03.xlsx`. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
-- Migração do lote 1: `supabase/migrations/202612290001_add_ash_rosters_batch_01.sql`. Ainda não aplicada no banco remoto. O lote 2 não tem SQL.
+- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. Do lote 3: `outputs/lote-03-curadoria/curadoria_lote_03.xlsx`. Do lote 4: `outputs/lote-04-curadoria/curadoria_lote_04.xlsx`. Do lote 5: `outputs/lote-05-curadoria/curadoria_lote_05.xlsx`. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
+- Migrações: os lotes 1 a 4 foram aplicados no Supabase em 29/12/2026. O lote 5 está aprovado e ainda não foi aplicado.
 - Treinadores substituídos: `ash-kanto` e `ash-journeys` ficam com status `rejected`, sem apagar os elencos. A lista está em `tools/database/seed/retiredTrainers.ts`, usada pela migração e pelo seed.
 - Passivas: Bulbasaur, Squirtle e Lapras do lote 1 herdam as passivas de `ash-kanto`. Bayleef continua sem passiva.
 - Sorteio: o jogo escolhe primeiro o treinador e depois o momento. Cadastrar mais momentos de alguém não aumenta a frequência dessa pessoa.
 - O lote 2 deu prioridade a adversários da fase de grupos (rating médio até 82), por decisão do plano de coordenação. Sete dos dez momentos estão nessa faixa.
+- Lotes de até trinta: aprovados pela pessoa em 29/12/2026, a partir do lote 5, só com jogos principais. Cada planilha continua passando pela aprovação dela.
+- Atributos do lote 5: ponto de partida por regressão sobre os times de jogo dos lotes 3 e 4. Ofensa usa 80% do maior e 20% do menor entre Attack e Sp. Atk; defesa usa a média de HP, Defense e Sp. Def; velocidade usa Speed. Cada um entra com o valor, o quadrado dele e o logaritmo do maior nível do time. Deixando um time de fora por vez, o erro médio do rating foi 1,3 e o maior foi 6. Depois os valores são revistos à mão.
+- Times das gerações 1 a 3: lidos nos dados dos jogos dos projetos pret (pokered, pokecrystal e pokeemerald) no GitHub.
+- Um time com três Pokémon e média acima de 82 não entra em nenhuma faixa de adversários, porque oitavas e quartas exigem quatro.
 
 ## Ordem obrigatória do trabalho
 
@@ -29,7 +35,7 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de d
 2. Ler `docs/design/Definicoes_Consolidadas_Pokemon_7a0.md` e `docs/design/AUDITORIA_PROJETO.md`.
 3. Ler os dois CSVs de `data/curation/` e identificar o último lote e os status existentes.
 4. Executar `node tools/catalog/validate_roster_curation.mjs` antes de alterar dados.
-5. Selecionar até dez novos momentos. Priorizar personagens com muitas versões para encerrar suas variações primeiro.
+5. Selecionar até trinta novos momentos. Priorizar personagens com muitas versões para encerrar suas variações primeiro.
 6. Pesquisar cada momento em fontes específicas. Preferir páginas oficiais; quando não forem suficientes, usar Bulbapedia e páginas de episódios, torneios ou personagens.
 7. Separar fatos canônicos de projeções. Nunca apresentar projeção como confirmação.
 8. Propor time, atributos, funções e ás. Não gerar SQL nesta etapa.
@@ -133,7 +139,7 @@ Cada momento precisa ter exatamente um `is_apex=true`. O ás não precisa ser ob
 | Campo | Regra |
 | --- | --- |
 | `batch` | Número sequencial do lote |
-| `order` | Ordem dentro do lote, de 1 a 10 |
+| `order` | Ordem dentro do lote, de 1 até o total de momentos (máximo de 30) |
 | `trainer_moment_id` | Identificador único em `snake_case` |
 | `trainer_name` | Nome descritivo do treinador e momento |
 | `media` | Anime, jogo, mangá, filme ou outra mídia |
@@ -186,7 +192,7 @@ Confirmar antes de preencher:
 
 ## Critérios de aprovação do lote
 
-- No máximo dez momentos novos.
+- No máximo trinta momentos novos.
 - Todos os momentos possuem fonte.
 - Quantidade de slots coincide com `roster_size`.
 - Slots começam em 1 e são contínuos.
