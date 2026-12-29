@@ -1,41 +1,48 @@
 import { Swords } from 'lucide-react'
-import type { Pokemon } from '../types/game'
-import type { BattleMode, MatchData } from './gameTypes'
+import type { Campaign } from '../engine/campaign'
 
 interface BattleStrategyScreenProps {
-  match: MatchData
-  battleMode: BattleMode
-  team: Pokemon[]
-  playerBattleSelection: number[]
+  campaign: Campaign
+  playerLineup: readonly number[]
   onTogglePokemon: (teamIndex: number) => void
   onStartMatch: () => void
   onSkipCampaign: () => void
 }
 
 export function BattleStrategyScreen({
-  match,
-  battleMode,
-  team,
-  playerBattleSelection,
+  campaign,
+  playerLineup,
   onTogglePokemon,
   onStartMatch,
   onSkipCampaign,
 }: BattleStrategyScreenProps) {
+  const { team, mode, rounds, elimination } = campaign
+  const match = rounds[campaign.currentRound]
+  const groupWins = rounds.filter(round => round.stage === 'grupo' && round.result?.won).length
+  const stakes = match.stage === 'grupo'
+    ? elimination.groupWinsNeeded > 0
+      ? `Vitórias no grupo: ${groupWins}. São necessárias ${elimination.groupWinsNeeded} em 3 para se classificar.`
+      : null
+    : elimination.knockoutLossEnds
+      ? 'Mata-mata: uma derrota encerra a campanha.'
+      : null
+
   return (
     <div className="max-w-4xl mx-auto w-full space-y-4">
       <div className="bg-[#FFFFFF] border border-[#D5CFB1] rounded-xl p-4 flex items-center justify-between shadow-xs">
         <div>
           <span className="text-xs font-black uppercase text-[#E24E34] tracking-widest block">
-            {match.roundName} • Modo {battleMode === 'x1' ? '1v1' : 'Contínuo'}
+            {match.name} • Modo {mode === 'x1' ? '1v1' : 'Contínuo'}
           </span>
           <h2 className="text-2xl font-black text-[#111111] tracking-tight">
-            Confronto vs {match.opponentTrainer.trainerName}
+            Confronto vs {match.opponent.trainerName}
           </h2>
           <p className="text-xs text-[#736E58] font-medium">
             {match.slotsCount === 6
               ? 'Grande Final! Todos os 6 Pokémon entram em combate.'
               : 'Analise o elenco do adversário e escale 3 Pokémon. Ele escolherá em segredo!'}
           </p>
+          {stakes && <p className="text-xs text-[#E24E34] font-bold mt-1">{stakes}</p>}
         </div>
 
         <button
@@ -57,13 +64,13 @@ export function BattleStrategyScreen({
             <span className="text-xs font-bold text-[#E24E34]">
               {match.slotsCount === 6
                 ? '6 de 6 escalados'
-                : `${playerBattleSelection.length} / 3 selecionados`}
+                : `${playerLineup.length} / 3 selecionados`}
             </span>
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             {team.map((poke, idx) => {
-              const isSelected = match.slotsCount === 6 || playerBattleSelection.includes(idx)
+              const isSelected = match.slotsCount === 6 || playerLineup.includes(idx)
 
               return (
                 <div
@@ -94,19 +101,23 @@ export function BattleStrategyScreen({
           <div className="flex items-center justify-between border-b border-[#E5E0C8] pb-2">
             <div>
               <h3 className="text-sm font-black text-[#736E58] uppercase tracking-wide">
-                Elenco Oponente ({match.opponentTrainer.trainerName})
+                Elenco Oponente ({match.opponent.trainerName})
               </h3>
               <p className="text-[10px] text-[#99947D] uppercase">
-                Ele escolherá 3 em segredo baseando-se no seu time!
+                {match.slotsCount === 6
+                  ? 'Todos entram em combate!'
+                  : campaign.difficulty === 'facil'
+                  ? 'Ele escolherá 3 em segredo, ao acaso!'
+                  : 'Ele escolherá 3 em segredo baseando-se no seu time!'}
               </p>
             </div>
             <span className="text-xs font-bold text-[#736E58]">
-              {match.opponentTrainer.roster.length} Possíveis
+              {match.opponent.roster.length} Possíveis
             </span>
           </div>
 
           <div className="grid grid-cols-3 gap-2">
-            {match.opponentTrainer.roster.map((oppPoke, oIdx) => (
+            {match.opponent.roster.map((oppPoke, oIdx) => (
               <div
                 key={oIdx}
                 className="p-2 rounded-xl border border-[#D5CFB1] bg-white flex flex-col items-center justify-between text-center shadow-2xs"
@@ -131,7 +142,7 @@ export function BattleStrategyScreen({
           onClick={onStartMatch}
           disabled={
             match.slotsCount !== 6 &&
-            playerBattleSelection.length < 3
+            playerLineup.length < 3
           }
           className="py-3 px-8 rounded-xl bg-[#E24E34] hover:bg-[#C93B23] disabled:opacity-40 text-white font-black text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all shadow-md active:scale-98"
         >

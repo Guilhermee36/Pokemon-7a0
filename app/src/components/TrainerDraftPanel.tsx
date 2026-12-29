@@ -1,24 +1,29 @@
 import { RefreshCw, RotateCcw, Sparkles, Star } from 'lucide-react'
-import { createDraftCandidate, isRosterSlotAlreadyInTeam } from '../engine/draft'
+import { canFitInTeam, getRosterCandidates, isCompatible, isRosterSlotAlreadyInTeam, type Team } from '../engine/draft'
 import type { HoveredPassive } from '../screens/gameTypes'
-import type { Pokemon, TrainerMoment } from '../types/game'
+import type { Formation, Pokemon, TrainerMoment } from '../types/game'
 
 interface TrainerDraftPanelProps {
+  formation: Formation
   currentTrainer: TrainerMoment
-  team: (Pokemon | null)[]
+  team: Team
   selectedPokemonToPlace: Pokemon | null
   trainerRerolls: number
   momentRerolls: number
   canRerollTrainer: boolean
   canRerollMoment: boolean
+  /** Ninguém do elenco cabe e não há troca disponível. */
+  isStuck: boolean
   onTrainerReroll: () => void
   onMomentReroll: () => void
+  onForceDraw: () => void
   onSelectPokemon: (pokemon: Pokemon) => void
   onHoverPassive: (passive: HoveredPassive | null) => void
 }
 
 /** Lado esquerdo do draft: treinador sorteado, re-sorteios e lista de Pokémon. */
 export function TrainerDraftPanel({
+  formation,
   currentTrainer,
   team,
   selectedPokemonToPlace,
@@ -26,8 +31,10 @@ export function TrainerDraftPanel({
   momentRerolls,
   canRerollTrainer,
   canRerollMoment,
+  isStuck,
   onTrainerReroll,
   onMomentReroll,
+  onForceDraw,
   onSelectPokemon,
   onHoverPassive,
 }: TrainerDraftPanelProps) {
@@ -78,6 +85,19 @@ export function TrainerDraftPanel({
             Outro Momento ({momentRerolls})
           </button>
         </div>
+        {isStuck && (
+          <div className="mt-2 space-y-2">
+            <p className="text-[11px] font-semibold text-[#4A4533]">
+              Ninguém deste elenco cabe no seu time e não há troca disponível. O próximo sorteio é por nossa conta.
+            </p>
+            <button
+              onClick={onForceDraw}
+              className="w-full py-2 px-3 rounded-lg bg-[#E24E34] hover:bg-[#C93B23] text-white text-xs font-black uppercase cursor-pointer transition-all shadow-xs"
+            >
+              Sortear quem cabe, sem custo
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Lista Vertical de Escolha de Pokémon */}
@@ -87,23 +107,20 @@ export function TrainerDraftPanel({
         </span>
 
         <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1">
-          {currentTrainer.roster.map((poke, rosterIndex) => {
-            const candidate = createDraftCandidate(currentTrainer.id, rosterIndex, poke)
-            const isSelected = selectedPokemonToPlace?.rosterSlotId === candidate.rosterSlotId
-            const isDuplicate = isRosterSlotAlreadyInTeam(team, candidate)
+          {getRosterCandidates(currentTrainer).map(poke => {
+            const isSelected = selectedPokemonToPlace?.rosterSlotId === poke.rosterSlotId
+            const isDuplicate = isRosterSlotAlreadyInTeam(team, poke)
+            const isUnavailable = !canFitInTeam(team, formation, poke)
+            const fitsDirectly = formation.slots.some((role, index) => !team[index] && isCompatible(poke, role))
 
             return (
               <div
-                key={candidate.rosterSlotId}
+                key={poke.rosterSlotId}
                 onClick={() => {
-                  if (isDuplicate) {
-                    alert('Este exemplar já está no seu time. Escolha outra vaga do elenco.')
-                    return
-                  }
-                  onSelectPokemon(candidate)
+                  if (!isUnavailable) onSelectPokemon(poke)
                 }}
                 className={`p-2.5 rounded-lg border-2 flex items-center justify-between transition-all ${
-                  isDuplicate
+                  isUnavailable
                     ? 'opacity-40 bg-gray-100 border-gray-300 cursor-not-allowed'
                     : isSelected
                     ? 'bg-[#FDF3E7] border-[#E24E34] shadow-xs cursor-pointer'
@@ -158,13 +175,16 @@ export function TrainerDraftPanel({
                 <div className="flex items-center gap-2">
                   <span className="text-base font-black text-[#111111]">{poke.rating}</span>
                   <span className={`text-[10px] font-bold px-2 py-1 rounded transition-colors ${
-                    isDuplicate
+                    isUnavailable
                       ? 'bg-gray-200 text-gray-500'
                       : isSelected
                       ? 'bg-[#E24E34] text-white'
                       : 'bg-[#EDE8D0] text-[#4A4533]'
                   }`}>
-                    {isDuplicate ? 'REPETIDO' : isSelected ? 'CLIQUE NO SLOT' : 'ESCOLHER'}
+                    {isDuplicate ? 'REPETIDO'
+                      : isUnavailable ? 'SEM VAGA'
+                      : !fitsDirectly ? 'ABRA ESPAÇO'
+                      : isSelected ? 'CLIQUE NO SLOT' : 'ESCOLHER'}
                   </span>
                 </div>
               </div>

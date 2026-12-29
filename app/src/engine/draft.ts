@@ -23,7 +23,7 @@ export function createDraftCandidate(
 }
 
 export function isRosterSlotAlreadyInTeam(
-  team: (Pokemon | null)[],
+  team: readonly (Pokemon | null)[],
   candidate: Pokemon
 ): boolean {
   if (!candidate.rosterSlotId) return team.some(pokemon => pokemon === candidate)

@@ -3,38 +3,45 @@ import confetti from 'canvas-confetti'
 import { GameHeader } from './components/GameHeader'
 import { PassiveTooltip } from './components/PassiveTooltip'
 import { RulebookModal } from './components/RulebookModal'
-import { pickTrainerMoment } from './data/trainerRegistry'
 import { loadPlayableTrainers } from './data/trainerRepository'
-import { isRosterSlotAlreadyInTeam } from './engine/draft'
+import { createCampaign, playRound, skipCampaign, type Campaign } from './engine/campaign'
+import {
+  canRerollMoment,
+  canRerollTrainer,
+  forceDraw,
+  isDraftComplete,
+  isDraftStuck,
+  movePokemon,
+  pickPokemon,
+  rerollMoment,
+  rerollTrainer,
+  startDraft,
+  type DraftState,
+} from './engine/draft'
 import { exportBattleLog } from './screens/battleLog'
 import { BattleRunningScreen } from './screens/BattleRunningScreen'
 import { BattleStrategyScreen } from './screens/BattleStrategyScreen'
-import { createCampaign, isCompatible, playMatch, playRemainingMatches } from './screens/campaignRules'
 import { CatalogErrorScreen } from './screens/CatalogErrorScreen'
 import { CatalogLoadingScreen } from './screens/CatalogLoadingScreen'
 import { DraftScreen } from './screens/DraftScreen'
 import { FormationScreen } from './screens/FormationScreen'
-import type { BattleMode, Difficulty, GamePhase, HoveredPassive, MatchData } from './screens/gameTypes'
+import type { GamePhase, HoveredPassive } from './screens/gameTypes'
 import { ResultsScreen } from './screens/ResultsScreen'
-import { FORMATIONS, type Formation, type Pokemon, type TrainerMoment } from './types/game'
+import type { BattleMode, Difficulty, Formation, Pokemon, TrainerMoment } from './types/game'
 
+/** As telas só guardam o estado e mostram o resultado: as regras ficam em `engine/`. */
 export function App() {
   const [trainers, setTrainers] = useState<TrainerMoment[]>([])
   const [isCatalogLoading, setIsCatalogLoading] = useState(true)
   const [catalogError, setCatalogError] = useState<string | null>(null)
   const [phase, setPhase] = useState<GamePhase>('formation')
-  const [selectedFormation, setSelectedFormation] = useState<Formation>(FORMATIONS[0])
   const [battleMode, setBattleMode] = useState<BattleMode>('x1')
   const [difficulty, setDifficulty] = useState<Difficulty>('medio')
-  const [team, setTeam] = useState<(Pokemon | null)[]>([null, null, null, null, null, null])
 
-  // Rerolls
-  const [trainerRerolls, setTrainerRerolls] = useState(2)
-  const [momentRerolls, setMomentRerolls] = useState(2)
-
-  // Estado do Draft
-  const [currentTrainer, setCurrentTrainer] = useState<TrainerMoment | null>(null)
+  // Draft
+  const [draft, setDraft] = useState<DraftState | null>(null)
   const [selectedPokemonToPlace, setSelectedPokemonToPlace] = useState<Pokemon | null>(null)
+  const [movingSlot, setMovingSlot] = useState<number | null>(null)
 
   // Tooltip Flutuante para Habilidades
   const [hoveredPassive, setHoveredPassive] = useState<HoveredPassive | null>(null)
@@ -42,22 +49,17 @@ export function App() {
   // Modal do Manual de Regras
   const [showRulebook, setShowRulebook] = useState(false)
 
-  // Campanha e Batalhas
-  const [currentMatchIndex, setCurrentMatchIndex] = useState(0)
-  const [campaignMatches, setCampaignMatches] = useState<MatchData[]>([])
-
-  // Estratégia da batalha atual
-  const [playerBattleSelection, setPlayerBattleSelection] = useState<number[]>([])
-  const [currentDuelStep, setCurrentDuelStep] = useState<number>(0)
+  // Campanha: `shownRound` é a partida em exibição, que já foi jogada pelo motor.
+  const [campaign, setCampaign] = useState<Campaign | null>(null)
+  const [shownRound, setShownRound] = useState(0)
+  const [playerLineup, setPlayerLineup] = useState<number[]>([])
+  const [currentDuelStep, setCurrentDuelStep] = useState(0)
 
   const reloadCatalog = useCallback(async () => {
     try {
-      const remoteTrainers = await loadPlayableTrainers()
-      setTrainers(remoteTrainers)
-      setCurrentTrainer(remoteTrainers[0])
+      setTrainers(await loadPlayableTrainers())
     } catch (error) {
       setTrainers([])
-      setCurrentTrainer(null)
       setCatalogError(error instanceof Error ? error.message : 'Falha desconhecida ao carregar o catálogo.')
     } finally {
       setIsCatalogLoading(false)
@@ -76,144 +78,118 @@ export function App() {
     void reloadCatalog()
   }
 
-  // Iniciar Nova Run
-  const startNewRun = (formation: Formation) => {
-    if (trainers.length === 0) return
-    setSelectedFormation(formation)
-    setTeam([null, null, null, null, null, null])
-    setTrainerRerolls(2)
-    setMomentRerolls(2)
+  /** Atualiza o draft depois de um sorteio e limpa o que estava selecionado. */
+  const updateDraft = (next: DraftState) => {
+    setDraft(next)
     setSelectedPokemonToPlace(null)
-    rollNewTrainer()
+    setMovingSlot(null)
+    setHoveredPassive(null)
+  }
+
+  const startNewRun = (formation: Formation) => {
+    updateDraft(startDraft(trainers, formation, `${Date.now()}-${Math.random()}`))
+    setCampaign(null)
     setPhase('draft')
   }
 
-  // Sortear Treinador
-  const rollNewTrainer = () => {
-    if (trainers.length === 0) return
-    setCurrentTrainer(pickTrainerMoment(trainers))
-    setSelectedPokemonToPlace(null)
-  }
-
-  // Disponibilidade de Reroll (Só habilita se houver alternativa real no banco)
-  const availableOtherTrainers = currentTrainer
-    ? trainers.filter(t => t.trainerName !== currentTrainer.trainerName)
-    : []
-  const availableOtherMomentsOfSameTrainer = currentTrainer
-    ? trainers.filter(t => t.trainerName === currentTrainer.trainerName && t.id !== currentTrainer.id)
-    : []
-
-  const canRerollTrainer = trainerRerolls > 0 && availableOtherTrainers.length > 0
-  const canRerollMoment = momentRerolls > 0 && availableOtherMomentsOfSameTrainer.length > 0
-
-  const handleTrainerReroll = () => {
-    if (!currentTrainer || !canRerollTrainer) return
-    setTrainerRerolls(prev => prev - 1)
-    setCurrentTrainer(pickTrainerMoment(availableOtherTrainers))
-    setSelectedPokemonToPlace(null)
-  }
-
-  const handleMomentReroll = () => {
-    if (!currentTrainer || !canRerollMoment) return
-    setMomentRerolls(prev => prev - 1)
-    setCurrentTrainer(pickTrainerMoment(availableOtherMomentsOfSameTrainer))
-    setSelectedPokemonToPlace(null)
-  }
-
-  // Encaixar no slot do campo
+  // Slot ocupado inicia ou conclui um remanejamento; slot vazio recebe o Pokémon escolhido.
   const handleSlotClick = (slotIndex: number) => {
+    if (!draft) return
+
+    if (movingSlot !== null) {
+      if (movingSlot !== slotIndex) {
+        const change = movePokemon(draft.team, draft.formation, movingSlot, slotIndex)
+        if (!change.ok) {
+          alert('As funções não permitem essa mudança de lugar.')
+          return
+        }
+        setDraft({ ...draft, team: change.team })
+      }
+      setMovingSlot(null)
+      return
+    }
+
+    if (draft.team[slotIndex]) {
+      setMovingSlot(slotIndex)
+      return
+    }
     if (!selectedPokemonToPlace) return
 
-    if (isRosterSlotAlreadyInTeam(team, selectedPokemonToPlace)) {
-      alert('Este exemplar já está no seu time. Escolha outra vaga do elenco.')
+    const pick = pickPokemon(draft, trainers, selectedPokemonToPlace, slotIndex)
+    if (!pick.ok) {
+      alert(pick.reason === 'repetido'
+        ? 'Este exemplar já está no seu time. Escolha outra vaga do elenco.'
+        : `Este Pokémon (${selectedPokemonToPlace.species}) não é compatível com o slot ${draft.formation.slots[slotIndex]}!`)
       return
     }
 
-    const slotRole = selectedFormation.slots[slotIndex]
-    if (!isCompatible(selectedPokemonToPlace, slotRole)) {
-      alert(`Este Pokémon (${selectedPokemonToPlace.species}) não é compatível com o slot ${slotRole}!`)
-      return
-    }
-
-    const newTeam = [...team]
-    newTeam[slotIndex] = selectedPokemonToPlace
-    setTeam(newTeam)
-    setSelectedPokemonToPlace(null)
-
-    if (newTeam.every(p => p !== null)) {
-      initCampaign(newTeam as Pokemon[])
-    } else {
-      rollNewTrainer()
-    }
+    updateDraft(pick.state)
+    if (isDraftComplete(pick.state)) startCampaign(pick.state)
   }
 
-  const initCampaign = (finalTeam: Pokemon[]) => {
-    if (trainers.length === 0) return
-
-    setCampaignMatches(createCampaign(finalTeam, trainers, difficulty))
-    setCurrentMatchIndex(0)
-    setPlayerBattleSelection([])
+  const startCampaign = ({ team, formation }: DraftState) => {
+    setCampaign(createCampaign({
+      team: team.filter((pokemon): pokemon is Pokemon => pokemon !== null),
+      formation,
+      trainers,
+      difficulty,
+      mode: battleMode,
+    }, Math.random))
+    setPlayerLineup([])
     setPhase('battle-strategy')
   }
 
   const togglePlayerSelection = (teamIndex: number) => {
-    const match = campaignMatches[currentMatchIndex]
-    if (match.slotsCount === 6) return
+    if (!campaign) return
+    const { slotsCount } = campaign.rounds[campaign.currentRound]
+    if (slotsCount === campaign.team.length) return
 
-    if (playerBattleSelection.includes(teamIndex)) {
-      setPlayerBattleSelection(playerBattleSelection.filter(i => i !== teamIndex))
-    } else {
-      if (playerBattleSelection.length < match.slotsCount) {
-        setPlayerBattleSelection([...playerBattleSelection, teamIndex])
-      }
+    if (playerLineup.includes(teamIndex)) {
+      setPlayerLineup(playerLineup.filter(index => index !== teamIndex))
+    } else if (playerLineup.length < slotsCount) {
+      setPlayerLineup([...playerLineup, teamIndex])
     }
   }
 
   const startMatch = () => {
-    const match = campaignMatches[currentMatchIndex]
-    if (match.slotsCount !== 6 && playerBattleSelection.length < match.slotsCount) return
+    if (!campaign) return
+    const { slotsCount } = campaign.rounds[campaign.currentRound]
+    const lineup = slotsCount === campaign.team.length ? campaign.team.map((_, index) => index) : playerLineup
+    if (lineup.length !== slotsCount) return
 
-    const updatedMatches = [...campaignMatches]
-    updatedMatches[currentMatchIndex] = playMatch(match, playerBattleSelection, battleMode, {
-      team: team as Pokemon[],
-      formation: selectedFormation,
-      difficulty,
-    })
-
-    setCampaignMatches(updatedMatches)
+    setShownRound(campaign.currentRound)
+    setCampaign(playRound(campaign, lineup, Math.random))
     setCurrentDuelStep(0)
     setPhase('battle-running')
   }
 
-  const showResults = () => {
+  const showResults = (finished: Campaign) => {
     setPhase('results')
-    confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } })
-  }
-
-  const handleNextDuelOrMatch = () => {
-    if (currentDuelStep < campaignMatches[currentMatchIndex].duels.length - 1) {
-      setCurrentDuelStep(prev => prev + 1)
-    } else if (currentMatchIndex < 6) {
-      setCurrentMatchIndex(prev => prev + 1)
-      setPlayerBattleSelection([])
-      setPhase('battle-strategy')
-    } else {
-      showResults()
+    if (finished.status === 'campeao') {
+      void confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } })
     }
   }
 
+  const goToNextMatch = () => {
+    if (!campaign) return
+    if (campaign.status !== 'em-andamento') {
+      showResults(campaign)
+      return
+    }
+    setPlayerLineup([])
+    setPhase('battle-strategy')
+  }
+
   const skipToFinalResults = () => {
-    setCampaignMatches(playRemainingMatches(campaignMatches, {
-      team: team as Pokemon[],
-      formation: selectedFormation,
-      difficulty,
-    }))
-    showResults()
+    if (!campaign) return
+    const finished = skipCampaign(campaign, Math.random)
+    setCampaign(finished)
+    showResults(finished)
   }
 
   if (isCatalogLoading) return <CatalogLoadingScreen />
 
-  if (catalogError || !currentTrainer) {
+  if (catalogError || trainers.length === 0) {
     return <CatalogErrorScreen message={catalogError} onRetry={retryCatalog} />
   }
 
@@ -222,10 +198,11 @@ export function App() {
       {hoveredPassive && <PassiveTooltip passive={hoveredPassive} />}
 
       <GameHeader
-        team={team}
+        team={draft?.team ?? []}
         difficulty={difficulty}
         battleMode={battleMode}
         showTeamStatus={phase !== 'formation'}
+        isLocked={phase === 'battle-strategy' || phase === 'battle-running'}
         onDifficultyChange={setDifficulty}
         onBattleModeChange={setBattleMode}
         onOpenRulebook={() => setShowRulebook(true)}
@@ -236,56 +213,55 @@ export function App() {
       <main className="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
         {phase === 'formation' && <FormationScreen onSelectFormation={startNewRun} />}
 
-        {phase === 'draft' && (
+        {phase === 'draft' && draft && (
           <DraftScreen
-            formation={selectedFormation}
-            team={team}
-            currentTrainer={currentTrainer}
+            formation={draft.formation}
+            team={draft.team}
+            currentTrainer={draft.current}
             selectedPokemonToPlace={selectedPokemonToPlace}
-            trainerRerolls={trainerRerolls}
-            momentRerolls={momentRerolls}
-            canRerollTrainer={canRerollTrainer}
-            canRerollMoment={canRerollMoment}
-            onTrainerReroll={handleTrainerReroll}
-            onMomentReroll={handleMomentReroll}
-            onSelectPokemon={setSelectedPokemonToPlace}
+            movingSlot={movingSlot}
+            trainerRerolls={draft.trainerRerolls}
+            momentRerolls={draft.momentRerolls}
+            canRerollTrainer={canRerollTrainer(draft, trainers)}
+            canRerollMoment={canRerollMoment(draft, trainers)}
+            isStuck={isDraftStuck(draft, trainers)}
+            onTrainerReroll={() => updateDraft(rerollTrainer(draft, trainers))}
+            onMomentReroll={() => updateDraft(rerollMoment(draft, trainers))}
+            onForceDraw={() => updateDraft(forceDraw(draft, trainers))}
+            onSelectPokemon={pokemon => {
+              setSelectedPokemonToPlace(pokemon)
+              setMovingSlot(null)
+            }}
             onSlotClick={handleSlotClick}
             onHoverPassive={setHoveredPassive}
           />
         )}
 
-        {phase === 'battle-strategy' && (
+        {phase === 'battle-strategy' && campaign && (
           <BattleStrategyScreen
-            match={campaignMatches[currentMatchIndex]}
-            battleMode={battleMode}
-            team={team as Pokemon[]}
-            playerBattleSelection={playerBattleSelection}
+            campaign={campaign}
+            playerLineup={playerLineup}
             onTogglePokemon={togglePlayerSelection}
             onStartMatch={startMatch}
             onSkipCampaign={skipToFinalResults}
           />
         )}
 
-        {phase === 'battle-running' && (
+        {phase === 'battle-running' && campaign && (
           <BattleRunningScreen
-            match={campaignMatches[currentMatchIndex]}
+            campaign={campaign}
+            roundIndex={shownRound}
             currentDuelStep={currentDuelStep}
-            isLastMatch={currentMatchIndex === 6}
-            onNext={handleNextDuelOrMatch}
+            onNextDuel={() => setCurrentDuelStep(currentDuelStep + 1)}
+            onNextMatch={goToNextMatch}
           />
         )}
 
-        {phase === 'results' && (
+        {phase === 'results' && campaign && (
           <ResultsScreen
-            matches={campaignMatches}
+            campaign={campaign}
             onPlayAgain={() => setPhase('formation')}
-            onExportLog={() => exportBattleLog({
-              formation: selectedFormation,
-              battleMode,
-              difficulty,
-              team,
-              matches: campaignMatches,
-            })}
+            onExportLog={() => exportBattleLog(campaign)}
           />
         )}
       </main>

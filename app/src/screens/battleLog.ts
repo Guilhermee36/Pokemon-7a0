@@ -1,42 +1,46 @@
-import type { Formation, Pokemon } from '../types/game'
-import type { BattleMode, Difficulty, MatchData } from './gameTypes'
+import { summarizeCampaign, type Campaign } from '../engine/campaign'
+import type { DuelResult } from '../engine/battle'
 
-interface BattleLogInput {
-  formation: Formation
-  battleMode: BattleMode
-  difficulty: Difficulty
-  team: (Pokemon | null)[]
-  matches: MatchData[]
+function describeDuel(duel: DuelResult) {
+  return {
+    playerPokemon: `${duel.playerPokemon.species} (Rating ${duel.playerPokemon.rating})`,
+    opponentPokemon: `${duel.opponentPokemon.species} (Rating ${duel.opponentPokemon.rating})`,
+    winner: duel.winner === 'player' ? 'Jogador' : 'Oponente',
+    playerProbability: `${duel.playerProb}%`,
+    opponentProbability: `${duel.opponentProb}%`,
+    rngRoll: duel.playerRoll,
+    formulaBreakdown: duel.breakdown,
+  }
 }
 
-/** Baixa um JSON com todas as batalhas e as justificativas detalhadas. */
-export function exportBattleLog({ formation, battleMode, difficulty, team, matches }: BattleLogInput): void {
+/** Baixa um JSON com todas as batalhas jogadas e as justificativas detalhadas. */
+export function exportBattleLog(campaign: Campaign): void {
+  const { formation, mode, difficulty, team, rounds, status } = campaign
   const logData = {
     timestamp: new Date().toISOString(),
     formation: formation.name,
-    battleMode,
+    battleMode: mode,
     difficulty,
+    status,
+    summary: summarizeCampaign(campaign),
     playerTeam: team.map((p, idx) => ({
       slot: idx + 1,
       role: formation.slots[idx],
-      pokemon: p ? { species: p.species, rating: p.rating, types: p.types, primaryRole: p.primaryRole } : null
+      pokemon: { species: p.species, rating: p.rating, types: p.types, primaryRole: p.primaryRole }
     })),
-    campaignMatches: matches.map(m => ({
-      round: m.roundName,
-      opponent: m.opponentTrainer.trainerName,
-      opponentMoment: m.opponentTrainer.momentName,
-      score: `${m.playerScore} x ${m.opponentScore}`,
-      winner: m.won ? 'Jogador' : 'Oponente',
-      duels: m.duels.map(d => ({
-        playerPokemon: `${d.playerPokemon.species} (Rating ${d.playerPokemon.rating})`,
-        opponentPokemon: `${d.opponentPokemon.species} (Rating ${d.opponentPokemon.rating})`,
-        winner: d.winner === 'player' ? 'Jogador' : 'Oponente',
-        playerProbability: `${d.playerProb}%`,
-        opponentProbability: `${d.opponentProb}%`,
-        rngRoll: d.playerRoll,
-        formulaBreakdown: d.breakdown
-      }))
-    }))
+    // Partidas que não chegaram a acontecer ficam de fora.
+    campaignMatches: rounds.flatMap(({ name, opponent, result }) => (result ? [{
+      round: name,
+      opponent: opponent.trainerName,
+      opponentMoment: opponent.momentName,
+      score: `${result.playerScore} x ${result.opponentScore}`,
+      winner: result.won ? 'Jogador' : 'Oponente',
+      duels: result.duels.map(describeDuel),
+      tiebreak: result.tiebreak && {
+        score: `${result.tiebreak.playerScore} x ${result.tiebreak.opponentScore}`,
+        duels: result.tiebreak.duels.map(describeDuel),
+      },
+    }] : []))
   }
 
   const blob = new Blob([JSON.stringify(logData, null, 2)], { type: 'application/json' })

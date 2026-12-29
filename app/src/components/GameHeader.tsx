@@ -1,14 +1,16 @@
 import { BookOpen, ShieldAlert } from 'lucide-react'
 import { calculateTypeRedundancyPenalty } from '../engine/battle'
-import type { BattleMode, Difficulty } from '../screens/gameTypes'
-import type { Pokemon } from '../types/game'
+import { DIFFICULTY_CONFIG } from '../engine/config'
+import type { BattleMode, Difficulty, Pokemon } from '../types/game'
 
 interface GameHeaderProps {
-  team: (Pokemon | null)[]
+  team: readonly (Pokemon | null)[]
   difficulty: Difficulty
   battleMode: BattleMode
   /** Modo de batalha e médias do time só aparecem depois da escolha da formação. */
   showTeamStatus: boolean
+  /** Dificuldade e modo não mudam com a campanha em andamento. */
+  isLocked: boolean
   onDifficultyChange: (difficulty: Difficulty) => void
   onBattleModeChange: (battleMode: BattleMode) => void
   onOpenRulebook: () => void
@@ -19,6 +21,7 @@ export function GameHeader({
   difficulty,
   battleMode,
   showTeamStatus,
+  isLocked,
   onDifficultyChange,
   onBattleModeChange,
   onOpenRulebook,
@@ -28,7 +31,11 @@ export function GameHeader({
   const avgOffense = filledTeam.length ? Math.round(filledTeam.reduce((acc, p) => acc + p.offense, 0) / filledTeam.length) : 0
   const avgDefense = filledTeam.length ? Math.round(filledTeam.reduce((acc, p) => acc + p.defense, 0) / filledTeam.length) : 0
   const avgSpeed = filledTeam.length ? Math.round(filledTeam.reduce((acc, p) => acc + p.speed, 0) / filledTeam.length) : 0
-  const redundancyPenalty = calculateTypeRedundancyPenalty(team)
+  const redundancyPenalty = calculateTypeRedundancyPenalty([...team])
+
+  const lockProps = isLocked
+    ? { disabled: true, title: 'Definido no início da campanha' }
+    : {}
 
   return (
     <header className="border-b border-[#D8D2B4] bg-[#F7F4E9] px-6 py-3 flex items-center justify-between shadow-xs">
@@ -49,20 +56,23 @@ export function GameHeader({
       <div className="flex items-center gap-3">
         <div className="hidden sm:flex items-center bg-[#E5E0C8] p-0.5 rounded-lg border border-[#D5CFB1] text-[10px] font-black uppercase">
           <button
+            {...lockProps}
             onClick={() => onDifficultyChange('facil')}
-            className={`px-2 py-0.5 rounded transition-all ${difficulty === 'facil' ? 'bg-[#27AE60] text-white shadow-xs' : 'text-[#736E58] hover:text-black'}`}
+            className={`px-2 py-0.5 rounded transition-all disabled:cursor-not-allowed ${difficulty === 'facil' ? 'bg-[#27AE60] text-white shadow-xs' : 'text-[#736E58] hover:text-black'}`}
           >
-            Fácil (+2%)
+            Fácil (+{DIFFICULTY_CONFIG.facil.playerBonus})
           </button>
           <button
+            {...lockProps}
             onClick={() => onDifficultyChange('medio')}
-            className={`px-2 py-0.5 rounded transition-all ${difficulty === 'medio' ? 'bg-[#111111] text-white shadow-xs' : 'text-[#736E58] hover:text-black'}`}
+            className={`px-2 py-0.5 rounded transition-all disabled:cursor-not-allowed ${difficulty === 'medio' ? 'bg-[#111111] text-white shadow-xs' : 'text-[#736E58] hover:text-black'}`}
           >
             Médio
           </button>
           <button
+            {...lockProps}
             onClick={() => onDifficultyChange('dificil')}
-            className={`px-2 py-0.5 rounded transition-all ${difficulty === 'dificil' ? 'bg-[#E24E34] text-white shadow-xs' : 'text-[#736E58] hover:text-black'}`}
+            className={`px-2 py-0.5 rounded transition-all disabled:cursor-not-allowed ${difficulty === 'dificil' ? 'bg-[#E24E34] text-white shadow-xs' : 'text-[#736E58] hover:text-black'}`}
           >
             Difícil (IA Counter)
           </button>
@@ -80,16 +90,18 @@ export function GameHeader({
           <div className="hidden md:flex items-center gap-3 text-xs font-bold text-[#4A4533]">
             <div className="flex items-center bg-[#E5E0C8] p-0.5 rounded-lg border border-[#D5CFB1]">
               <button
+                {...lockProps}
                 onClick={() => onBattleModeChange('x1')}
-                className={`px-2 py-0.5 rounded text-[10px] font-black uppercase transition-all ${
+                className={`px-2 py-0.5 rounded text-[10px] font-black uppercase transition-all disabled:cursor-not-allowed ${
                   battleMode === 'x1' ? 'bg-[#111111] text-white shadow-xs' : 'text-[#736E58] hover:text-black'
                 }`}
               >
                 1v1
               </button>
               <button
+                {...lockProps}
                 onClick={() => onBattleModeChange('continuo')}
-                className={`px-2 py-0.5 rounded text-[10px] font-black uppercase transition-all ${
+                className={`px-2 py-0.5 rounded text-[10px] font-black uppercase transition-all disabled:cursor-not-allowed ${
                   battleMode === 'continuo' ? 'bg-[#E24E34] text-white shadow-xs' : 'text-[#736E58] hover:text-black'
                 }`}
               >

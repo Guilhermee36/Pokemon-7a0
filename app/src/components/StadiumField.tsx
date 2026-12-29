@@ -1,16 +1,19 @@
-import { isCompatible } from '../screens/campaignRules'
+import { isCompatible, movePokemon, type Team } from '../engine/draft'
 import type { Formation, Pokemon } from '../types/game'
 
 interface StadiumFieldProps {
   formation: Formation
-  team: (Pokemon | null)[]
+  team: Team
   selectedPokemonToPlace: Pokemon | null
+  movingSlot: number | null
   onSlotClick: (slotIndex: number) => void
 }
 
 /** Lado direito do draft: estádio com os 6 slots em grade 3x2. */
-export function StadiumField({ formation, team, selectedPokemonToPlace, onSlotClick }: StadiumFieldProps) {
+export function StadiumField({ formation, team, selectedPokemonToPlace, movingSlot, onSlotClick }: StadiumFieldProps) {
   const filledCount = team.filter(pokemon => pokemon !== null).length
+  const movingPokemon = movingSlot === null ? null : team[movingSlot]
+  const pokemonToFit = movingPokemon ?? selectedPokemonToPlace
 
   return (
     <div className="md:col-span-7 flex flex-col space-y-3">
@@ -20,8 +23,12 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, onSlotCl
             Estádio da Liga Pokémon (Grid 3x2)
           </span>
           <p className="text-[11px] text-[#736E58]">
-            {selectedPokemonToPlace 
+            {movingPokemon
+              ? `Mova ${movingPokemon.species} para um slot destacado, ou clique nele de novo para cancelar`
+              : selectedPokemonToPlace
               ? `Encaixe ${selectedPokemonToPlace.species} em um slot compatível (${selectedPokemonToPlace.roles.join(', ')})`
+              : filledCount > 0
+              ? 'Escolha um Pokémon à esquerda, ou clique em um do campo para mudá-lo de lugar'
               : 'Escolha um Pokémon à esquerda para alocar no campo'}
           </p>
         </div>
@@ -42,15 +49,22 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, onSlotCl
         <div className="relative z-10 grid grid-cols-3 grid-rows-2 gap-4 h-full my-auto">
           {formation.slots.map((role, idx) => {
             const poke = team[idx]
-            const canFit = selectedPokemonToPlace && isCompatible(selectedPokemonToPlace, role)
-            const isPreferred = selectedPokemonToPlace && selectedPokemonToPlace.primaryRole === role
+            const isMoving = movingSlot === idx
+            const canFit = movingSlot !== null
+              ? !isMoving && movePokemon(team, formation, movingSlot, idx).ok
+              : !poke && selectedPokemonToPlace !== null && isCompatible(selectedPokemonToPlace, role)
+            const isPreferred = canFit && pokemonToFit?.primaryRole === role
 
             return (
               <div
                 key={idx}
                 onClick={() => onSlotClick(idx)}
                 className={`rounded-xl border-2 transition-all p-2 flex flex-col items-center justify-between backdrop-blur-md cursor-pointer ${
-                  poke
+                  isMoving
+                    ? 'bg-[#1A251E]/85 border-amber-300 ring-2 ring-amber-400 shadow-md'
+                    : poke && canFit
+                    ? 'bg-[#1A251E]/85 border-dashed border-[#F59E0B] shadow-md'
+                    : poke
                     ? 'bg-[#1A251E]/85 border-[#4ADE80] shadow-md'
                     : isPreferred
                     ? 'bg-[#F59E0B]/40 border-2 border-amber-300 ring-2 ring-amber-400 animate-pulse'

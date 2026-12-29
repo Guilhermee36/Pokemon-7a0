@@ -1,6 +1,6 @@
 # Decisões de regra do Pokémon 7a0
 
-Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e `Definicoes_Consolidadas_Pokemon_7a0.md` divergem, vale este. Todos os números ficam em `app/src/engine/config.ts`.
+Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e `Definicoes_Consolidadas_Pokemon_7a0.md` divergem, vale este. Todos os números ficam em `app/src/engine/config.ts`. As telas usam esse motor e não têm regra própria.
 
 ## Aguardando confirmação
 
@@ -41,6 +41,7 @@ Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e 
 - A semente vale só para o draft: a mesma semente, com o mesmo catálogo e as mesmas escolhas, repete os sorteios.
 - São quatro funções, sem slot Livre.
 - Um slot ocupado não aceita outro Pokémon. Para abrir espaço, o jogador move o Pokémon para um slot compatível vazio ou troca dois de lugar.
+- Na tela, clicar em um Pokémon do campo inicia a mudança de lugar; o painel avisa quem só cabe abrindo espaço e quem não tem vaga.
 - O draft trava quando ninguém do elenco cabe, nem remanejando o time, e não há troca disponível. Nesse caso há um sorteio sem custo, só entre momentos com alguém que cabe.
 
 ## Catálogo

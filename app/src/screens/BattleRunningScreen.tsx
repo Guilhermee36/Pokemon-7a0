@@ -1,22 +1,39 @@
 import { ChevronRight } from 'lucide-react'
-import type { MatchData } from './gameTypes'
+import type { Campaign } from '../engine/campaign'
 
 interface BattleRunningScreenProps {
-  match: MatchData
+  campaign: Campaign
+  roundIndex: number
+  /** Conta os duelos da partida e, em seguida, os do desempate. */
   currentDuelStep: number
-  isLastMatch: boolean
-  onNext: () => void
+  onNextDuel: () => void
+  onNextMatch: () => void
 }
 
-export function BattleRunningScreen({ match, currentDuelStep, isLastMatch, onNext }: BattleRunningScreenProps) {
-  const duel = match.duels[currentDuelStep]
-  const isLastDuel = currentDuelStep === match.duels.length - 1
+export function BattleRunningScreen({
+  campaign,
+  roundIndex,
+  currentDuelStep,
+  onNextDuel,
+  onNextMatch,
+}: BattleRunningScreenProps) {
+  const { name, opponent, result } = campaign.rounds[roundIndex]
+  if (!result) return null
+
+  const tiebreakStep = currentDuelStep - result.duels.length
+  const tiebreak = tiebreakStep >= 0 ? result.tiebreak : null
+  const duels = tiebreak ? tiebreak.duels : result.duels
+  const step = tiebreak ? tiebreakStep : currentDuelStep
+  const duel = duels[step]
+  const isLastOfSeries = step === duels.length - 1
+  const tiebreakIsNext = isLastOfSeries && !tiebreak && result.tiebreak !== null
+  const isLastDuel = isLastOfSeries && !tiebreakIsNext
 
   return (
     <div className="max-w-3xl mx-auto w-full space-y-5">
       <div className="bg-[#FFFFFF] border-2 border-[#1A1A1A] rounded-2xl p-5 shadow-sm text-center">
         <span className="text-xs font-black uppercase text-[#E24E34] tracking-widest block mb-1">
-          {match.roundName}
+          {name}
         </span>
         <div className="flex items-center justify-around">
           <div className="w-1/3 text-left">
@@ -25,22 +42,28 @@ export function BattleRunningScreen({ match, currentDuelStep, isLastMatch, onNex
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-5xl font-black text-[#E24E34]">{match.playerScore}</span>
+            <span className="text-5xl font-black text-[#E24E34]">{result.playerScore}</span>
             <span className="text-2xl font-bold text-[#B8B090]">:</span>
-            <span className="text-5xl font-black text-[#4A4533]">{match.opponentScore}</span>
+            <span className="text-5xl font-black text-[#4A4533]">{result.opponentScore}</span>
           </div>
 
           <div className="w-1/3 text-right">
             <p className="text-[10px] font-bold text-[#736E58] uppercase">Oponente</p>
-            <h3 className="text-lg font-black text-[#111111]">{match.opponentTrainer.trainerName}</h3>
+            <h3 className="text-lg font-black text-[#111111]">{opponent.trainerName}</h3>
           </div>
         </div>
+        {tiebreak && (
+          <p className="mt-2 text-xs font-bold text-[#4A4533]">
+            Desempate: <strong className="text-[#E24E34]">{tiebreak.playerScore} : {tiebreak.opponentScore}</strong>.
+            Quem vence continua, cansado, até um time ficar sem Pokémon.
+          </p>
+        )}
       </div>
 
       <div className="bg-[#FAF8F2] border-2 border-[#D5CFB1] rounded-2xl p-6 shadow-sm space-y-4">
         <div className="flex items-center justify-between border-b border-[#E5E0C8] pb-2">
           <span className="text-xs font-black text-[#111111] uppercase tracking-wide">
-            Luta {currentDuelStep + 1} de {match.duels.length}
+            {tiebreak ? 'Desempate • ' : ''}Luta {step + 1} de {duels.length}
           </span>
           <span className={`text-xs font-black px-2.5 py-0.5 rounded uppercase ${
             duel.winner === 'player' ? 'bg-[#27AE60] text-white' : 'bg-[#E24E34] text-white'
@@ -86,12 +109,12 @@ export function BattleRunningScreen({ match, currentDuelStep, isLastMatch, onNex
         {/* Botão de Avançar */}
         <div className="pt-2 border-t border-[#E5E0C8] flex justify-end">
           <button
-            onClick={onNext}
+            onClick={isLastDuel ? onNextMatch : onNextDuel}
             className="py-2.5 px-6 rounded-xl bg-[#1A1A1A] hover:bg-[#333333] text-white font-black text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all shadow-sm"
           >
-            {isLastDuel 
-              ? (isLastMatch ? 'Ver Resultado da Temporada' : 'Próxima Partida')
-              : 'Próxima Luta'}
+            {isLastDuel
+              ? (campaign.status === 'em-andamento' ? 'Próxima Partida' : 'Ver Resultado da Temporada')
+              : tiebreakIsNext ? 'Ir para o Desempate' : 'Próxima Luta'}
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>

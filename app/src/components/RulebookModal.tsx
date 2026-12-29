@@ -1,4 +1,5 @@
 import { BookOpen, X } from 'lucide-react'
+import { DIFFICULTY_CONFIG, DUEL_CONFIG, ELIMINATION_CONFIG, SUPPORT_CONFIG, TYPE_CONFIG } from '../engine/config'
 
 interface RulebookModalProps {
   onClose: () => void
@@ -26,26 +27,46 @@ export function RulebookModal({ onClose }: RulebookModalProps) {
         <div className="space-y-4 text-xs text-[#2A2A2A] leading-relaxed">
           <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
             <h3 className="font-black text-sm text-[#111111]">1. Overall (Rating 50-99) — O Maior Peso</h3>
-            <p>O Rating é a métrica principal. Cada ponto de diferença ajusta a margem base do duelo em 0.45x.</p>
+            <p>O Rating é a métrica principal. Cada ponto de diferença ajusta a margem do duelo em {DUEL_CONFIG.ratingWeight}. Os bônus abaixo são pontos dessa margem, não porcentagem.</p>
           </div>
 
           <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
             <h3 className="font-black text-sm text-[#111111]">2. Triângulo Tático Simétrico</h3>
-            <p>• <strong>Veloz vs Ofensivo Frágil</strong>: Veloz ganha iniciativa (+3.5%) sobre atacantes com defesa baixa.</p>
-            <p>• <strong>Tanque anula Velocidade</strong>: Se a Defesa for ≥ 92, a velocidade do rival perde relevância.</p>
+            <p>• <strong>Veloz vs Ofensivo Frágil</strong>: Veloz ganha iniciativa (+{DUEL_CONFIG.initiative.bonus}) sobre atacantes com defesa baixa.</p>
+            <p>• <strong>Tanque anula Velocidade</strong>: Se a Defesa for ≥ {DUEL_CONFIG.tankDefense}, a velocidade do rival perde relevância.</p>
             <p>• <strong>Defesa</strong>: Defesa excedente anula o ataque rival, mas não vira ataque próprio.</p>
           </div>
 
           <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
             <h3 className="font-black text-sm text-[#111111]">3. Passiva de Suporte Exige Slot de Suporte!</h3>
-            <p>O buff passivo de suporte só é ativado se o Pokémon estiver posicionado no slot funcional <strong>Suporte</strong>.</p>
+            <p>Quem ocupa o slot <strong>Suporte</strong> ajuda o time todo, mesmo sem ser escalado na partida. Sem passiva própria, vale +{SUPPORT_CONFIG.defaultBonus}.</p>
           </div>
 
           <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
             <h3 className="font-black text-sm text-[#111111]">4. Níveis de Dificuldade da IA</h3>
-            <p>• <strong>Fácil</strong>: IA escolhe semi-aleatoriamente e o jogador recebe +2% de reforço geral de sorte.</p>
+            <p>• <strong>Fácil</strong>: IA escolhe ao acaso e o jogador recebe +{DIFFICULTY_CONFIG.facil.playerBonus} em todos os duelos.</p>
             <p>• <strong>Médio</strong>: IA escala seus melhores Pokémon e counters diretos.</p>
-            <p>• <strong>Difícil (Mind Games)</strong>: IA prevê que você tentará counterar as forças dela e escala os counters dos seus counters.</p>
+            <p>• <strong>Difícil</strong>: IA dá mais peso aos counters e, contra times muito ofensivos, também a Velozes e Tanques.</p>
+            <p>Dificuldade e modo ficam travados quando a campanha começa.</p>
+          </div>
+
+          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
+            <h3 className="font-black text-sm text-[#111111]">5. Tipos</h3>
+            <p>A vantagem de tipo vai de -{TYPE_CONFIG.cap} a +{TYPE_CONFIG.cap}, contando fraquezas, resistências e imunidades dos dois lados.</p>
+            <p>A partir de {TYPE_CONFIG.repeatedFrom} Pokémon do mesmo tipo, o time perde {TYPE_CONFIG.penaltyPerRepeated} por repetição.</p>
+          </div>
+
+          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
+            <h3 className="font-black text-sm text-[#111111]">6. Campanha e Eliminação</h3>
+            <p>São 7 partidas. No grupo, é preciso vencer {ELIMINATION_CONFIG.groupWinsNeeded} das 3.</p>
+            <p>{ELIMINATION_CONFIG.knockoutLossEnds ? 'Das oitavas em diante, uma derrota encerra a campanha.' : 'Das oitavas em diante, a campanha segue mesmo com derrota.'}</p>
+          </div>
+
+          <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
+            <h3 className="font-black text-sm text-[#111111]">7. Modos e Desempate</h3>
+            <p>• <strong>1v1</strong>: cada Pokémon luta uma vez.</p>
+            <p>• <strong>Contínuo</strong>: quem vence continua, com fadiga de {DUEL_CONFIG.fatiguePerWin} por vitória seguida.</p>
+            <p>• <strong>Desempate</strong>: a final em 1v1 pode empatar. Os 6 voltam, do mais veloz ao mais lento, no formato Contínuo.</p>
           </div>
         </div>
 

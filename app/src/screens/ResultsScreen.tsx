@@ -1,20 +1,27 @@
 import { Download, Trophy } from 'lucide-react'
-import type { MatchData } from './gameTypes'
+import { summarizeCampaign, type Campaign } from '../engine/campaign'
 
 interface ResultsScreenProps {
-  matches: MatchData[]
+  campaign: Campaign
   onPlayAgain: () => void
   onExportLog: () => void
 }
 
-export function ResultsScreen({ matches, onPlayAgain, onExportLog }: ResultsScreenProps) {
-  const wins = matches.filter(m => m.won).length
-  const isChampion = matches[6]?.won || false
-  const isUnbeaten = wins === 7
-  const kosFor = matches.reduce((acc, m) => acc + m.playerScore, 0)
-  const kosAgainst = matches.reduce((acc, m) => acc + m.opponentScore, 0)
-  const saldo = kosFor - kosAgainst
-  const isPerfect = isUnbeaten && kosAgainst === 0
+export function ResultsScreen({ campaign, onPlayAgain, onExportLog }: ResultsScreenProps) {
+  const {
+    champion: isChampion,
+    unbeaten: isUnbeaten,
+    perfect: isPerfect,
+    koBalance: saldo,
+    wins,
+    losses,
+  } = summarizeCampaign(campaign)
+  const lastRound = campaign.rounds[campaign.currentRound]
+  const outcome = isChampion
+    ? `Título conquistado contra ${lastRound.opponent.trainerName}!`
+    : lastRound.stage === 'grupo'
+    ? `Eliminado na fase de grupos, com ${wins} ${wins === 1 ? 'vitória' : 'vitórias'} em ${wins + losses} partidas.`
+    : `Eliminado por ${lastRound.opponent.trainerName} na ${lastRound.name}.`
 
   return (
     <div className="max-w-2xl mx-auto w-full text-center space-y-5">
@@ -23,7 +30,8 @@ export function ResultsScreen({ matches, onPlayAgain, onExportLog }: ResultsScre
       </div>
 
       <div>
-        <h2 className="text-3xl font-black text-[#111111] tracking-tight">Fim da Temporada!</h2>
+        <h2 className="text-3xl font-black text-[#111111] tracking-tight">{isChampion ? 'Campeão da Liga!' : 'Fim da Temporada!'}</h2>
+        <p className="text-sm font-bold text-[#4A4533] mt-1">{outcome}</p>
         <p className="text-xs text-[#736E58] font-medium mt-1">
           Confira o desempenho oficial nos 5 Indicadores do 7a0:
         </p>
