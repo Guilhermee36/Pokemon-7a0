@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { POKEMON_DATASET } from './seed/trainers.ts'
 import { EXPANDED_TRAINER_ROSTER } from './seed/expandedTrainers.ts'
+import { RETIRED_TRAINERS } from './seed/retiredTrainers.ts'
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const inspectionPath = path.join(
@@ -54,18 +55,20 @@ for (let offset = 0; offset < candidates.length; offset += 200) {
 }
 
 for (const trainer of trainers) {
+  const retiredNote = RETIRED_TRAINERS[trainer.id]
+  const status = sqlString(retiredNote ? 'rejected' : 'approved')
   statements.push([
     'insert into public.trainer_candidates',
-    '  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)',
+    '  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)',
     'values',
-    `  (${sqlString(trainer.id)}, 'Catálogo jogável', ${sqlString(`Geração ${trainer.generation}`)}, ${sqlString(trainer.momentName)}, ${sqlString(trainer.trainerName)}, ${sqlString(trainer.title)}, ${trainer.generation}, ${sqlBoolean(trainer.isTrainerApex)}, 'approved')`,
+    `  (${sqlString(trainer.id)}, 'Catálogo jogável', ${sqlString(`Geração ${trainer.generation}`)}, ${sqlString(trainer.momentName)}, ${sqlString(trainer.trainerName)}, ${sqlString(trainer.title)}, ${trainer.generation}, ${sqlBoolean(trainer.isTrainerApex)}, ${status}, ${sqlNullable(retiredNote)})`,
     'on conflict (game_id) do update set',
     '  moment = excluded.moment,',
     '  name = excluded.name,',
     '  title = excluded.title,',
     '  generation = excluded.generation,',
     '  is_trainer_apex = excluded.is_trainer_apex,',
-    "  status = 'approved';",
+    retiredNote ? '  status = excluded.status,\n  notes = excluded.notes;' : '  status = excluded.status;',
   ].join('\n'))
 
   trainer.roster.forEach((pokemon, index) => {
@@ -101,7 +104,8 @@ await writeFile(outputPath, statements.join('\n\n'), 'utf8')
 console.log(JSON.stringify({
   outputPath,
   candidates: candidates.length,
-  playableTrainers: trainers.length,
+  playableTrainers: trainers.filter((trainer) => !RETIRED_TRAINERS[trainer.id]).length,
+  retiredTrainers: trainers.filter((trainer) => RETIRED_TRAINERS[trainer.id]).length,
   pokemon: trainers.reduce((total, trainer) => total + trainer.roster.length, 0),
 }))
 

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { Pokemon, TrainerMoment } from '../types/game.ts'
-import { getOpponentPoolForRound, getRosterAverageRating } from './trainerRegistry.ts'
+import { createSeededRng } from '../engine/rng.ts'
+import { getOpponentForRound, getOpponentPoolForRound, getRosterAverageRating, pickTrainerMoment } from './trainerRegistry.ts'
 
 function pokemon(species: string, rating: number, slot: number): Pokemon {
   return {
@@ -71,6 +72,28 @@ test('separa os adversários pela força média do elenco', () => {
     trainer.roster.length === 6 && getRosterAverageRating(trainer) >= 90.5
   )))
 })
+
+test('sorteia o treinador antes do momento, sem favorecer quem tem mais momentos', () => {
+  const [base] = trainers
+  const pool = [
+    ...Array.from({ length: 10 }, (_, i) => ({ ...base, id: `ash-${i}`, trainerName: 'Ash' })),
+    { ...base, id: 'misty', trainerName: 'Misty' },
+  ]
+  // Percorre uma grade uniforme de sorteios no lugar de números aleatórios.
+  const counts = new Map<string, number>()
+  for (let trainer = 0; trainer < 10; trainer += 1) {
+    for (let moment = 0; moment < 10; moment += 1) {
+      const rolls = [(trainer + 0.5) / 10, (moment + 0.5) / 10]
+      const { id } = pickTrainerMoment(pool, () => rolls.shift() ?? 0)
+      counts.set(id, (counts.get(id) ?? 0) + 1)
+    }
+  }
+
+  assert.equal(counts.get('misty'), 50)
+  for (let i = 0; i < 10; i += 1) assert.equal(counts.get(`ash-${i}`), 5)
+  assert.throws(() => pickTrainerMoment([]))
+})
+
 test('mantém Lance com seus três Dragonites no grupo final', () => {
   const lance = getOpponentPoolForRound(6, trainers).find(trainer => trainer.id === 'lance-johto')
 
@@ -79,3 +102,14 @@ test('mantém Lance com seus três Dragonites no grupo final', () => {
   assert.equal(new Set(lance.roster.map(pokemon => pokemon.rosterSlotId)).size, 6)
 })
 
+
+test('adversários são sorteados por treinador, não por momento', () => {
+  const pool = [
+    ...Array.from({ length: 9 }, (_, i) => ({ ...trainers[0], id: `ash-${i}`, trainerName: 'Ash' })),
+    { ...trainers[0], id: 'joey', trainerName: 'Joey' },
+  ]
+  const rng = createSeededRng('adversarios')
+  let ash = 0
+  for (let i = 0; i < 2000; i++) if (getOpponentForRound(0, pool, rng).trainerName === 'Ash') ash++
+  assert.ok(Math.abs(ash / 2000 - 0.5) < 0.05, `Ash saiu em ${ash} de 2000`)
+})

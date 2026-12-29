@@ -1,0 +1,92 @@
+{
+  "batch": 1,
+  "migration": "202612290001_add_ash_rosters_batch_01.sql",
+  "description": "10 momentos de Ash Ketchum",
+  "replaces": [
+    "ash-kanto",
+    "ash-journeys"
+  ],
+  "inheritPassivesFrom": "ash-kanto",
+  "moments": {
+    "ash_anime_kanto_indigo": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "The Beginning",
+      "moment": "Kanto e Liga Índigo",
+      "generation": 1,
+      "apex": false
+    },
+    "ash_anime_orange_drake": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "The Beginning",
+      "moment": "Ilhas Laranja",
+      "generation": 1,
+      "apex": false
+    },
+    "ash_anime_johto_gary": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "ash_anime_hoenn_tyson": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Ruby and Sapphire",
+      "moment": "Hoenn e Grande Festival",
+      "generation": 3,
+      "apex": false
+    },
+    "ash_anime_frontier_brandon": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Ruby and Sapphire",
+      "moment": "Battle Frontier de Kanto",
+      "generation": 3,
+      "apex": false
+    },
+    "ash_anime_sinnoh_paul": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "ash_anime_unova_cameron": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Black & White",
+      "moment": "Unova e Liga Vertress",
+      "generation": 5,
+      "apex": false
+    },
+    "ash_anime_kalos_alain": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "XY",
+      "moment": "Kalos e Liga Lumiose",
+      "generation": 6,
+      "apex": false
+    },
+    "ash_anime_alola_gladion": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Sun & Moon",
+      "moment": "Liga Manalo",
+      "generation": 7,
+      "apex": false
+    },
+    "ash_anime_journeys_leon": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Journeys",
+      "moment": "World Coronation Series",
+      "generation": 8,
+      "apex": true
+    }
+  }
+}

@@ -8,15 +8,19 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de d
 
 ## Estado atual
 
-- Lote atual: `1`.
-- Escopo: dez momentos de Ash Ketchum.
-- Resultado: 10 momentos e 55 slots.
-- Aprovados: os dez momentos do lote 1.
-- Arquivo de progresso: `data/curation/ash_roster_progress.csv`.
-- Arquivo de slots: `data/curation/ash_roster_slots.csv`.
-- Planilha de revisão: `outputs/ash-roster-curation-20261110/ash_ketchum_10_momentos_lote_01.xlsx`.
-- Gerador da planilha: `tools/catalog/build_ash_roster_tracker.mjs`.
-- Migração do lote: `supabase/migrations/202612290001_add_ash_rosters_batch_01.sql`, gerada por `tools/database/generate_curation_migration.mjs`. Ainda não aplicada no banco remoto.
+| Lote | Escopo | Momentos | Slots | Status | Arquivos em `data/curation/` |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Ash Ketchum | 10 | 55 | APROVADO | `ash_roster_progress.csv` e `ash_roster_slots.csv` |
+| 2 | Dez treinadores que não são o Ash | 10 | 39 | PROPOSTO | `lote_02_roster_progress.csv` e `lote_02_roster_slots.csv` |
+
+- Cada lote novo é um par `lote_NN_roster_progress.csv` e `lote_NN_roster_slots.csv`. O validador lê todos os pares da pasta.
+- Planilha do lote 1: `outputs/ash-roster-curation-20261110/ash_ketchum_10_momentos_lote_01.xlsx`, gerada por `tools/catalog/build_ash_roster_tracker.mjs`.
+- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
+- Migração do lote 1: `supabase/migrations/202612290001_add_ash_rosters_batch_01.sql`. Ainda não aplicada no banco remoto. O lote 2 não tem SQL.
+- Treinadores substituídos: `ash-kanto` e `ash-journeys` ficam com status `rejected`, sem apagar os elencos. A lista está em `tools/database/seed/retiredTrainers.ts`, usada pela migração e pelo seed.
+- Passivas: Bulbasaur, Squirtle e Lapras do lote 1 herdam as passivas de `ash-kanto`. Bayleef continua sem passiva.
+- Sorteio: o jogo escolhe primeiro o treinador e depois o momento. Cadastrar mais momentos de alguém não aumenta a frequência dessa pessoa.
+- O lote 2 deu prioridade a adversários da fase de grupos (rating médio até 82), por decisão do plano de coordenação. Sete dos dez momentos estão nessa faixa.
 
 ## Ordem obrigatória do trabalho
 

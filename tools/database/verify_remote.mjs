@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { loadBatches, loadCuration, projectRoot } from './lib/curation.mjs'
 
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+// Confere o Supabase pela mesma leitura pública do jogo. Não grava nada.
+// Uso: npm run db:verify, na pasta app.
+
 const envPath = path.join(projectRoot, 'app', '.env.local')
 const env = Object.fromEntries(
   (await readFile(envPath, 'utf8'))
@@ -49,13 +51,17 @@ const result = {
   pokemon: await countRows('trainer_pokemon'),
 }
 
-if (result.candidates < 1447 || result.approved < 14 || result.pokemon < 72) {
+if (result.candidates < 1447 || result.approved < 12 || result.pokemon < 72) {
   throw new Error(`Carga incompleta: ${JSON.stringify(result)}`)
 }
 
 const approved = await fetchRows(
   'trainer_candidates',
   'select=id,game_id,name,moment,title,generation,is_trainer_apex&status=eq.approved&order=game_id',
+)
+const registered = await fetchRows(
+  'trainer_candidates',
+  'select=id,game_id,status&game_id=not.is.null&order=game_id',
 )
 const rosters = await fetchRows(
   'trainer_pokemon',
@@ -77,5 +83,44 @@ if (lanceDragonites.length !== 3 || new Set(lanceDragonites.map((pokemon) => pok
   throw new Error('Os três Dragonites do Lance não estão em slots independentes no banco.')
 }
 
-console.log(JSON.stringify({ ...result, lanceDragonites: lanceDragonites.length }))
+// Cada lote aprovado na curadoria precisa estar no banco, e as versões que ele troca, fora do jogo.
+const { progress } = await loadCuration()
+const problems = []
+const appliedBatches = []
+for (const batch of await loadBatches()) {
+  const moments = progress.filter((row) => (
+    Number(row.batch) === batch.batch && row.status === 'APROVADO' && batch.moments[row.trainer_moment_id]
+  ))
+  if (moments.length === 0) continue
 
+  const missing = moments.filter((row) => !approved.some((trainer) => trainer.game_id === row.trainer_moment_id))
+  if (missing.length === moments.length) {
+    problems.push(`Lote ${batch.batch} ainda não foi aplicado. Execute supabase/migrations/${batch.migration}.`)
+    continue
+  }
+  const before = problems.length
+  for (const row of missing) problems.push(`Lote ${batch.batch}: falta ${row.trainer_moment_id}.`)
+  for (const row of moments) {
+    const trainer = approved.find((entry) => entry.game_id === row.trainer_moment_id)
+    if (!trainer) continue
+    const size = rosters.filter((pokemon) => pokemon.trainer_candidate_id === trainer.id).length
+    if (size !== Number(row.roster_size)) {
+      problems.push(`${row.trainer_moment_id}: ${size} Pokémon no banco, esperado ${row.roster_size}.`)
+    }
+  }
+  for (const gameId of batch.replaces ?? []) {
+    const status = registered.find((trainer) => trainer.game_id === gameId)?.status
+    if (status && status !== 'rejected') problems.push(`${gameId}: deveria estar rejected, está ${status}.`)
+  }
+  if (problems.length === before) appliedBatches.push(batch.batch)
+}
+
+const summary = JSON.stringify({ ...result, lanceDragonites: lanceDragonites.length, appliedBatches })
+if (problems.length > 0) {
+  console.error(`Banco com ${problems.length} pendência(s):`)
+  for (const problem of problems) console.error(`- ${problem}`)
+  console.error(summary)
+  process.exitCode = 1
+} else {
+  console.log(`Banco conferido: ${summary}`)
+}

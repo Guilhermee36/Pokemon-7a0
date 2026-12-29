@@ -1,0 +1,112 @@
+import { isCompatible } from '../screens/campaignRules'
+import type { Formation, Pokemon } from '../types/game'
+
+interface StadiumFieldProps {
+  formation: Formation
+  team: (Pokemon | null)[]
+  selectedPokemonToPlace: Pokemon | null
+  onSlotClick: (slotIndex: number) => void
+}
+
+/** Lado direito do draft: estádio com os 6 slots em grade 3x2. */
+export function StadiumField({ formation, team, selectedPokemonToPlace, onSlotClick }: StadiumFieldProps) {
+  const filledCount = team.filter(pokemon => pokemon !== null).length
+
+  return (
+    <div className="md:col-span-7 flex flex-col space-y-3">
+      <div className="bg-[#FFFFFF] border border-[#D5CFB1] rounded-xl p-3 flex items-center justify-between shadow-xs">
+        <div>
+          <span className="text-xs font-black text-[#111111] uppercase tracking-wide">
+            Estádio da Liga Pokémon (Grid 3x2)
+          </span>
+          <p className="text-[11px] text-[#736E58]">
+            {selectedPokemonToPlace 
+              ? `Encaixe ${selectedPokemonToPlace.species} em um slot compatível (${selectedPokemonToPlace.roles.join(', ')})`
+              : 'Escolha um Pokémon à esquerda para alocar no campo'}
+          </p>
+        </div>
+        <span className="text-xs font-black bg-[#E24E34] text-white px-2.5 py-1 rounded-md">
+          {filledCount} / 6
+        </span>
+      </div>
+
+      {/* O Campo / Estádio */}
+      <div className="relative rounded-2xl overflow-hidden border-4 border-[#3D5A40] shadow-lg min-h-[460px] flex flex-col justify-center p-4">
+        <div 
+          className="absolute inset-0 bg-cover bg-center brightness-90 saturate-110"
+          style={{ backgroundImage: `url('/stadium.jpg')` }}
+        />
+        <div className="absolute inset-0 bg-black/25 backdrop-blur-[1px]" />
+
+        {/* Grid 3x2 */}
+        <div className="relative z-10 grid grid-cols-3 grid-rows-2 gap-4 h-full my-auto">
+          {formation.slots.map((role, idx) => {
+            const poke = team[idx]
+            const canFit = selectedPokemonToPlace && isCompatible(selectedPokemonToPlace, role)
+            const isPreferred = selectedPokemonToPlace && selectedPokemonToPlace.primaryRole === role
+
+            return (
+              <div
+                key={idx}
+                onClick={() => onSlotClick(idx)}
+                className={`rounded-xl border-2 transition-all p-2 flex flex-col items-center justify-between backdrop-blur-md cursor-pointer ${
+                  poke
+                    ? 'bg-[#1A251E]/85 border-[#4ADE80] shadow-md'
+                    : isPreferred
+                    ? 'bg-[#F59E0B]/40 border-2 border-amber-300 ring-2 ring-amber-400 animate-pulse'
+                    : canFit
+                    ? 'bg-[#F59E0B]/20 border-dashed border-[#F59E0B] hover:bg-[#F59E0B]/40'
+                    : 'bg-black/50 border-dashed border-white/40 hover:border-white/70'
+                }`}
+              >
+                <div className="w-full flex items-center justify-between px-1">
+                  <span className={`text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ${
+                    poke && poke.primaryRole === role
+                      ? 'bg-amber-400 text-slate-950 border-amber-300 font-black'
+                      : 'text-white bg-black/60 border-white/20'
+                  }`}>
+                    {role} {poke && poke.primaryRole === role && '★'}
+                  </span>
+                  {poke && (
+                    <span className="text-xs font-black text-amber-300 bg-black/70 px-1.5 py-0.5 rounded">
+                      {poke.rating}
+                    </span>
+                  )}
+                </div>
+
+                {poke ? (
+                  <div className="flex flex-col items-center text-center">
+                    <img src={poke.sprite} alt="" className="w-16 h-16 object-contain filter drop-shadow-md my-0.5" />
+                    <p className="text-[11px] font-black text-white leading-tight">{poke.species}</p>
+                    {poke.primaryRole === role && (
+                      <span className="text-[8px] font-black text-amber-300 uppercase tracking-widest mt-0.5">
+                        Posicionamento Ideal
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <div className="my-auto flex flex-col items-center text-center">
+                    <div className={`w-12 h-12 rounded-full border-2 border-dashed flex items-center justify-center text-[10px] font-bold ${
+                      isPreferred ? 'border-amber-300 text-amber-300 bg-amber-400/20' : 'border-white/50 text-white/70'
+                    }`}>
+                      Slot {idx + 1}
+                    </div>
+                    <span className="text-[10px] text-white/80 font-bold mt-1">
+                      {isPreferred ? 'IDEAL' : canFit ? 'COMPATÍVEL' : role}
+                    </span>
+                  </div>
+                )}
+
+                <div className="w-full text-center">
+                  <span className="text-[9px] text-white/60 font-semibold">
+                    {poke ? poke.roles.join('/') : role}
+                  </span>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}

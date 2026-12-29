@@ -2,8 +2,9 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 
 const projectRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(.:)/, '$1')), '..', '..')
-const progressPath = path.join(projectRoot, 'data', 'curation', 'ash_roster_progress.csv')
-const slotsPath = path.join(projectRoot, 'data', 'curation', 'ash_roster_slots.csv')
+const dataDir = path.join(projectRoot, 'data', 'curation')
+const PROGRESS_SUFFIX = '_roster_progress.csv'
+const SLOTS_SUFFIX = '_roster_slots.csv'
 
 const parseSemicolonCsv = text => {
   const rows = []
@@ -41,18 +42,36 @@ const parseSemicolonCsv = text => {
   return data.map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ''])))
 }
 
-const [progressText, slotsText] = await Promise.all([
-  fs.readFile(progressPath, 'utf8'),
-  fs.readFile(slotsPath, 'utf8'),
-])
-const progress = parseSemicolonCsv(progressText)
-const slots = parseSemicolonCsv(slotsText)
+// Cada lote é um par <prefixo>_roster_progress.csv + <prefixo>_roster_slots.csv.
+const files = (await fs.readdir(dataDir)).sort()
+const prefixesOf = suffix => files.filter(file => file.endsWith(suffix)).map(file => file.slice(0, -suffix.length))
+const progressPrefixes = prefixesOf(PROGRESS_SUFFIX)
+const slotsPrefixes = prefixesOf(SLOTS_SUFFIX)
+const readRows = async (prefixes, suffix) => (await Promise.all(prefixes.map(async prefix => {
+  const rows = parseSemicolonCsv(await fs.readFile(path.join(dataDir, prefix + suffix), 'utf8'))
+  return rows.map(row => ({ ...row, prefix }))
+}))).flat()
+const progress = await readRows(progressPrefixes, PROGRESS_SUFFIX)
+const slots = await readRows(slotsPrefixes, SLOTS_SUFFIX)
 const errors = []
 const allowedStatuses = new Set(['PROPOSTO', 'APROVADO', 'REVISAR', 'REJEITADO'])
 const allowedRules = new Set(['CANONICAL_FULL', 'CANONICAL_SHORT', 'CANONICAL_EXCEPTION', 'PROJECTED'])
 const allowedRoles = new Set(['Ofensivo', 'Defensivo', 'Veloz', 'Suporte'])
 const allowedSourceKinds = new Set(['CANONICAL', 'PROJECTED'])
 const allowedCanonicalStatuses = new Set(['CONFIRMED', 'INFERRED', 'PROJECTED'])
+
+if (!progressPrefixes.length) errors.push(`Nenhum arquivo *${PROGRESS_SUFFIX} em data/curation.`)
+for (const prefix of progressPrefixes) if (!slotsPrefixes.includes(prefix)) errors.push(`${prefix}: falta ${prefix}${SLOTS_SUFFIX}.`)
+for (const prefix of slotsPrefixes) if (!progressPrefixes.includes(prefix)) errors.push(`${prefix}: falta ${prefix}${PROGRESS_SUFFIX}.`)
+
+for (const batch of new Set(progress.map(row => row.batch))) {
+  const rows = progress.filter(row => row.batch === batch)
+  if (!/^[1-9]\d*$/.test(batch)) errors.push(`Lote inválido: ${batch || '(vazio)'}.`)
+  if (rows.length > 10) errors.push(`Lote ${batch}: ${rows.length} momentos; o máximo é 10.`)
+  if (new Set(rows.map(row => row.prefix)).size > 1) errors.push(`Lote ${batch}: aparece em mais de um par de arquivos.`)
+  const orders = rows.map(row => Number(row.order)).sort((a, b) => a - b)
+  if (orders.some((order, index) => order !== index + 1)) errors.push(`Lote ${batch}: order deve ir de 1 a ${rows.length}, sem repetir.`)
+}
 
 const duplicateMomentIds = progress
   .map(row => row.trainer_moment_id)
@@ -70,6 +89,8 @@ for (const moment of progress) {
   if (declaredSize !== momentSlots.length) errors.push(`${id}: roster_size=${declaredSize}, mas há ${momentSlots.length} slots.`)
   if (momentSlots.length < 3 && moment.rule !== 'CANONICAL_EXCEPTION') errors.push(`${id}: menos de três slots sem CANONICAL_EXCEPTION.`)
   if (momentSlots.length < 3 && !moment.notes.trim()) errors.push(`${id}: exceção curta sem justificativa.`)
+
+  if (momentSlots.some(row => row.batch !== moment.batch || row.prefix !== moment.prefix)) errors.push(`${id}: slots em lote ou arquivo diferente do progresso.`)
 
   const expectedSlots = Array.from({ length: momentSlots.length }, (_, index) => index + 1)
   const actualSlots = momentSlots.map(row => Number(row.slot)).sort((a, b) => a - b)

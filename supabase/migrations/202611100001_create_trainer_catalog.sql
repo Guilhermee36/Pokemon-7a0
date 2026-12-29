@@ -85,11 +85,13 @@ revoke all on public.trainer_pokemon from anon, authenticated;
 grant select on public.trainer_candidates to anon, authenticated;
 grant select on public.trainer_pokemon to anon, authenticated;
 
+drop policy if exists "Catalog is publicly readable" on public.trainer_candidates;
 create policy "Catalog is publicly readable"
   on public.trainer_candidates for select
   to anon, authenticated
   using (true);
 
+drop policy if exists "Pokemon rosters are publicly readable" on public.trainer_pokemon;
 create policy "Pokemon rosters are publicly readable"
   on public.trainer_pokemon for select
   to anon, authenticated

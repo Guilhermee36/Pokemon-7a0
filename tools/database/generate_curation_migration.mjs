@@ -1,9 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { POKEMON_DATASET } from './seed/trainers.ts'
+import { RETIRED_TRAINERS } from './seed/retiredTrainers.ts'
 
 // Gera a migração do lote 1 a partir dos CSVs de curadoria. Só momentos APROVADO entram.
-// Uso: node tools/database/generate_curation_migration.mjs
+// Uso: node --experimental-strip-types tools/database/generate_curation_migration.mjs
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const dataDir = path.join(projectRoot, 'data', 'curation')
@@ -35,6 +37,13 @@ const FORM_SPRITES = {
   'Gengar|Gigantamax': 10202,
   'Pikachu|Z-Move / G-Max': 25,
 }
+
+// Passivas do Ash antigo de Kanto, herdadas pelos mesmos Pokémon nos times curados.
+const PASSIVES = Object.fromEntries(
+  POKEMON_DATASET.find((trainer) => trainer.id === 'ash-kanto').roster
+    .filter((pokemon) => pokemon.passive)
+    .map((pokemon) => [pokemon.species, pokemon.passive]),
+)
 
 const parseCsv = (text) => {
   const rows = [[]]
@@ -87,18 +96,20 @@ const slotValues = slots.map((row) => {
     nullable(row.form), text(row.source_kind.toLowerCase()), integer(row.rating), integer(row.offense),
     integer(row.defense), integer(row.speed), textArray(row.types), textArray(row.roles), text(row.primary_role),
     text(`${SPRITES}/${sprite}.gif`), text(TRAINER_KEY), row.is_apex === 'true' ? 'true' : 'false', nullable(row.notes),
+    PASSIVES[row.species] ? `${text(JSON.stringify(PASSIVES[row.species]))}::jsonb` : 'null::jsonb',
   ].join(', ')})`
 })
 
 const updates = (columns) => columns.map((column) => `  ${column} = excluded.${column}`).join(',\n')
 const slotColumns = [
   'pokedex_id', 'species', 'display_name', 'form', 'source_kind', 'rating', 'offense', 'defense', 'speed',
-  'types', 'roles', 'primary_role', 'sprite_url', 'trainer_key', 'is_apex', 'notes',
+  'types', 'roles', 'primary_role', 'sprite_url', 'trainer_key', 'is_apex', 'notes', 'passive',
 ]
 
 const sql = `-- Gerado por tools/database/generate_curation_migration.mjs. Não editar manualmente.
 -- Lote ${BATCH} da curadoria: ${moments.length} momentos de ${TRAINER}, ${slots.length} Pokémon.
--- Pode ser executada mais de uma vez. Não apaga nem altera registros fora do lote.
+-- Pode ser executada mais de uma vez. Não apaga registros.
+-- Fora do lote, só aposenta (status rejected) os treinadores antigos que ele substitui.
 
 begin;
 
@@ -119,6 +130,14 @@ ${slotValues.join(',\n')}
 join public.trainer_candidates as candidate on candidate.game_id = roster.game_id
 on conflict (trainer_candidate_id, slot) do update set
 ${updates(slotColumns)};
+
+-- Treinadores antigos substituídos pelo lote: saem do jogo, mas os elencos ficam no banco.
+update public.trainer_candidates as candidate
+set status = 'rejected', notes = retired.notes
+from (values
+${Object.entries(RETIRED_TRAINERS).map(([id, note]) => `  (${text(id)}, ${text(note)})`).join(',\n')}
+) as retired (game_id, notes)
+where candidate.game_id = retired.game_id;
 
 -- Conferência: desfaz tudo se algum elenco não ficar com o tamanho esperado.
 do $$
@@ -147,4 +166,4 @@ commit;
 `
 
 await writeFile(outputPath, sql, 'utf8')
-console.log(JSON.stringify({ outputPath, moments: moments.length, pokemon: slots.length }))
+console.log(JSON.stringify({ outputPath, moments: moments.length, pokemon: slots.length, passives: slots.filter((row) => PASSIVES[row.species]).length }))

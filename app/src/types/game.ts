@@ -8,6 +8,10 @@ export interface SupportPassive {
 
 export type SlotRole = 'Ofensivo' | 'Defensivo' | 'Veloz' | 'Suporte'
 
+export type Difficulty = 'facil' | 'medio' | 'dificil'
+
+export type BattleMode = 'x1' | 'continuo'
+
 export interface Pokemon {
   id: number
   /** Identifica a vaga do Pokémon dentro de um elenco, não a espécie da Pokédex. */

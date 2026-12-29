@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint src",
-    "test": "node --experimental-strip-types --test src/engine/draft.test.ts src/data/trainerRegistry.test.ts",
+    "test": "node --experimental-strip-types --test \"src/**/*.test.ts\"",
     "db:seed:generate": "node --experimental-strip-types ../tools/database/generate_seed.mjs",
     "db:verify": "node ../tools/database/verify_remote.mjs",
     "preview": "vite preview"

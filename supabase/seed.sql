@@ -1482,16 +1482,17 @@ values
 on conflict (media, content, moment, name) do nothing;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('ash-kanto', 'Catálogo jogável', 'Geração 1', 'Kanto & Ilhas Laranja', 'Ash Ketchum', 'Campeão da Liga Laranja', 1, false, 'approved')
+  ('ash-kanto', 'Catálogo jogável', 'Geração 1', 'Kanto & Ilhas Laranja', 'Ash Ketchum', 'Campeão da Liga Laranja', 1, false, 'rejected', 'Aposentado: substituído por ash_anime_kanto_indigo e ash_anime_orange_drake.')
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status,
+  notes = excluded.notes;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -1626,16 +1627,17 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('ash-journeys', 'Catálogo jogável', 'Geração 8', 'Jornadas / Copa de Coroação', 'Ash Ketchum', 'Campeão Mundial (Monarca)', 8, true, 'approved')
+  ('ash-journeys', 'Catálogo jogável', 'Geração 8', 'Jornadas / Copa de Coroação', 'Ash Ketchum', 'Campeão Mundial (Monarca)', 8, true, 'rejected', 'Aposentado: substituído por ash_anime_journeys_leon.')
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status,
+  notes = excluded.notes;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -1770,16 +1772,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('red-hgss', 'Catálogo jogável', 'Geração 4', 'Mt. Silver (HG/SS)', 'Red', 'Lenda Viva de Kanto', 4, true, 'approved')
+  ('red-hgss', 'Catálogo jogável', 'Geração 4', 'Mt. Silver (HG/SS)', 'Red', 'Lenda Viva de Kanto', 4, true, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -1914,16 +1916,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('cynthia-dp', 'Catálogo jogável', 'Geração 4', 'Liga Sinnoh (D/P/Pt)', 'Cynthia', 'Campeã da Liga de Sinnoh', 4, true, 'approved')
+  ('cynthia-dp', 'Catálogo jogável', 'Geração 4', 'Liga Sinnoh (D/P/Pt)', 'Cynthia', 'Campeã da Liga de Sinnoh', 4, true, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2058,16 +2060,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('steven-rse', 'Catálogo jogável', 'Geração 3', 'Liga Hoenn (R/S/E)', 'Steven Stone', 'Campeão da Liga de Hoenn', 3, false, 'approved')
+  ('steven-rse', 'Catálogo jogável', 'Geração 3', 'Liga Hoenn (R/S/E)', 'Steven Stone', 'Campeão da Liga de Hoenn', 3, false, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2202,16 +2204,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('leon-swsh', 'Catálogo jogável', 'Geração 8', 'Liga Galar (Sw/Sh)', 'Leon', 'Campeão Invicto de Galar', 8, true, 'approved')
+  ('leon-swsh', 'Catálogo jogável', 'Geração 8', 'Liga Galar (Sw/Sh)', 'Leon', 'Campeão Invicto de Galar', 8, true, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2346,16 +2348,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('giovanni-viridian', 'Catálogo jogável', 'Geração 1', 'Ginásio de Viridian / Equipe Rocket', 'Giovanni', 'Líder da Equipe Rocket', 1, false, 'approved')
+  ('giovanni-viridian', 'Catálogo jogável', 'Geração 1', 'Ginásio de Viridian / Equipe Rocket', 'Giovanni', 'Líder da Equipe Rocket', 1, false, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2490,16 +2492,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('blue-champion', 'Catálogo jogável', 'Geração 1', 'Planalto Índigo (Campeão de Kanto)', 'Blue Oak', 'Campeão da Liga Índigo', 1, true, 'approved')
+  ('blue-champion', 'Catálogo jogável', 'Geração 1', 'Planalto Índigo (Campeão de Kanto)', 'Blue Oak', 'Campeão da Liga Índigo', 1, true, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2634,16 +2636,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('lance-johto', 'Catálogo jogável', 'Geração 2', 'Planalto Índigo (G/S/C)', 'Lance', 'Mestre dos Dragões & Campeão', 2, true, 'approved')
+  ('lance-johto', 'Catálogo jogável', 'Geração 2', 'Planalto Índigo (G/S/C)', 'Lance', 'Mestre dos Dragões & Campeão', 2, true, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2778,16 +2780,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('brock-pewter', 'Catálogo jogável', 'Geração 1', 'Ginásio de Pewter / Kanto', 'Brock', 'Líder do Ginásio de Pedra', 1, false, 'approved')
+  ('brock-pewter', 'Catálogo jogável', 'Geração 1', 'Ginásio de Pewter / Kanto', 'Brock', 'Líder do Ginásio de Pedra', 1, false, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2878,16 +2880,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('misty-cerulean', 'Catálogo jogável', 'Geração 1', 'Ginásio de Cerulean / Kanto', 'Misty', 'A Bela Sereia Moleca', 1, false, 'approved')
+  ('misty-cerulean', 'Catálogo jogável', 'Geração 1', 'Ginásio de Cerulean / Kanto', 'Misty', 'A Bela Sereia Moleca', 1, false, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2978,16 +2980,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('volkner-sunyshore', 'Catálogo jogável', 'Geração 4', 'Farol de Sunyshore / Sinnoh', 'Volkner', 'A Estrela Brilhante de Sinnoh', 4, false, 'approved')
+  ('volkner-sunyshore', 'Catálogo jogável', 'Geração 4', 'Farol de Sunyshore / Sinnoh', 'Volkner', 'A Estrela Brilhante de Sinnoh', 4, false, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -3078,16 +3080,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('rocket-grunt-kanto', 'Catálogo jogável', 'Geração 1', 'Esconderijo de Celadon / Kanto', 'Recruta Rocket', 'Membro da Equipe Rocket', 1, false, 'approved')
+  ('rocket-grunt-kanto', 'Catálogo jogável', 'Geração 1', 'Esconderijo de Celadon / Kanto', 'Recruta Rocket', 'Membro da Equipe Rocket', 1, false, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -3156,16 +3158,16 @@ on conflict (trainer_candidate_id, slot) do update set
   passive = excluded.passive;
 
 insert into public.trainer_candidates
-  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status)
+  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
-  ('youngster-joey', 'Catálogo jogável', 'Geração 2', 'Rota 30 / Johto', 'Jovem Joey', 'Treinador da Rota 30', 2, false, 'approved')
+  ('youngster-joey', 'Catálogo jogável', 'Geração 2', 'Rota 30 / Johto', 'Jovem Joey', 'Treinador da Rota 30', 2, false, 'approved', null)
 on conflict (game_id) do update set
   moment = excluded.moment,
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
   is_trainer_apex = excluded.is_trainer_apex,
-  status = 'approved';
+  status = excluded.status;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)

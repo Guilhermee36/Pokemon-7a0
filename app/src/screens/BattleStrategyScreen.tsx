@@ -1,0 +1,144 @@
+import { Swords } from 'lucide-react'
+import type { Pokemon } from '../types/game'
+import type { BattleMode, MatchData } from './gameTypes'
+
+interface BattleStrategyScreenProps {
+  match: MatchData
+  battleMode: BattleMode
+  team: Pokemon[]
+  playerBattleSelection: number[]
+  onTogglePokemon: (teamIndex: number) => void
+  onStartMatch: () => void
+  onSkipCampaign: () => void
+}
+
+export function BattleStrategyScreen({
+  match,
+  battleMode,
+  team,
+  playerBattleSelection,
+  onTogglePokemon,
+  onStartMatch,
+  onSkipCampaign,
+}: BattleStrategyScreenProps) {
+  return (
+    <div className="max-w-4xl mx-auto w-full space-y-4">
+      <div className="bg-[#FFFFFF] border border-[#D5CFB1] rounded-xl p-4 flex items-center justify-between shadow-xs">
+        <div>
+          <span className="text-xs font-black uppercase text-[#E24E34] tracking-widest block">
+            {match.roundName} • Modo {battleMode === 'x1' ? '1v1' : 'Contínuo'}
+          </span>
+          <h2 className="text-2xl font-black text-[#111111] tracking-tight">
+            Confronto vs {match.opponentTrainer.trainerName}
+          </h2>
+          <p className="text-xs text-[#736E58] font-medium">
+            {match.slotsCount === 6
+              ? 'Grande Final! Todos os 6 Pokémon entram em combate.'
+              : 'Analise o elenco do adversário e escale 3 Pokémon. Ele escolherá em segredo!'}
+          </p>
+        </div>
+
+        <button
+          onClick={onSkipCampaign}
+          className="px-3.5 py-2 bg-[#F7F4E9] hover:bg-[#EFEAD8] border border-[#D5CFB1] text-xs font-black rounded-lg cursor-pointer text-[#4A4533] uppercase transition-colors"
+        >
+          Pular Campanha Toda
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        {/* Seu Time */}
+        <div className="bg-[#FFFFFF] border-2 border-[#1A1A1A] rounded-xl p-4 shadow-sm space-y-3">
+          <div className="flex items-center justify-between border-b border-[#E5E0C8] pb-2">
+            <h3 className="text-sm font-black text-[#111111] uppercase tracking-wide">
+              Sua Escalação
+            </h3>
+            <span className="text-xs font-bold text-[#E24E34]">
+              {match.slotsCount === 6
+                ? '6 de 6 escalados'
+                : `${playerBattleSelection.length} / 3 selecionados`}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            {team.map((poke, idx) => {
+              const isSelected = match.slotsCount === 6 || playerBattleSelection.includes(idx)
+
+              return (
+                <div
+                  key={idx}
+                  onClick={() => onTogglePokemon(idx)}
+                  className={`p-2 rounded-xl border-2 flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#FDF3E7] border-[#E24E34] shadow-xs scale-102'
+                      : 'bg-[#FAF8F2] border-[#E5E0C8] hover:border-[#B5B095] opacity-70'
+                  }`}
+                >
+                  <span className="text-[10px] font-black text-[#111111] bg-[#EDE8D0] px-1 py-0.2 rounded">
+                    {poke.rating}
+                  </span>
+                  <img src={poke.sprite} alt="" className="w-12 h-12 object-contain my-1" />
+                  <p className="text-xs font-black text-[#111111] truncate w-full">{poke.species}</p>
+                  <span className="text-[9px] font-bold text-[#736E58] uppercase">
+                    {poke.types.join('/')}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Equipe Inteira do Oponente */}
+        <div className="bg-[#FAF8F2] border border-[#D5CFB1] rounded-xl p-4 shadow-sm space-y-3">
+          <div className="flex items-center justify-between border-b border-[#E5E0C8] pb-2">
+            <div>
+              <h3 className="text-sm font-black text-[#736E58] uppercase tracking-wide">
+                Elenco Oponente ({match.opponentTrainer.trainerName})
+              </h3>
+              <p className="text-[10px] text-[#99947D] uppercase">
+                Ele escolherá 3 em segredo baseando-se no seu time!
+              </p>
+            </div>
+            <span className="text-xs font-bold text-[#736E58]">
+              {match.opponentTrainer.roster.length} Possíveis
+            </span>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            {match.opponentTrainer.roster.map((oppPoke, oIdx) => (
+              <div
+                key={oIdx}
+                className="p-2 rounded-xl border border-[#D5CFB1] bg-white flex flex-col items-center justify-between text-center shadow-2xs"
+              >
+                <span className="text-[10px] font-black text-[#111] bg-[#EDE8D0] px-1 py-0.2 rounded">
+                  {oppPoke.rating}
+                </span>
+                <img src={oppPoke.sprite} alt="" className="w-12 h-12 object-contain my-1" />
+                <p className="text-xs font-black text-[#111111] truncate w-full">{oppPoke.species}</p>
+                <span className="text-[9px] font-bold text-[#736E58] uppercase">
+                  {oppPoke.types.join('/')}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Botão de Entrar em Campo */}
+      <div className="flex justify-end pt-2">
+        <button
+          onClick={onStartMatch}
+          disabled={
+            match.slotsCount !== 6 &&
+            playerBattleSelection.length < 3
+          }
+          className="py-3 px-8 rounded-xl bg-[#E24E34] hover:bg-[#C93B23] disabled:opacity-40 text-white font-black text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all shadow-md active:scale-98"
+        >
+          <Swords className="w-4 h-4" />
+          Lançar ao Estádio & Batalhar
+        </button>
+      </div>
+    </div>
+  )
+}

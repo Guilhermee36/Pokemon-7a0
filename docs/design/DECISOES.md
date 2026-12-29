@@ -1,0 +1,48 @@
+# Decisões de regra do Pokémon 7a0
+
+Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e `Definicoes_Consolidadas_Pokemon_7a0.md` divergem, vale este. Todos os números ficam em `app/src/engine/config.ts`.
+
+## Aguardando confirmação
+
+| Regra | Como está no motor | Onde mudar |
+|---|---|---|
+| Eliminação | 2 vitórias em 3 classificam no grupo; uma derrota no mata-mata encerra a campanha | `ELIMINATION_CONFIG` |
+| Chance de título | Ainda sem meta aplicada. Proposta: 25% no fácil, 12% no médio e 5% no difícil | `DIFFICULTY_CONFIG` |
+| Tamanho do catálogo | Proposta: 44 momentos | Curadoria |
+
+## Campanha
+
+- São 7 partidas: 3 de grupo, oitavas, quartas, semifinal e final.
+- São 3 duelos por partida até a semifinal e 6 na final.
+- As 3 partidas de grupo são sempre jogadas; a classificação é decidida depois da terceira.
+- Dificuldade e modo são definidos quando a campanha é criada e não mudam até o fim.
+- "Pular Campanha Toda" joga as partidas restantes com a mesma função da partida normal, no modo escolhido. A escalação automática usa os 3 melhores ratings e, na final, o time na ordem dos slots.
+
+## Desempate
+
+- O empate leva a um confronto extra com os Pokémon escalados na partida: 3, ou 6 na final.
+- Os dois lados entram do mais veloz ao mais lento. Quem vence continua, com a fadiga do modo Contínuo, até um time ficar sem Pokémon.
+- O placar da partida continua empatado; o desempate tem placar próprio e não conta no saldo de KOs.
+- Com as regras atuais, só a final no modo 1v1 pode empatar: 3 duelos nunca empatam, e o Contínuo sempre elimina um lado.
+
+## Duelo
+
+- **Tipos:** a vantagem final vai de -15 a +15 pontos. Vale o melhor tipo de cada Pokémon: supereficaz dá 15, cada nível de resistência tira 7,5 e imunidade tira 15. A vantagem de um lado desconta a do outro.
+- **Pontos não são porcentagem.** Todos os pesos são pontos de margem, convertidos em chance pela curva do duelo. Em um duelo equilibrado, 15 pontos levam a chance de 50% para cerca de 74%, e 3 pontos, para cerca de 55%.
+- **Suporte:** a regra é a mesma para os dois lados. Conta quem ocupa a função Suporte, mesmo sem ser escalado na partida. O jogador ocupa a função pelo slot; o adversário, pela função principal de cada Pokémon.
+- Suporte com efeito próprio vale o valor cadastrado. Sem efeito próprio, vale 3 pontos.
+- Todos os efeitos de suporte são um bônus geral para o time. As descrições mais específicas do catálogo (fadiga, velocidade, escudo de tipo) ainda não têm efeito diferente.
+- No fácil, o jogador recebe 2 pontos em todos os duelos.
+
+## Sorteio e draft
+
+- O sorteio escolhe primeiro o treinador e depois o momento, tanto no draft quanto nos adversários.
+- "Outro Treinador" nunca traz o mesmo treinador. "Outro Momento" sorteia entre todos os outros momentos dele. São 2 trocas de cada.
+- A semente vale só para o draft: a mesma semente, com o mesmo catálogo e as mesmas escolhas, repete os sorteios.
+- São quatro funções, sem slot Livre.
+- Um slot ocupado não aceita outro Pokémon. Para abrir espaço, o jogador move o Pokémon para um slot compatível vazio ou troca dois de lugar.
+- O draft trava quando ninguém do elenco cabe, nem remanejando o time, e não há troca disponível. Nesse caso há um sorteio sem custo, só entre momentos com alguém que cabe.
+
+## Catálogo
+
+- As versões do lote 1 substituem `ash-kanto` e `ash-journeys`, que passam a `rejected` sem serem apagadas.
