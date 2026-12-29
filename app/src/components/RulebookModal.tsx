@@ -1,5 +1,5 @@
 import { BookOpen, X } from 'lucide-react'
-import { DIFFICULTY_CONFIG, DUEL_CONFIG, ELIMINATION_CONFIG, SUPPORT_CONFIG, TYPE_CONFIG } from '../engine/config'
+import { DUEL_CONFIG, ELIMINATION_CONFIG, formatPlayerBonus, SUPPORT_CONFIG, TYPE_CONFIG } from '../engine/config'
 
 interface RulebookModalProps {
   onClose: () => void
@@ -43,10 +43,11 @@ export function RulebookModal({ onClose }: RulebookModalProps) {
           </div>
 
           <div className="bg-white p-3.5 rounded-xl border border-[#D5CFB1] space-y-1">
-            <h3 className="font-black text-sm text-[#111111]">4. Níveis de Dificuldade da IA</h3>
-            <p>• <strong>Fácil</strong>: IA escolhe ao acaso e o jogador recebe +{DIFFICULTY_CONFIG.facil.playerBonus} em todos os duelos.</p>
-            <p>• <strong>Médio</strong>: IA escala seus melhores Pokémon e counters diretos.</p>
-            <p>• <strong>Difícil</strong>: IA dá mais peso aos counters e, contra times muito ofensivos, também a Velozes e Tanques.</p>
+            <h3 className="font-black text-sm text-[#111111]">4. Níveis de Dificuldade</h3>
+            <p>Cada nível soma ou tira pontos do jogador em todos os duelos.</p>
+            <p>• <strong>Fácil ({formatPlayerBonus('facil')})</strong>: IA escolhe ao acaso.</p>
+            <p>• <strong>Médio ({formatPlayerBonus('medio')})</strong>: IA escala seus melhores Pokémon e counters diretos.</p>
+            <p>• <strong>Difícil ({formatPlayerBonus('dificil')})</strong>: IA dá mais peso aos counters e, contra times muito ofensivos, também a Velozes e Tanques.</p>
             <p>Dificuldade e modo ficam travados quando a campanha começa.</p>
           </div>
 

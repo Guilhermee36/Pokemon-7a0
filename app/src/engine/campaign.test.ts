@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { FORMATIONS, type BattleMode } from '../types/game.ts'
+import { FORMATIONS, type BattleMode, type Difficulty } from '../types/game.ts'
 import {
   createCampaign, getAutoLineup, playRound, skipCampaign, summarizeCampaign, type Campaign,
 } from './campaign.ts'
+import { DIFFICULTY_CONFIG } from './config.ts'
 import { makeMoment, makePokemon } from './fixtures.ts'
 import { playMatch } from './match.ts'
 import { createSeededRng, type Rng } from './rng.ts'
@@ -124,12 +125,14 @@ test('desempate usa só os Pokémon escalados na partida', () => {
   assert.equal(match.won, true)
 })
 
-test('fácil soma o reforço do jogador, e o médio não', () => {
-  const bonus = (difficulty: 'facil' | 'medio') => playMatch({
+test('o ajuste da dificuldade ajuda no fácil e pesa cada vez mais no médio e no difícil', () => {
+  const bonus = (difficulty: Difficulty) => playMatch({
     playerTeam: team, formation, playerLineup: [0], opponent: trainers[0], opponentLineup: [0], mode: 'x1', difficulty,
   }, WIN).duels[0].breakdown.difficultyBonus
-  assert.equal(bonus('facil'), 2)
-  assert.equal(bonus('medio'), 0)
+  assert.equal(bonus('facil'), DIFFICULTY_CONFIG.facil.playerBonus)
+  assert.ok(bonus('facil') > 0)
+  assert.ok(bonus('medio') < 0)
+  assert.ok(bonus('dificil') < bonus('medio'))
 })
 
 test('final com elenco curto repete a ordem em vez de falhar', () => {

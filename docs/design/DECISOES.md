@@ -7,7 +7,6 @@ Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e 
 | Regra | Como está no motor | Onde mudar |
 |---|---|---|
 | Eliminação | 2 vitórias em 3 classificam no grupo; uma derrota no mata-mata encerra a campanha | `ELIMINATION_CONFIG` |
-| Chance de título | Ainda sem meta aplicada. Proposta: 25% no fácil, 12% no médio e 5% no difícil | `DIFFICULTY_CONFIG` |
 | Tamanho do catálogo | Proposta: 44 momentos | Curadoria |
 
 ## Campanha
@@ -32,7 +31,8 @@ Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e 
 - **Suporte:** a regra é a mesma para os dois lados. Conta quem ocupa a função Suporte, mesmo sem ser escalado na partida. O jogador ocupa a função pelo slot; o adversário, pela função principal de cada Pokémon.
 - Suporte com efeito próprio vale o valor cadastrado. Sem efeito próprio, vale 3 pontos.
 - Todos os efeitos de suporte são um bônus geral para o time. As descrições mais específicas do catálogo (fadiga, velocidade, escudo de tipo) ainda não têm efeito diferente.
-- No fácil, o jogador recebe 2 pontos em todos os duelos.
+- Em todos os duelos, a dificuldade soma ou tira pontos do jogador: +2 no fácil, -2 no médio e -6 no difícil.
+- **Meta de título:** cerca de 25% no fácil, 12% no médio e 5% no difícil, para quem faz um bom draft. É a média entre os dois modos e duas formas de escalar (melhores ratings, ou os 3 com mais chance contra o elenco adversário). Meça com `tools/balance/simulate_titles.mjs`.
 
 ## Sorteio e draft
 

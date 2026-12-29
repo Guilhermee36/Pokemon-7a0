@@ -61,10 +61,14 @@ export interface DifficultyConfig {
   supportBonus: number
 }
 
+/**
+ * Calibrado para cerca de 25%, 12% e 5% de título (fácil, médio e difícil).
+ * Ao mudar pesos ou catálogo, meça de novo com `tools/balance/simulate_titles.mjs`.
+ */
 export const DIFFICULTY_CONFIG: Record<Difficulty, DifficultyConfig> = {
   facil: { playerBonus: 2, smartLineup: false, counterWeight: 0, fastBonus: 0, tankBonus: 0, supportBonus: 0 },
-  medio: { playerBonus: 0, smartLineup: true, counterWeight: 6, fastBonus: 0, tankBonus: 0, supportBonus: 0 },
-  dificil: { playerBonus: 0, smartLineup: true, counterWeight: 10, fastBonus: 6, tankBonus: 5, supportBonus: 4 },
+  medio: { playerBonus: -2, smartLineup: true, counterWeight: 6, fastBonus: 0, tankBonus: 0, supportBonus: 0 },
+  dificil: { playerBonus: -6, smartLineup: true, counterWeight: 10, fastBonus: 6, tankBonus: 5, supportBonus: 4 },
 }
 
 export const AI_CONFIG = {
@@ -73,6 +77,12 @@ export const AI_CONFIG = {
   fastMinSpeed: 88,
   tankMinDefense: 90,
 } as const
+
+/** Ajuste da dificuldade como aparece nas telas: "+2", "-6". */
+export function formatPlayerBonus(difficulty: Difficulty): string {
+  const { playerBonus } = DIFFICULTY_CONFIG[difficulty]
+  return playerBonus > 0 ? `+${playerBonus}` : String(playerBonus)
+}
 
 export interface EliminationConfig {
   /** Vitórias necessárias nas 3 partidas de grupo. 0 desliga a eliminação no grupo. */

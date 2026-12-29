@@ -1,6 +1,6 @@
 import { BookOpen, ShieldAlert } from 'lucide-react'
 import { calculateTypeRedundancyPenalty } from '../engine/battle'
-import { DIFFICULTY_CONFIG } from '../engine/config'
+import { formatPlayerBonus } from '../engine/config'
 import type { BattleMode, Difficulty, Pokemon } from '../types/game'
 
 interface GameHeaderProps {
@@ -60,21 +60,21 @@ export function GameHeader({
             onClick={() => onDifficultyChange('facil')}
             className={`px-2 py-0.5 rounded transition-all disabled:cursor-not-allowed ${difficulty === 'facil' ? 'bg-[#27AE60] text-white shadow-xs' : 'text-[#736E58] hover:text-black'}`}
           >
-            Fácil (+{DIFFICULTY_CONFIG.facil.playerBonus})
+            Fácil ({formatPlayerBonus('facil')})
           </button>
           <button
             {...lockProps}
             onClick={() => onDifficultyChange('medio')}
             className={`px-2 py-0.5 rounded transition-all disabled:cursor-not-allowed ${difficulty === 'medio' ? 'bg-[#111111] text-white shadow-xs' : 'text-[#736E58] hover:text-black'}`}
           >
-            Médio
+            Médio ({formatPlayerBonus('medio')})
           </button>
           <button
             {...lockProps}
             onClick={() => onDifficultyChange('dificil')}
             className={`px-2 py-0.5 rounded transition-all disabled:cursor-not-allowed ${difficulty === 'dificil' ? 'bg-[#E24E34] text-white shadow-xs' : 'text-[#736E58] hover:text-black'}`}
           >
-            Difícil (IA Counter)
+            Difícil ({formatPlayerBonus('dificil')})
           </button>
         </div>
 
