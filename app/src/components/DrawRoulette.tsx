@@ -14,7 +14,6 @@ interface DrawRouletteProps {
 /** Roleta que para no treinador já sorteado. Montar de novo (com outra `key`) gira outra vez. */
 export function DrawRoulette({ catalog, current, kind, seed, onDone }: DrawRouletteProps) {
   const [reel] = useState(() => buildReel(catalog, current, kind, seed))
-  const boxRef = useRef<HTMLDivElement>(null)
   const onDoneRef = useRef(onDone)
 
   useEffect(() => {
@@ -22,14 +21,12 @@ export function DrawRoulette({ catalog, current, kind, seed, onDone }: DrawRoule
   }, [onDone])
 
   useEffect(() => {
-    // No celular o estádio fica abaixo: traz a roleta de volta para a tela.
-    boxRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     const timer = setTimeout(() => onDoneRef.current(), ROULETTE_MS)
     return () => clearTimeout(timer)
   }, [])
 
   return (
-    <div ref={boxRef} className="scroll-mt-4 bg-[#FFFFFF] border border-[#D5CFB1] rounded-xl p-4 shadow-sm space-y-3">
+    <div className="bg-[#FFFFFF] border border-[#D5CFB1] rounded-xl p-4 shadow-sm space-y-3">
       <div className="flex items-center justify-between">
         <span role="status" className="text-[10px] font-black uppercase text-[#736E58] tracking-widest">
           {kind === 'momento' ? 'Sorteando o momento…' : 'Sorteando o treinador…'}

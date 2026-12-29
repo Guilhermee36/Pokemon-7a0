@@ -1,22 +1,21 @@
 import { History, Play } from 'lucide-react'
 import { FormationCard } from '../components/FormationCard'
-import type { DraftState } from '../engine/draft'
 import { FORMATIONS, type Formation } from '../types/game'
 
 interface FormationScreenProps {
   onSelectFormation: (formation: Formation) => void
-  /** Draft interrompido que ainda pode continuar. */
-  savedDraft: DraftState | null
-  onResumeDraft: () => void
-  onDiscardDraft: () => void
+  /** Draft ou campanha que ainda pode continuar. */
+  savedGame: { title: string; description: string; resumeLabel: string } | null
+  onResume: () => void
+  onDiscard: () => void
   onOpenHistory: () => void
 }
 
 export function FormationScreen({
   onSelectFormation,
-  savedDraft,
-  onResumeDraft,
-  onDiscardDraft,
+  savedGame,
+  onResume,
+  onDiscard,
   onOpenHistory,
 }: FormationScreenProps) {
   return (
@@ -31,28 +30,27 @@ export function FormationScreen({
         </p>
       </div>
 
-      {savedDraft && (
+      {savedGame && (
         <section className="max-w-2xl mx-auto bg-[#FFFFFF] border-2 border-[#E24E34] rounded-xl p-4 text-left shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-black text-[#111111]">Você tem um draft pela metade</h3>
+            <h3 className="text-sm font-black text-[#111111]">{savedGame.title}</h3>
             <p className="text-xs text-[#736E58] font-medium">
-              {savedDraft.formation.name}, com {savedDraft.team.filter(pokemon => pokemon !== null).length} de 6 Pokémon.
-              Escolher uma formação abaixo começa outro no lugar dele.
+              {savedGame.description} Escolher uma formação abaixo começa outro jogo no lugar deste.
             </p>
           </div>
           <div className="flex gap-2 shrink-0">
             <button
-              onClick={onDiscardDraft}
+              onClick={onDiscard}
               className="py-2 px-3 rounded-lg bg-[#F7F4E9] hover:bg-[#EFEAD8] border border-[#D5CFB1] text-xs font-black uppercase text-[#4A4533] cursor-pointer"
             >
               Descartar
             </button>
             <button
-              onClick={onResumeDraft}
+              onClick={onResume}
               className="flex-1 py-2 px-4 rounded-lg bg-[#E24E34] hover:bg-[#C93B23] text-white text-xs font-black uppercase flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
-              Continuar draft
+              {savedGame.resumeLabel}
             </button>
           </div>
         </section>

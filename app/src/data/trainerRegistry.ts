@@ -53,12 +53,14 @@ export function getOpponentPoolForRound(roundIndex: number, trainers: TrainerMom
  * - Rodadas 4 e 5 (Oitavas e Quartas): Treinadores intermediários (Giovanni, Volkner, etc.).
  * - Rodadas 6 e 7 (Semifinal e Final): Apenas lendas, campeões e monstros sagrados com 6 Pokémon (Leon, Cynthia, Red, Steven, Lance, Blue).
  *
- * O sorteio escolhe primeiro o treinador e depois o momento.
+ * O sorteio escolhe primeiro o treinador e depois o momento. Quem está em
+ * `usedTrainers` (chaves de `getTrainerKey`) só volta se a faixa não tiver mais ninguém.
  */
 export function getOpponentForRound(
   roundIndex: number,
   trainers: TrainerMoment[],
-  rng: Rng = Math.random
+  rng: Rng = Math.random,
+  usedTrainers: ReadonlySet<string> = new Set()
 ): TrainerMoment {
   if (trainers.length === 0) throw new Error('Nenhum treinador disponível para a campanha.')
 
@@ -66,5 +68,6 @@ export function getOpponentForRound(
 
   // Proteção para o cadastro continuar jogável durante futuras edições.
   const candidates = pool.length > 0 ? pool : trainers
-  return pickTrainerMoment(candidates, rng)
+  const fresh = candidates.filter(trainer => !usedTrainers.has(getTrainerKey(trainer)))
+  return pickTrainerMoment(fresh.length > 0 ? fresh : candidates, rng)
 }

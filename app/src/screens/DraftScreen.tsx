@@ -1,9 +1,11 @@
+import { useEffect, useRef } from 'react'
 import { DrawRoulette } from '../components/DrawRoulette'
 import { StadiumField } from '../components/StadiumField'
 import { TrainerDraftPanel } from '../components/TrainerDraftPanel'
 import type { Team } from '../engine/draft'
 import type { Formation, Pokemon, TrainerMoment } from '../types/game'
 import type { HoveredPassive } from './gameTypes'
+import { revealOnStackedLayout } from './motion'
 import type { RouletteKind } from './roulette'
 
 interface DraftScreenProps {
@@ -44,10 +46,16 @@ export function DraftScreen({
   onSlotClick,
   ...trainerPanelProps
 }: DraftScreenProps) {
+  const drawRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    // Depois de encaixar um Pokémon no estádio, volta para o próximo sorteio.
+    revealOnStackedLayout(drawRef.current)
+  }, [drawKey])
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-      {roulette ? (
-        <div className="md:col-span-5">
+      <div ref={drawRef} className="scroll-mt-3 md:col-span-5">
+        {roulette ? (
           <DrawRoulette
             key={drawKey}
             catalog={catalog}
@@ -56,15 +64,15 @@ export function DraftScreen({
             seed={drawKey}
             onDone={onRouletteDone}
           />
-        </div>
-      ) : (
-        <TrainerDraftPanel
-          formation={formation}
-          team={team}
-          selectedPokemonToPlace={selectedPokemonToPlace}
-          {...trainerPanelProps}
-        />
-      )}
+        ) : (
+          <TrainerDraftPanel
+            formation={formation}
+            team={team}
+            selectedPokemonToPlace={selectedPokemonToPlace}
+            {...trainerPanelProps}
+          />
+        )}
+      </div>
       <StadiumField
         formation={formation}
         team={team}

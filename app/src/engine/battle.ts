@@ -97,12 +97,12 @@ export function simulateDuel(
   let positionDiff = 0
   if (playerSlotRole && playerPoke.primaryRole === playerSlotRole) {
     positionDiff += DUEL_CONFIG.positionBonus
-    notes.push(`Buff de Posição (${playerPoke.primaryRole}: +${DUEL_CONFIG.positionBonus}%)`)
+    notes.push(`Buff de Posição (${playerPoke.primaryRole}: +${DUEL_CONFIG.positionBonus} pontos)`)
     reasons.push(`Posicionamento: Jogador escalado na posição favorita ${playerPoke.primaryRole} (+${DUEL_CONFIG.positionBonus})`)
   }
   if (opponentSlotRole && opponentPoke.primaryRole === opponentSlotRole) {
     positionDiff -= DUEL_CONFIG.positionBonus
-    notes.push(`Buff de Posição Oponente (${opponentPoke.primaryRole}: +${DUEL_CONFIG.positionBonus}%)`)
+    notes.push(`Buff de Posição Oponente (${opponentPoke.primaryRole}: +${DUEL_CONFIG.positionBonus} pontos)`)
     reasons.push(`Posicionamento: Oponente escalado na posição favorita ${opponentPoke.primaryRole} (-${DUEL_CONFIG.positionBonus})`)
   }
 
@@ -115,7 +115,7 @@ export function simulateDuel(
   // 6. Passivas de Suporte (só ativas se o Pokémon estiver ocupando o slot de Suporte!)
   const supportBonus = playerSupportPassives - opponentSupportPassives
   if (supportBonus !== 0) {
-    reasons.push(`Passivas Suporte Ativas: Jogador=+${playerSupportPassives}%, Oponente=+${opponentSupportPassives}% -> Margem: ${supportBonus.toFixed(1)}`)
+    reasons.push(`Passivas Suporte Ativas: Jogador=+${playerSupportPassives} pontos, Oponente=+${opponentSupportPassives} pontos -> Margem: ${supportBonus.toFixed(1)}`)
   }
 
   if (difficultyBonus !== 0) {

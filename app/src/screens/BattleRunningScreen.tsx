@@ -4,6 +4,7 @@ import { PokemonSprite } from '../components/PokemonSprite'
 import type { Campaign } from '../engine/campaign'
 import type { Pokemon } from '../types/game'
 import { getBattleProgress } from './battleProgress'
+import { formatTypes } from './labels'
 import { prefersReducedMotion } from './motion'
 
 /** Um pouco mais que a animação `duel-attack`. */
@@ -38,7 +39,7 @@ function Fighter({ pokemon, side, outcome }: FighterProps) {
       <div>
         <h4 className="font-black text-sm text-[#111111]">{pokemon.species}</h4>
         <span className="text-[10px] font-bold text-[#736E58] uppercase">
-          {pokemon.types.join(' / ')}
+          {formatTypes(pokemon.types)}
         </span>
       </div>
     </div>

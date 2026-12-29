@@ -1,4 +1,4 @@
-import { getOpponentForRound } from '../data/trainerRegistry.ts'
+import { getOpponentForRound, getTrainerKey } from '../data/trainerRegistry.ts'
 import type { BattleMode, Difficulty, Formation, Pokemon, TrainerMoment } from '../types/game.ts'
 import { chooseOpponentTrio } from './ai.ts'
 import { ELIMINATION_CONFIG, ROUNDS, type EliminationConfig, type RoundConfig } from './config.ts'
@@ -46,8 +46,10 @@ export function createCampaign(setup: CampaignSetup, rng: Rng): Campaign {
   const { team, formation, trainers, difficulty, mode, elimination = ELIMINATION_CONFIG } = setup
   if (team.length !== formation.slots.length) throw new Error('O time precisa estar completo.')
 
+  const usedTrainers = new Set<string>()
   const rounds = ROUNDS.map((round, index): CampaignRound => {
-    const opponent = getOpponentForRound(index, trainers, rng)
+    const opponent = getOpponentForRound(index, trainers, rng, usedTrainers)
+    usedTrainers.add(getTrainerKey(opponent))
     const lineup = round.slotsCount === 6
       ? opponent.roster.map((_, slot) => slot)
       : chooseOpponentTrio(opponent.roster, [...team], difficulty, rng)

@@ -30,10 +30,12 @@ import { DraftScreen } from './screens/DraftScreen'
 import { FormationScreen } from './screens/FormationScreen'
 import type { GamePhase, HoveredPassive, SaveStatus } from './screens/gameTypes'
 import { HistoryScreen } from './screens/HistoryScreen'
+import { describeCatalogError, OFFLINE_MESSAGE } from './screens/labels'
 import { addLocalRun, removeLocalRun } from './screens/localHistory'
 import { prefersReducedMotion } from './screens/motion'
 import { ResultsScreen } from './screens/ResultsScreen'
 import type { RouletteKind } from './screens/roulette'
+import { restoreCampaign, SAVED_CAMPAIGN_KEY, type SavedCampaign } from './screens/savedCampaign'
 import { restoreDraft, SAVED_DRAFT_KEY, toSavedDraft } from './screens/savedDraft'
 import type { BattleMode, Difficulty, Formation, Pokemon, TrainerMoment } from './types/game'
 
@@ -53,6 +55,7 @@ export function App() {
   const [roulette, setRoulette] = useState<RouletteKind | null>(null)
   const [storedDraft, setStoredDraft] = useState(() => readStored(SAVED_DRAFT_KEY))
   const savedDraft = useMemo(() => restoreDraft(storedDraft, trainers), [storedDraft, trainers])
+  const [savedCampaign, setSavedCampaign] = useState(() => restoreCampaign(readStored(SAVED_CAMPAIGN_KEY)))
 
   // Tooltip Flutuante para Habilidades
   const [hoveredPassive, setHoveredPassive] = useState<HoveredPassive | null>(null)
@@ -71,10 +74,13 @@ export function App() {
 
   const reloadCatalog = useCallback(async () => {
     try {
+      // Sem isto, o cliente do banco repete a tentativa por vários segundos.
+      if (!navigator.onLine) throw new Error(OFFLINE_MESSAGE)
       setTrainers(await loadPlayableTrainers())
     } catch (error) {
       setTrainers([])
-      setCatalogError(error instanceof Error ? error.message : 'Falha desconhecida ao carregar o catálogo.')
+      console.warn(error)
+      setCatalogError(describeCatalogError(error))
     } finally {
       setIsCatalogLoading(false)
     }
@@ -93,9 +99,18 @@ export function App() {
     }
   }, [phase, draft, difficulty, battleMode])
 
-  const forgetDraft = () => {
+  useEffect(() => {
+    if (campaign && (phase === 'battle-strategy' || phase === 'battle-running')) {
+      const progress: SavedCampaign = { campaign, phase, shownRound, currentDuelStep }
+      writeStored(SAVED_CAMPAIGN_KEY, progress)
+    }
+  }, [phase, campaign, shownRound, currentDuelStep])
+
+  const forgetSavedGame = () => {
     writeStored(SAVED_DRAFT_KEY, null)
     setStoredDraft(null)
+    writeStored(SAVED_CAMPAIGN_KEY, null)
+    setSavedCampaign(null)
   }
 
   const retryCatalog = () => {
@@ -114,12 +129,25 @@ export function App() {
   }
 
   const startNewRun = (formation: Formation) => {
+    forgetSavedGame()
     updateDraft(startDraft(trainers, formation, `${Date.now()}-${Math.random()}`), 'treinador')
     setCampaign(null)
     setPhase('draft')
   }
 
-  const resumeDraft = () => {
+  const resumeGame = () => {
+    if (savedCampaign) {
+      const { campaign: saved } = savedCampaign
+      setDifficulty(saved.difficulty)
+      setBattleMode(saved.mode)
+      setDraft(null)
+      setCampaign(saved)
+      setShownRound(savedCampaign.shownRound)
+      setCurrentDuelStep(savedCampaign.currentDuelStep)
+      setPlayerLineup([])
+      setPhase(savedCampaign.phase)
+      return
+    }
     if (!savedDraft) return
     setDifficulty(savedDraft.difficulty)
     setBattleMode(savedDraft.battleMode)
@@ -172,7 +200,7 @@ export function App() {
       difficulty,
       mode: battleMode,
     }, Math.random))
-    forgetDraft()
+    forgetSavedGame()
     setPlayerLineup([])
     setPhase('battle-strategy')
   }
@@ -220,6 +248,7 @@ export function App() {
 
   const showResults = (finished: Campaign) => {
     void storeRun(finished)
+    forgetSavedGame()
     setPhase('results')
     if (finished.status === 'campeao') {
       void confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } })
@@ -243,6 +272,20 @@ export function App() {
     showResults(finished)
   }
 
+  const savedGame = savedCampaign
+    ? {
+        title: 'Você tem uma campanha em andamento',
+        description: `${savedCampaign.campaign.rounds[
+          savedCampaign.phase === 'battle-running' ? savedCampaign.shownRound : savedCampaign.campaign.currentRound
+        ].name}, com o time já montado.`,
+        resumeLabel: 'Continuar campanha',
+      }
+    : savedDraft && {
+        title: 'Você tem um draft pela metade',
+        description: `${savedDraft.draft.formation.name}, com ${savedDraft.draft.team.filter(pokemon => pokemon !== null).length} de 6 Pokémon.`,
+        resumeLabel: 'Continuar draft',
+      }
+
   if (isCatalogLoading) return <CatalogLoadingScreen />
 
   if (catalogError || trainers.length === 0) {
@@ -254,7 +297,7 @@ export function App() {
       {hoveredPassive && <PassiveTooltip passive={hoveredPassive} />}
 
       <GameHeader
-        team={draft?.team ?? []}
+        team={draft?.team ?? campaign?.team ?? []}
         difficulty={difficulty}
         battleMode={battleMode}
         showTeamStatus={phase !== 'formation' && phase !== 'history'}
@@ -270,9 +313,9 @@ export function App() {
         {phase === 'formation' && (
           <FormationScreen
             onSelectFormation={startNewRun}
-            savedDraft={savedDraft?.draft ?? null}
-            onResumeDraft={resumeDraft}
-            onDiscardDraft={forgetDraft}
+            savedGame={savedGame}
+            onResume={resumeGame}
+            onDiscard={forgetSavedGame}
             onOpenHistory={openHistory}
           />
         )}

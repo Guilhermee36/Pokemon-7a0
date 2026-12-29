@@ -1,6 +1,7 @@
 import { Swords } from 'lucide-react'
 import { PokemonSprite } from '../components/PokemonSprite'
 import type { Campaign } from '../engine/campaign'
+import { formatTypes } from './labels'
 
 interface BattleStrategyScreenProps {
   campaign: Campaign
@@ -74,7 +75,9 @@ export function BattleStrategyScreen({
               const isSelected = match.slotsCount === 6 || playerLineup.includes(idx)
 
               return (
-                <div
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
                   key={idx}
                   onClick={() => onTogglePokemon(idx)}
                   className={`p-2 rounded-xl border-2 flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
@@ -89,9 +92,9 @@ export function BattleStrategyScreen({
                   <PokemonSprite src={poke.sprite} className="w-12 h-12 object-contain my-1" />
                   <p className="text-xs font-black text-[#111111] truncate w-full">{poke.species}</p>
                   <span className="text-[9px] font-bold text-[#736E58] uppercase">
-                    {poke.types.join('/')}
+                    {formatTypes(poke.types)}
                   </span>
-                </div>
+                </button>
               )
             })}
           </div>
@@ -129,7 +132,7 @@ export function BattleStrategyScreen({
                 <PokemonSprite src={oppPoke.sprite} className="w-12 h-12 object-contain my-1" />
                 <p className="text-xs font-black text-[#111111] truncate w-full">{oppPoke.species}</p>
                 <span className="text-[9px] font-bold text-[#736E58] uppercase">
-                  {oppPoke.types.join('/')}
+                  {formatTypes(oppPoke.types)}
                 </span>
               </div>
             ))}

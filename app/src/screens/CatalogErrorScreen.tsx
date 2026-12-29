@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { RefreshCw, ShieldAlert } from 'lucide-react'
 
 interface CatalogErrorScreenProps {
@@ -6,6 +7,11 @@ interface CatalogErrorScreenProps {
 }
 
 export function CatalogErrorScreen({ message, onRetry }: CatalogErrorScreenProps) {
+  useEffect(() => {
+    window.addEventListener('online', onRetry)
+    return () => window.removeEventListener('online', onRetry)
+  }, [onRetry])
+
   return (
     <main className="min-h-screen bg-[#EDE8D0] flex items-center justify-center p-6">
       <section className="max-w-lg w-full rounded-2xl border border-red-200 bg-[#F7F4E9] p-8 text-center shadow-lg">

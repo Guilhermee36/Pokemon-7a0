@@ -1,7 +1,8 @@
-import { RefreshCw, RotateCcw, Sparkles, Star } from 'lucide-react'
+import { RefreshCw, RotateCcw, Star } from 'lucide-react'
 import { canFitInTeam, getRosterCandidates, isCompatible, isRosterSlotAlreadyInTeam, type Team } from '../engine/draft'
 import type { HoveredPassive } from '../screens/gameTypes'
 import type { Formation, Pokemon, TrainerMoment } from '../types/game'
+import { PassiveDetails } from './PassiveDetails'
 import { PokemonSprite } from './PokemonSprite'
 
 interface TrainerDraftPanelProps {
@@ -40,7 +41,7 @@ export function TrainerDraftPanel({
   onHoverPassive,
 }: TrainerDraftPanelProps) {
   return (
-    <div className="md:col-span-5 space-y-3">
+    <div className="space-y-3">
       <div className="bg-[#FFFFFF] border border-[#D5CFB1] rounded-xl p-4 shadow-sm relative">
         <span className="text-[10px] font-black uppercase text-[#99947D] tracking-widest block">
           SAIU
@@ -107,7 +108,7 @@ export function TrainerDraftPanel({
           ESCOLHA UM POKÉMON ({currentTrainer.roster.length} DISPONÍVEIS):
         </span>
 
-        <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1">
+        <div className="space-y-2 md:max-h-[320px] md:overflow-y-auto md:pr-1">
           {getRosterCandidates(currentTrainer).map(poke => {
             const isSelected = selectedPokemonToPlace?.rosterSlotId === poke.rosterSlotId
             const isDuplicate = isRosterSlotAlreadyInTeam(team, poke)
@@ -117,78 +118,62 @@ export function TrainerDraftPanel({
             return (
               <div
                 key={poke.rosterSlotId}
-                onClick={() => {
-                  if (!isUnavailable) onSelectPokemon(poke)
-                }}
-                className={`p-2.5 rounded-lg border-2 flex items-center justify-between transition-all ${
+                className={`rounded-lg border-2 transition-all ${
                   isUnavailable
-                    ? 'opacity-40 bg-gray-100 border-gray-300 cursor-not-allowed'
+                    ? 'opacity-40 bg-gray-100 border-gray-300'
                     : isSelected
-                    ? 'bg-[#FDF3E7] border-[#E24E34] shadow-xs cursor-pointer'
-                    : 'bg-[#FAF8F2] border-[#E5E0C8] hover:border-[#B5B095] hover:bg-white cursor-pointer'
+                    ? 'bg-[#FDF3E7] border-[#E24E34] shadow-xs'
+                    : 'bg-[#FAF8F2] border-[#E5E0C8] hover:border-[#B5B095] hover:bg-white'
                 }`}
               >
-                <div className="flex items-center gap-2.5 overflow-hidden">
-                  <PokemonSprite src={poke.sprite} className="w-10 h-10 object-contain" />
-                  <div>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-xs font-black text-[#111111]">{poke.species}</span>
-                      <span className="text-[9px] font-bold text-[#736E58] uppercase">
-                        {poke.roles.join('/')}
-                      </span>
-                    </div>
-                    {poke.name !== poke.species && (
-                      <span className="text-[9px] font-semibold text-[#736E58] block truncate max-w-52">
-                        {poke.name}
-                      </span>
-                    )}
-
-                    <div className="flex items-center gap-1 mt-0.5">
-                      <span className="text-[9px] font-black text-amber-700 bg-amber-100 px-1 py-0.2 rounded flex items-center gap-0.5">
-                        <Star className="w-2.5 h-2.5 fill-amber-600" />
-                        {poke.primaryRole}
-                      </span>
-                    </div>
-
-                    {poke.passive && (
-                      <div 
-                        className="mt-1 flex items-center gap-1 cursor-help w-fit"
-                        onMouseEnter={(e) => {
-                          const rect = e.currentTarget.getBoundingClientRect()
-                          onHoverPassive({
-                            name: poke.passive!.name,
-                            desc: poke.passive!.description,
-                            value: poke.passive!.value,
-                            x: rect.right,
-                            y: rect.top
-                          })
-                        }}
-                        onMouseLeave={() => onHoverPassive(null)}
-                      >
-                        <span className="text-[9px] font-black text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded flex items-center gap-1">
-                          <Sparkles className="w-2.5 h-2.5" />
-                          {poke.passive.name}
+                <button
+                  type="button"
+                  disabled={isUnavailable}
+                  aria-pressed={isSelected}
+                  onClick={() => onSelectPokemon(poke)}
+                  className="w-full p-2.5 rounded-lg text-left flex items-center justify-between gap-2 cursor-pointer disabled:cursor-not-allowed"
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <PokemonSprite src={poke.sprite} className="w-10 h-10 shrink-0 object-contain" />
+                    <span className="min-w-0">
+                      <span className="block text-xs font-black text-[#111111]">{poke.species}</span>
+                      {poke.name !== poke.species && (
+                        <span className="text-[9px] font-semibold text-[#736E58] block truncate max-w-52">
+                          {poke.name}
                         </span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-base font-black text-[#111111]">{poke.rating}</span>
-                  <span className={`text-[10px] font-bold px-2 py-1 rounded transition-colors ${
-                    isUnavailable
-                      ? 'bg-gray-200 text-gray-500'
-                      : isSelected
-                      ? 'bg-[#E24E34] text-white'
-                      : 'bg-[#EDE8D0] text-[#4A4533]'
-                  }`}>
-                    {isDuplicate ? 'REPETIDO'
-                      : isUnavailable ? 'SEM VAGA'
-                      : !fitsDirectly ? 'ABRA ESPAÇO'
-                      : isSelected ? 'CLIQUE NO SLOT' : 'ESCOLHER'}
+                      )}
+                      <span className="flex flex-wrap items-center gap-1 mt-0.5">
+                        <span className="text-[9px] font-black text-amber-700 bg-amber-100 px-1 rounded flex items-center gap-0.5">
+                          <Star className="w-2.5 h-2.5 fill-amber-600" />
+                          {poke.primaryRole}
+                        </span>
+                        {poke.roles.filter(role => role !== poke.primaryRole).map(role => (
+                          <span key={role} className="text-[9px] font-bold text-[#736E58] bg-[#EDE8D0] px-1 rounded">{role}</span>
+                        ))}
+                      </span>
+                    </span>
                   </span>
-                </div>
+
+                  <span className="flex items-center gap-2 shrink-0">
+                    <span className="text-base font-black text-[#111111]">{poke.rating}</span>
+                    <span className={`max-w-20 text-center text-[10px] font-bold px-2 py-1 rounded transition-colors ${
+                      isUnavailable
+                        ? 'bg-gray-200 text-gray-500'
+                        : isSelected
+                        ? 'bg-[#E24E34] text-white'
+                        : 'bg-[#EDE8D0] text-[#4A4533]'
+                    }`}>
+                      {isDuplicate ? 'REPETIDO'
+                        : isUnavailable ? 'SEM VAGA'
+                        : !fitsDirectly ? 'ABRA ESPAÇO'
+                        : isSelected ? 'ESCOLHA O SLOT' : 'ESCOLHER'}
+                    </span>
+                  </span>
+                </button>
+
+                {poke.passive && (
+                  <PassiveDetails passive={poke.passive} onHoverPassive={onHoverPassive} />
+                )}
               </div>
             )
           })}

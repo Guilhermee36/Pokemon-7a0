@@ -140,3 +140,29 @@ test('final com elenco curto repete a ordem em vez de falhar', () => {
   const campaign = createCampaign({ team, formation, trainers: short, difficulty: 'facil', mode: 'x1' }, createSeededRng('k'))
   assert.deepEqual(campaign.rounds[6].opponentLineup, [0, 1, 2, 0, 1, 2])
 })
+
+test('nenhum treinador se repete na campanha, nem com outro momento', () => {
+  const tier = (prefix: string, count: number, rating: number) => Array.from({ length: count }, (_, i) => (
+    makeMoment(`${prefix}-${i}`, `${prefix} ${i}`, Array.from({ length: 6 }, () => ({ rating })))
+  ))
+  const ash = [70, 86, 93].map(rating => makeMoment(`ash-${rating}`, 'Ash', Array.from({ length: 6 }, () => ({ rating }))))
+  // Cada faixa tem o mínimo necessário sem contar o Ash, que está nas três.
+  const catalog = [...tier('grupo', 3, 70), ...tier('meio', 2, 86), ...tier('final', 2, 93), ...ash]
+  for (let seed = 0; seed < 100; seed++) {
+    const { rounds } = createCampaign(
+      { team, formation, trainers: catalog, difficulty: 'medio', mode: 'x1' }, createSeededRng(`u${seed}`)
+    )
+    assert.equal(new Set(rounds.map(round => round.opponent.trainerName)).size, 7)
+  }
+})
+
+test('com poucos treinadores na faixa, repete em vez de falhar', () => {
+  assert.deepEqual(start().rounds.map(round => round.opponent.id), ['grupo', 'grupo', 'grupo', 'meio', 'meio', 'final', 'final'])
+})
+
+test('justificativas do duelo falam em pontos, não em porcentagem', () => {
+  const { duels } = finalMatch('x1', WIN)
+  const texts = duels.flatMap(duel => [...duel.breakdown.reasons, ...(duel.combatNotes ?? [])])
+  assert.ok(texts.some(text => text.includes('pontos')))
+  assert.ok(texts.every(text => !text.includes('%')))
+})

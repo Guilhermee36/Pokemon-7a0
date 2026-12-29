@@ -23,6 +23,6 @@ Use apenas as funções Ofensivo, Defensivo, Veloz e Suporte. Cada momento deve 
 
 Não gere SQL antes da aprovação explícita do usuário. Entregue primeiro os dez momentos propostos, suas escalações e os ratings para revisão.
 
-Estado atual: o lote 1 contém dez momentos de Ash Ketchum, todos APROVADOS, com a migração SQL preparada, mas ainda não aplicada no banco remoto. O lote 2 contém dez momentos de outros treinadores, todos PROPOSTOS, aguardando a aprovação do usuário e sem SQL.
+Estado atual: o lote 1 contém dez momentos de Ash Ketchum, todos APROVADOS, com a migração SQL preparada, mas ainda não aplicada no banco remoto. O lote 2 contém dez momentos de outros treinadores, todos APROVADOS em 29/12/2026. O lote 3 contém dez momentos APROVADOS em 29/12/2026.
 ```
 

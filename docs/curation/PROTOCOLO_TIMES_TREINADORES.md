@@ -11,11 +11,12 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de d
 | Lote | Escopo | Momentos | Slots | Status | Arquivos em `data/curation/` |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Ash Ketchum | 10 | 55 | APROVADO | `ash_roster_progress.csv` e `ash_roster_slots.csv` |
-| 2 | Dez treinadores que não são o Ash | 10 | 39 | PROPOSTO | `lote_02_roster_progress.csv` e `lote_02_roster_slots.csv` |
+| 2 | Dez treinadores que não são o Ash | 10 | 39 | APROVADO | `lote_02_roster_progress.csv` e `lote_02_roster_slots.csv` |
+| 3 | Seis adversários de oitavas e quartas e quatro de semifinal e final | 10 | 55 | APROVADO | `lote_03_roster_progress.csv` e `lote_03_roster_slots.csv` |
 
 - Cada lote novo é um par `lote_NN_roster_progress.csv` e `lote_NN_roster_slots.csv`. O validador lê todos os pares da pasta.
 - Planilha do lote 1: `outputs/ash-roster-curation-20261110/ash_ketchum_10_momentos_lote_01.xlsx`, gerada por `tools/catalog/build_ash_roster_tracker.mjs`.
-- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
+- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. Do lote 3: `outputs/lote-03-curadoria/curadoria_lote_03.xlsx`. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
 - Migração do lote 1: `supabase/migrations/202612290001_add_ash_rosters_batch_01.sql`. Ainda não aplicada no banco remoto. O lote 2 não tem SQL.
 - Treinadores substituídos: `ash-kanto` e `ash-journeys` ficam com status `rejected`, sem apagar os elencos. A lista está em `tools/database/seed/retiredTrainers.ts`, usada pela migração e pelo seed.
 - Passivas: Bulbasaur, Squirtle e Lapras do lote 1 herdam as passivas de `ash-kanto`. Bayleef continua sem passiva.
@@ -93,6 +94,7 @@ O bônus mede só o que o Pokémon fez na batalha registrada em `battle`:
 - 1 ponto extra para quem vence o duelo que decide a batalha a favor do treinador.
 - 0 para quem não nocauteou ninguém. Não usar o bônus para compensar velocidade ou outro atributo baixo.
 - O bônus é limitado a 5 e o rating final a 99.
+- Em batalhas de jogo não há registro de nocautes: o bônus é 0. Regra aprovada com o lote 3 em 29/12/2026.
 
 Registrar em `notes` os adversários vencidos ou, sem vitórias, para quem o Pokémon perdeu.
 

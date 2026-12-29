@@ -102,6 +102,8 @@ for index, moment in enumerate(progress):
     ]
     for column, value in enumerate(values, 1):
         review.cell(row, column, value)
+    if moment['status'] != 'PROPOSTO':
+        review.cell(row, 9, moment['status'])
     review.cell(row, 2).font = Font(bold=True)
     review.cell(row, 7).number_format = '0.0'
     review.cell(row, 9).fill = review.cell(row, 10).fill = fill('FFF2CC')

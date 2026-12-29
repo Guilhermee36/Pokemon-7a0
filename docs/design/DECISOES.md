@@ -30,13 +30,16 @@ Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e 
 - **Pontos não são porcentagem.** Todos os pesos são pontos de margem, convertidos em chance pela curva do duelo. Em um duelo equilibrado, 15 pontos levam a chance de 50% para cerca de 74%, e 3 pontos, para cerca de 55%.
 - **Suporte:** a regra é a mesma para os dois lados. Conta quem ocupa a função Suporte, mesmo sem ser escalado na partida. O jogador ocupa a função pelo slot; o adversário, pela função principal de cada Pokémon.
 - Suporte com efeito próprio vale o valor cadastrado. Sem efeito próprio, vale 3 pontos.
+- Com dois ou mais suportes, o maior bônus conta inteiro e cada um dos outros conta um quarto. Sem isso, a formação Tática, com dois slots de Suporte, ganhava até o dobro de títulos das outras.
 - Todos os efeitos de suporte são um bônus geral para o time. As descrições mais específicas do catálogo (fadiga, velocidade, escudo de tipo) ainda não têm efeito diferente.
-- Em todos os duelos, a dificuldade soma ou tira pontos do jogador: +2 no fácil, -2 no médio e -6 no difícil.
-- **Meta de título:** cerca de 25% no fácil, 12% no médio e 5% no difícil, para quem faz um bom draft. É a média entre os dois modos e duas formas de escalar (melhores ratings, ou os 3 com mais chance contra o elenco adversário). Meça com `tools/balance/simulate_titles.mjs`.
+- Em todos os duelos, a dificuldade soma ou tira pontos do jogador: +3 no fácil, -1 no médio e -6 no difícil.
+- **Meta de título:** cerca de 25% no fácil, 12% no médio e 5% no difícil, para quem faz um bom draft. A meta é medida com um jogador que escala os melhores ratings, nos dois modos. Resultados e forma de ajustar em `BALANCEAMENTO.md`.
 
 ## Sorteio e draft
 
 - O sorteio escolhe primeiro o treinador e depois o momento, tanto no draft quanto nos adversários.
+- Um treinador não aparece duas vezes entre os adversários da mesma campanha, nem com outro momento. Só repete se a faixa de força não tiver mais ninguém.
+- Adversários de oitavas e quartas têm pelo menos 4 Pokémon; os de semifinal e final, 6. Por isso, o time do Ash de Alola, com 3 Pokémon e média 94, aparece no draft, mas não como adversário. É intencional.
 - "Outro Treinador" nunca traz o mesmo treinador. "Outro Momento" sorteia entre todos os outros momentos dele. São 2 trocas de cada.
 - A semente vale só para o draft: a mesma semente, com o mesmo catálogo e as mesmas escolhas, repete os sorteios.
 - São quatro funções, sem slot Livre.
