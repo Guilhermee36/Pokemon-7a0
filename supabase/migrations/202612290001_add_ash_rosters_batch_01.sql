@@ -1,7 +1,7 @@
 -- Gerado por tools/database/generate_curation_migration.mjs. Não editar manualmente.
 -- Lote 1 da curadoria: 10 momentos de Ash Ketchum, 55 Pokémon.
--- Pode ser executada mais de uma vez. Não apaga registros.
--- Fora do lote, só aposenta (status rejected) os treinadores antigos que ele substitui.
+-- Pode ser executada mais de uma vez. Não apaga nenhum registro.
+-- Fora do lote, só muda status e notas das versões substituídas: ash-kanto, ash-journeys.
 
 begin;
 
@@ -107,7 +107,7 @@ on conflict (trainer_candidate_id, slot) do update set
   notes = excluded.notes,
   passive = excluded.passive;
 
--- Treinadores antigos substituídos pelo lote: saem do jogo, mas os elencos ficam no banco.
+-- Versões antigas trocadas por este lote. Saem do jogo, mas o registro e o elenco continuam no banco.
 update public.trainer_candidates as candidate
 set status = 'rejected', notes = retired.notes
 from (values

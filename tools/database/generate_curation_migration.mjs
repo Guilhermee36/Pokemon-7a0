@@ -1,104 +1,134 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import {
+  candidateKey, loadBatches, loadCandidates, loadCuration, loadFormSprites, migrationsDir,
+} from './lib/curation.mjs'
 import { POKEMON_DATASET } from './seed/trainers.ts'
+import { EXPANDED_TRAINER_ROSTER } from './seed/expandedTrainers.ts'
 import { RETIRED_TRAINERS } from './seed/retiredTrainers.ts'
 
-// Gera a migração do lote 1 a partir dos CSVs de curadoria. Só momentos APROVADO entram.
-// Uso: node --experimental-strip-types tools/database/generate_curation_migration.mjs
+// Gera a migração de um lote de curadoria. Só momentos APROVADO entram.
+// Uso: node --experimental-strip-types tools/database/generate_curation_migration.mjs --batch 1
 
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
-const dataDir = path.join(projectRoot, 'data', 'curation')
-const outputPath = path.join(projectRoot, 'supabase', 'migrations', '202612290001_add_ash_rosters_batch_01.sql')
-const BATCH = '1'
-const TRAINER = 'Ash Ketchum'
-const TRAINER_KEY = 'ash'
 const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown'
+const ROLES = ['Ofensivo', 'Defensivo', 'Veloz', 'Suporte']
 
-// Momento curado -> candidato que já existe em trainer_candidates (content + moment).
-const CANDIDATES = {
-  ash_anime_kanto_indigo: { content: 'The Beginning', moment: 'Kanto e Liga Índigo', generation: 1 },
-  ash_anime_orange_drake: { content: 'The Beginning', moment: 'Ilhas Laranja', generation: 1 },
-  ash_anime_johto_gary: { content: 'Gold and Silver', moment: 'Johto e Conferência Prata', generation: 2 },
-  ash_anime_hoenn_tyson: { content: 'Ruby and Sapphire', moment: 'Hoenn e Grande Festival', generation: 3 },
-  ash_anime_frontier_brandon: { content: 'Ruby and Sapphire', moment: 'Battle Frontier de Kanto', generation: 3 },
-  ash_anime_sinnoh_paul: { content: 'Diamond and Pearl', moment: 'Sinnoh, Grande Festival e Liga', generation: 4 },
-  ash_anime_unova_cameron: { content: 'Black & White', moment: 'Unova e Liga Vertress', generation: 5 },
-  ash_anime_kalos_alain: { content: 'XY', moment: 'Kalos e Liga Lumiose', generation: 6 },
-  ash_anime_alola_gladion: { content: 'Sun & Moon', moment: 'Liga Manalo', generation: 7 },
-  ash_anime_journeys_leon: { content: 'Journeys', moment: 'World Coronation Series', generation: 8, apex: true },
+const batchArgument = process.argv.indexOf('--batch')
+const batchNumber = Number(process.argv[batchArgument + 1])
+if (batchArgument === -1 || !Number.isInteger(batchNumber) || batchNumber < 1) {
+  throw new Error('Informe o lote. Exemplo: node --experimental-strip-types tools/database/generate_curation_migration.mjs --batch 1')
 }
 
-// Sprites de formas especiais; as demais usam o número da Pokédex.
-const FORM_SPRITES = {
-  'Greninja|Ash-Greninja': 10117,
-  'Lycanroc|Dusk': 10152,
-  'Lucario|Mega': 10059,
-  'Gengar|Gigantamax': 10202,
-  'Pikachu|Z-Move / G-Max': 25,
+const [batches, curation, knownCandidates, formSprites] = await Promise.all([
+  loadBatches(), loadCuration(), loadCandidates(), loadFormSprites(),
+])
+const batch = batches.find((entry) => entry.batch === batchNumber)
+if (!batch) {
+  throw new Error(`Crie tools/database/batches/lote-${String(batchNumber).padStart(2, '0')}.json antes de gerar o lote.`)
 }
 
-// Passivas do Ash antigo de Kanto, herdadas pelos mesmos Pokémon nos times curados.
-const PASSIVES = Object.fromEntries(
-  POKEMON_DATASET.find((trainer) => trainer.id === 'ash-kanto').roster
-    .filter((pokemon) => pokemon.passive)
-    .map((pokemon) => [pokemon.species, pokemon.passive]),
-)
+const batchMoments = curation.progress.filter((row) => Number(row.batch) === batchNumber)
+const moments = batchMoments.filter((row) => row.status === 'APROVADO')
+if (moments.length === 0) throw new Error(`Nenhum momento APROVADO no lote ${batchNumber}.`)
 
-const parseCsv = (text) => {
-  const rows = [[]]
-  let field = ''
-  let quoted = false
-  for (let i = 0; i < text.length; i += 1) {
-    const char = text[i]
-    if (quoted && char === '"' && text[i + 1] === '"') { field += '"'; i += 1 }
-    else if (char === '"') quoted = !quoted
-    else if (!quoted && char === ';') { rows.at(-1).push(field); field = '' }
-    else if (!quoted && char === '\n') { rows.at(-1).push(field); field = ''; rows.push([]) }
-    else if (quoted || char !== '\r') field += char
-  }
-  if (field || rows.at(-1).length) rows.at(-1).push(field)
-  const [headers, ...data] = rows.filter((row) => row.length)
-  return data.map((row) => Object.fromEntries(headers.map((header, i) => [header, row[i] ?? ''])))
-}
-
+const errors = []
 const text = (value) => `'${String(value).replaceAll("'", "''")}'`
 const nullable = (value) => value === '' ? 'null' : text(value)
-const textArray = (value) => `array[${value.split('|').map(text).join(', ')}]::text[]`
-const integer = (value) => {
-  if (!/^\d+$/.test(value)) throw new Error(`Número inválido: ${value}`)
+const textArray = (values) => `array[${values.map(text).join(', ')}]::text[]`
+const list = (value) => value.split('|').filter(Boolean)
+const integer = (value, min, max, label) => {
+  if (!/^\d+$/.test(value) || Number(value) < min || Number(value) > max) {
+    errors.push(`${label}: "${value}" deveria ser um inteiro de ${min} a ${max}.`)
+  }
   return value
 }
 
-const progress = parseCsv(await readFile(path.join(dataDir, 'ash_roster_progress.csv'), 'utf8'))
-const allSlots = parseCsv(await readFile(path.join(dataDir, 'ash_roster_slots.csv'), 'utf8'))
-const moments = progress.filter((row) => row.batch === BATCH && row.status === 'APROVADO')
-if (moments.length === 0) throw new Error('Nenhum momento APROVADO no lote.')
+// Cada candidato do banco guarda um único elenco. Dois momentos no mesmo candidato se sobrescreveriam.
+const knownKeys = new Set(knownCandidates.map(candidateKey))
+const candidateOwners = new Map()
+const momentTargets = new Map()
+for (const entry of batches) {
+  for (const [id, target] of Object.entries(entry.moments)) {
+    const row = curation.progress.find((moment) => moment.trainer_moment_id === id)
+    const candidate = { media: row?.media, ...target }
+    const key = candidateKey(candidate)
+    if (candidateOwners.has(key)) errors.push(`${id} e ${candidateOwners.get(key)} usam o mesmo candidato: ${key}.`)
+    candidateOwners.set(key, id)
+    if (momentTargets.has(id)) errors.push(`${id}: mapeado em mais de um lote.`)
+    momentTargets.set(id, candidate)
+  }
+}
 
-const ids = moments.map((row) => row.trainer_moment_id)
-const slots = allSlots.filter((row) => ids.includes(row.trainer_moment_id))
+// Passivas de um elenco antigo, herdadas pelas mesmas espécies nos times curados do lote.
+const passives = {}
+if (batch.inheritPassivesFrom) {
+  const source = [...POKEMON_DATASET, ...EXPANDED_TRAINER_ROSTER].find((trainer) => trainer.id === batch.inheritPassivesFrom)
+  if (!source) errors.push(`inheritPassivesFrom: ${batch.inheritPassivesFrom} não existe no seed.`)
+  for (const pokemon of source?.roster ?? []) {
+    if (pokemon.passive) passives[pokemon.species] = pokemon.passive
+  }
+}
 
-const candidateValues = moments.map((row) => {
-  const target = CANDIDATES[row.trainer_moment_id]
-  if (!target) throw new Error(`Momento sem candidato mapeado: ${row.trainer_moment_id}`)
-  return `  (${[
-    text(row.trainer_moment_id), text(row.media), text(target.content), text(target.moment), text(TRAINER),
+const candidateValues = []
+const slotValues = []
+for (const row of moments) {
+  const id = row.trainer_moment_id
+  const target = batch.moments[id] && momentTargets.get(id)
+  if (!target) {
+    errors.push(`${id}: falta a ligação com o candidato no mapa do lote.`)
+    continue
+  }
+  if (!knownKeys.has(candidateKey(target)) && !target.newCandidate) {
+    errors.push(`${id}: candidato inexistente (${candidateKey(target)}). Corrija o texto ou marque "newCandidate": true.`)
+  }
+  if (curation.progress.filter((moment) => moment.trainer_moment_id === id).length > 1) {
+    errors.push(`${id}: aparece mais de uma vez nos CSVs de progresso.`)
+  }
+  integer(String(target.generation), 1, 99, `${id}/generation`)
+  if (!target.trainerKey) errors.push(`${id}: falta trainerKey no mapa do lote.`)
+
+  candidateValues.push(`  (${[
+    text(id), text(target.media), text(target.content), text(target.moment), text(target.name),
     text(row.battle), target.generation, target.apex ? 'true' : 'false', "'approved'",
-    text(`${row.notes} Fonte: ${row.source_url}`),
-  ].join(', ')})`
-})
+    text(`${row.notes} Fonte: ${row.source_url}`.trim()),
+  ].join(', ')})`)
 
-const slotValues = slots.map((row) => {
-  const sprite = row.form ? FORM_SPRITES[`${row.species}|${row.form}`] : row.pokedex_id
-  if (!sprite) throw new Error(`Forma sem sprite mapeado: ${row.species} ${row.form}`)
-  return `  (${[
-    text(row.trainer_moment_id), integer(row.slot), integer(row.pokedex_id), text(row.species), text(row.display_name),
-    nullable(row.form), text(row.source_kind.toLowerCase()), integer(row.rating), integer(row.offense),
-    integer(row.defense), integer(row.speed), textArray(row.types), textArray(row.roles), text(row.primary_role),
-    text(`${SPRITES}/${sprite}.gif`), text(TRAINER_KEY), row.is_apex === 'true' ? 'true' : 'false', nullable(row.notes),
-    PASSIVES[row.species] ? `${text(JSON.stringify(PASSIVES[row.species]))}::jsonb` : 'null::jsonb',
-  ].join(', ')})`
-})
+  const slots = curation.slots.filter((slot) => slot.trainer_moment_id === id)
+  if (slots.length !== Number(row.roster_size)) {
+    errors.push(`${id}: roster_size=${row.roster_size}, mas há ${slots.length} slots.`)
+  }
+  for (const slot of slots) {
+    const label = `${id}/slot ${slot.slot}/${slot.species}`
+    const sprite = slot.form ? formSprites[`${slot.species}|${slot.form}`] : slot.pokedex_id
+    if (!sprite) errors.push(`${label}: adicione "${slot.species}|${slot.form}" em form_sprites.json.`)
+    const types = list(slot.types)
+    const roles = list(slot.roles)
+    if (types.length < 1 || types.length > 2) errors.push(`${label}: use um ou dois tipos.`)
+    if (!roles.includes(slot.primary_role) || roles.some((role) => !ROLES.includes(role))) {
+      errors.push(`${label}: funções inválidas (${slot.roles}; principal ${slot.primary_role}).`)
+    }
+    const stat = (column) => integer(slot[column], 1, 99, `${label}/${column}`)
+    slotValues.push(`  (${[
+      text(id), integer(slot.slot, 1, 6, `${label}/slot`), integer(slot.pokedex_id, 1, 9999, `${label}/pokedex_id`),
+      text(slot.species), text(slot.display_name), nullable(slot.form), text(slot.source_kind.toLowerCase()),
+      stat('rating'), stat('offense'), stat('defense'), stat('speed'), textArray(types), textArray(roles),
+      text(slot.primary_role), text(`${SPRITES}/${sprite}.gif`), text(target.trainerKey),
+      slot.is_apex.toLowerCase() === 'true' ? 'true' : 'false', nullable(slot.notes),
+      passives[slot.species] ? `${text(JSON.stringify(passives[slot.species]))}::jsonb` : 'null::jsonb',
+    ].join(', ')})`)
+  }
+}
+
+const replaces = batch.replaces ?? []
+for (const id of replaces) {
+  if (!RETIRED_TRAINERS[id]) errors.push(`${id}: explique a troca em seed/retiredTrainers.ts.`)
+}
+
+if (errors.length > 0) {
+  console.error(`Lote ${batchNumber} não gerado: ${errors.length} erro(s).`)
+  for (const error of errors) console.error(`- ${error}`)
+  process.exit(1)
+}
 
 const updates = (columns) => columns.map((column) => `  ${column} = excluded.${column}`).join(',\n')
 const slotColumns = [
@@ -106,10 +136,22 @@ const slotColumns = [
   'types', 'roles', 'primary_role', 'sprite_url', 'trainer_key', 'is_apex', 'notes', 'passive',
 ]
 
+const replacement = replaces.length === 0 ? '' : `
+-- Versões antigas trocadas por este lote. Saem do jogo, mas o registro e o elenco continuam no banco.
+update public.trainer_candidates as candidate
+set status = 'rejected', notes = retired.notes
+from (values
+${replaces.map((id) => `  (${text(id)}, ${text(RETIRED_TRAINERS[id])})`).join(',\n')}
+) as retired (game_id, notes)
+where candidate.game_id = retired.game_id;
+`
+
 const sql = `-- Gerado por tools/database/generate_curation_migration.mjs. Não editar manualmente.
--- Lote ${BATCH} da curadoria: ${moments.length} momentos de ${TRAINER}, ${slots.length} Pokémon.
--- Pode ser executada mais de uma vez. Não apaga registros.
--- Fora do lote, só aposenta (status rejected) os treinadores antigos que ele substitui.
+-- Lote ${batchNumber} da curadoria: ${batch.description}, ${slotValues.length} Pokémon.
+-- Pode ser executada mais de uma vez. Não apaga nenhum registro.
+${replaces.length === 0
+    ? '-- Não altera registros fora do lote.'
+    : `-- Fora do lote, só muda status e notas das versões substituídas: ${replaces.join(', ')}.`}
 
 begin;
 
@@ -130,15 +172,7 @@ ${slotValues.join(',\n')}
 join public.trainer_candidates as candidate on candidate.game_id = roster.game_id
 on conflict (trainer_candidate_id, slot) do update set
 ${updates(slotColumns)};
-
--- Treinadores antigos substituídos pelo lote: saem do jogo, mas os elencos ficam no banco.
-update public.trainer_candidates as candidate
-set status = 'rejected', notes = retired.notes
-from (values
-${Object.entries(RETIRED_TRAINERS).map(([id, note]) => `  (${text(id)}, ${text(note)})`).join(',\n')}
-) as retired (game_id, notes)
-where candidate.game_id = retired.game_id;
-
+${replacement}
 -- Conferência: desfaz tudo se algum elenco não ficar com o tamanho esperado.
 do $$
 declare
@@ -147,7 +181,7 @@ begin
   select string_agg(expected.game_id, ', ')
   into mismatches
   from (values
-${moments.map((row) => `    (${text(row.trainer_moment_id)}, ${integer(row.roster_size)})`).join(',\n')}
+${moments.map((row) => `    (${text(row.trainer_moment_id)}, ${row.roster_size})`).join(',\n')}
   ) as expected (game_id, roster_size)
   where expected.roster_size <> (
     select count(*)
@@ -165,5 +199,13 @@ $$;
 commit;
 `
 
+const outputPath = path.join(migrationsDir, batch.migration)
 await writeFile(outputPath, sql, 'utf8')
-console.log(JSON.stringify({ outputPath, moments: moments.length, pokemon: slots.length, passives: slots.filter((row) => PASSIVES[row.species]).length }))
+console.log(JSON.stringify({
+  outputPath,
+  moments: moments.length,
+  pokemon: slotValues.length,
+  replaced: replaces,
+  passives: slotValues.filter((value) => value.endsWith('::jsonb)') && !value.endsWith('null::jsonb)')).length,
+  skipped: batchMoments.filter((row) => row.status !== 'APROVADO').map((row) => row.trainer_moment_id),
+}))

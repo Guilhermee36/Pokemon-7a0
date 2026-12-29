@@ -1,17 +1,13 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { loadCandidates, projectRoot } from './lib/curation.mjs'
 import { POKEMON_DATASET } from './seed/trainers.ts'
 import { EXPANDED_TRAINER_ROSTER } from './seed/expandedTrainers.ts'
 import { RETIRED_TRAINERS } from './seed/retiredTrainers.ts'
 
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
-const inspectionPath = path.join(
-  projectRoot,
-  'artifacts',
-  'candidates',
-  'candidatos_treinadores_todas_midias.inspect.ndjson',
-)
+// Gera supabase/seed.sql só com arquivos versionados: seed/candidates.csv e seed/*.ts.
+// Uso: npm run db:seed:generate, na pasta app.
+
 const outputPath = path.join(projectRoot, 'supabase', 'seed.sql')
 
 const sqlString = (value) => `'${String(value).replaceAll("'", "''")}'`
@@ -22,22 +18,7 @@ const sqlJson = (value) => value == null
   ? 'null'
   : `${sqlString(JSON.stringify(value))}::jsonb`
 
-const inspection = await readFile(inspectionPath, 'utf8')
-const tableRecord = inspection
-  .split(/\r?\n/)
-  .filter(Boolean)
-  .map((line) => JSON.parse(line))
-  .find((entry) => entry.kind === 'table' && entry.sheet === 'Candidatos')
-
-if (!tableRecord) throw new Error('Tabela Candidatos não encontrada no arquivo de inspeção.')
-
-const candidates = tableRecord.values.slice(5).map(([media, content, moment, name]) => ({
-  media,
-  content,
-  moment,
-  name,
-}))
-
+const candidates = await loadCandidates()
 const trainers = [...POKEMON_DATASET, ...EXPANDED_TRAINER_ROSTER]
 const statements = [
   '-- Gerado por tools/database/generate_seed.mjs. Não editar manualmente.',
@@ -55,20 +36,20 @@ for (let offset = 0; offset < candidates.length; offset += 200) {
 }
 
 for (const trainer of trainers) {
+  // Versões trocadas pela curadoria entram fora do jogo em um banco novo.
   const retiredNote = RETIRED_TRAINERS[trainer.id]
-  const status = sqlString(retiredNote ? 'rejected' : 'approved')
   statements.push([
     'insert into public.trainer_candidates',
     '  (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)',
     'values',
-    `  (${sqlString(trainer.id)}, 'Catálogo jogável', ${sqlString(`Geração ${trainer.generation}`)}, ${sqlString(trainer.momentName)}, ${sqlString(trainer.trainerName)}, ${sqlString(trainer.title)}, ${trainer.generation}, ${sqlBoolean(trainer.isTrainerApex)}, ${status}, ${sqlNullable(retiredNote)})`,
+    `  (${sqlString(trainer.id)}, 'Catálogo jogável', ${sqlString(`Geração ${trainer.generation}`)}, ${sqlString(trainer.momentName)}, ${sqlString(trainer.trainerName)}, ${sqlString(trainer.title)}, ${trainer.generation}, ${sqlBoolean(trainer.isTrainerApex)}, '${retiredNote ? 'rejected' : 'approved'}', ${sqlNullable(retiredNote)})`,
+    // O status fica de fora para o seed nunca devolver ao jogo quem já foi rejeitado.
     'on conflict (game_id) do update set',
     '  moment = excluded.moment,',
     '  name = excluded.name,',
     '  title = excluded.title,',
     '  generation = excluded.generation,',
-    '  is_trainer_apex = excluded.is_trainer_apex,',
-    retiredNote ? '  status = excluded.status,\n  notes = excluded.notes;' : '  status = excluded.status;',
+    '  is_trainer_apex = excluded.is_trainer_apex;',
   ].join('\n'))
 
   trainer.roster.forEach((pokemon, index) => {

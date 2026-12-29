@@ -1490,9 +1490,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status,
-  notes = excluded.notes;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -1635,9 +1633,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status,
-  notes = excluded.notes;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -1780,8 +1776,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -1924,8 +1919,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2068,8 +2062,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2212,8 +2205,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2356,8 +2348,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2500,8 +2491,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2644,8 +2634,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2788,8 +2777,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2888,8 +2876,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -2988,8 +2975,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -3088,8 +3074,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
@@ -3166,8 +3151,7 @@ on conflict (game_id) do update set
   name = excluded.name,
   title = excluded.title,
   generation = excluded.generation,
-  is_trainer_apex = excluded.is_trainer_apex,
-  status = excluded.status;
+  is_trainer_apex = excluded.is_trainer_apex;
 
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
