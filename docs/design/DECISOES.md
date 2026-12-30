@@ -7,7 +7,11 @@ Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e 
 | Regra | Como está no motor | Onde mudar |
 |---|---|---|
 | Eliminação | 2 vitórias em 3 classificam no grupo; uma derrota no mata-mata encerra a campanha | `ELIMINATION_CONFIG` |
-| Tamanho do catálogo | Proposta: 44 momentos | Curadoria |
+
+## Catálogo
+
+- São 305 momentos de treinadores, dos lotes 1 a 13 e dos 12 times antigos em uso (30/12/2026). Não há tamanho fixo: o catálogo cresce por lotes, e cada lote só entra depois de aprovado.
+- A cada lote, a chance de título é medida de novo. Os números ficam em `BALANCEAMENTO.md`.
 
 ## Campanha
 
