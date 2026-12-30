@@ -1,0 +1,248 @@
+{
+  "batch": 8,
+  "migration": "202612300003_add_rosters_batch_08.sql",
+  "description": "30 momentos dos jogos de Kanto a Paldea",
+  "replaces": [],
+  "moments": {
+    "wake_game_platinum_pastoria": {
+      "name": "Crasher Wake",
+      "trainerKey": "wake",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "hugh_game_b2w2_pwt": {
+      "name": "Hugh",
+      "trainerKey": "hugh",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "brycen_game_bw_icirrus": {
+      "name": "Brycen",
+      "trainerKey": "brycen",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "valerie_game_xy_laverre": {
+      "name": "Valerie",
+      "trainerKey": "valerie",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "bede_game_swsh_galar_mine": {
+      "name": "Bede",
+      "trainerKey": "bede",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "marnie_game_swsh_motostoke": {
+      "name": "Marnie",
+      "trainerKey": "marnie",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "gordie_game_sword_circhester": {
+      "name": "Gordie",
+      "trainerKey": "gordie",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "katy_game_sv_cortondo": {
+      "name": "Katy",
+      "trainerKey": "katy",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "brassius_game_sv_artazon": {
+      "name": "Brassius",
+      "trainerKey": "brassius",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "kofu_game_sv_cascarrafa": {
+      "name": "Kofu",
+      "trainerKey": "kofu",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "opal_game_swsh_ballonlea": {
+      "name": "Opal",
+      "trainerKey": "opal",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "melony_game_shield_circhester": {
+      "name": "Melony",
+      "trainerKey": "melony",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "wikstrom_game_xy_elite4": {
+      "name": "Wikstrom",
+      "trainerKey": "wikstrom",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "malva_game_xy_elite4": {
+      "name": "Malva",
+      "trainerKey": "malva",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "drasna_game_xy_elite4": {
+      "name": "Drasna",
+      "trainerKey": "drasna",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "siebold_game_xy_elite4": {
+      "name": "Siebold",
+      "trainerKey": "siebold",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "hapu_game_usum_exeggutor": {
+      "name": "Hapu",
+      "trainerKey": "hapu",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "molayne_game_usum_elite4": {
+      "name": "Molayne",
+      "trainerKey": "molayne",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "acerola_game_usum_elite4": {
+      "name": "Acerola",
+      "trainerKey": "acerola",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "kahili_game_usum_elite4": {
+      "name": "Kahili",
+      "trainerKey": "kahili",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "falkner_game_hgss_rematch": {
+      "name": "Falkner",
+      "trainerKey": "falkner",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "chuck_game_hgss_rematch": {
+      "name": "Chuck",
+      "trainerKey": "chuck",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "hop_game_shield_weald": {
+      "name": "Hop",
+      "trainerKey": "hop",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "rika_game_sv_blueberry": {
+      "name": "Rika",
+      "trainerKey": "rika",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "poppy_game_sv_blueberry": {
+      "name": "Poppy",
+      "trainerKey": "poppy",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "crispin_game_sv_blueberry": {
+      "name": "Crispin",
+      "trainerKey": "crispin",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    },
+    "amarys_game_sv_blueberry": {
+      "name": "Amarys",
+      "trainerKey": "amarys",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    },
+    "green_game_lgpe_cerulean": {
+      "name": "Green",
+      "trainerKey": "green",
+      "content": "Let's Go, Pikachu!/Eevee!",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "serena_game_xy_kiloude": {
+      "name": "Serena",
+      "trainerKey": "serena",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "colress_game_b2w2_rematch": {
+      "name": "Colress",
+      "trainerKey": "colress",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    }
+  }
+}

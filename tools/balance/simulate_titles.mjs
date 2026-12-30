@@ -1,3 +1,4 @@
+import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
 import { FORMATIONS } from '../../app/src/types/game.ts'
 import { getOpponentPoolForRound, getTrainerKey } from '../../app/src/data/trainerRegistry.ts'
 import { simulateDuel } from '../../app/src/engine/battle.ts'
@@ -12,6 +13,7 @@ import { POKEMON_DATASET } from '../database/seed/trainers.ts'
 
 // Mede o balanceamento com o motor do jogo e o catálogo local (seed + lotes APROVADO). Não acessa o banco.
 // Confere: chance de título, diferença entre formações, repetição de treinadores no draft e adversários por faixa.
+// Cada um dos quatro casos (escalação x modo) roda em uma thread própria; o resultado não depende disso.
 // Uso: node --experimental-strip-types tools/balance/simulate_titles.mjs [campanhas] [semente] [ajustes em JSON]
 // Ajustes: '{"dificil":{"playerBonus":-4}}' troca valores de DIFFICULTY_CONFIG só nesta execução.
 // A chave "suporte" faz o mesmo com SUPPORT_CONFIG.
@@ -140,6 +142,23 @@ function simulate(lineupName, mode, difficulty) {
   return tally
 }
 
+// Nas threads auxiliares: joga um caso, devolve as contagens e termina.
+if (!isMainThread) {
+  const { lineupName, mode } = workerData
+  const tallies = Object.fromEntries(difficulties.map((difficulty) => [difficulty, simulate(lineupName, mode, difficulty)]))
+  parentPort.postMessage({ tallies, draws, totalDraws, failedDrafts, campaigns, repeatedOpponents })
+  // O resto do arquivo é só do programa principal.
+  await new Promise((resolve) => { setImmediate(resolve) })
+  process.exit()
+}
+
+const runCase = (lineupName, mode) => new Promise((resolve, reject) => {
+  const worker = new Worker(new URL(import.meta.url), { argv: process.argv.slice(2), workerData: { lineupName, mode } })
+  worker.once('message', (result) => resolve({ lineupName, mode, ...result }))
+  worker.once('error', reject)
+  worker.once('exit', () => reject(new Error(`O caso ${lineupName}/${mode} terminou sem resultado.`)))
+})
+
 const rate = (tallies) => percent(
   tallies.reduce((sum, { titles }) => sum + titles, 0),
   tallies.reduce((sum, { played }) => sum + played, 0),
@@ -149,17 +168,24 @@ console.log(`${catalog.length} momentos, ${new Set(catalog.map(getTrainerKey)).s
 console.log(`Ajuste do jogador: ${difficulties.map((name) => `${name} ${DIFFICULTY_CONFIG[name].playerBonus}`).join(', ')}`)
 
 console.log(`\nChance de título (meta conferida em "${GOAL_LINEUP}")`)
-const results = Object.keys(LINEUPS).flatMap((lineupName) => ['x1', 'continuo'].map((mode) => {
-  const tallies = Object.fromEntries(difficulties.map((difficulty) => [difficulty, simulate(lineupName, mode, difficulty)]))
-  console.log(`${lineupName.padEnd(17)} ${mode.padEnd(8)} ${difficulties.map((difficulty) => {
-    const value = rate(tallies[difficulty])
-    const verdict = lineupName === GOAL_LINEUP
+const cases = await Promise.all(Object.keys(LINEUPS).flatMap((lineupName) => (
+  ['x1', 'continuo'].map((mode) => runCase(lineupName, mode))
+)))
+for (const result of cases) {
+  totalDraws += result.totalDraws
+  failedDrafts += result.failedDrafts
+  campaigns += result.campaigns
+  repeatedOpponents += result.repeatedOpponents
+  for (const [trainer, count] of result.draws) draws.set(trainer, (draws.get(trainer) ?? 0) + count)
+  console.log(`${result.lineupName.padEnd(17)} ${result.mode.padEnd(8)} ${difficulties.map((difficulty) => {
+    const value = rate(result.tallies[difficulty])
+    const verdict = result.lineupName === GOAL_LINEUP
       ? ` ${check(Math.abs(value - GOALS.titles[difficulty]) <= GOALS.titleTolerance)}`
       : ''
     return `${difficulty} ${show(value)}${verdict}`
   }).join('  ')}`)
-  return tallies
-}))
+}
+const results = cases.map(({ tallies }) => tallies)
 
 console.log('\nTítulos por formação (média dos quatro casos)')
 for (const difficulty of difficulties) {

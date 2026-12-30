@@ -74,6 +74,8 @@ Para voltar a gravar, execute a migração do histórico de novo.
    Lote 4: `migrations/202612290005_add_rosters_batch_04.sql`.
    Lote 5: `migrations/202612290006_add_rosters_batch_05.sql`.
    Lote 6: `migrations/202612290008_add_rosters_batch_06.sql`.
+   Lote 7: `migrations/202612300001_add_rosters_batch_07.sql`.
+   Lote 8: `migrations/202612300003_add_rosters_batch_08.sql`.
    Aplique os lotes em ordem.
 4. Rode `npm run db:verify` de novo. Deve aparecer "Banco conferido".
 
@@ -89,7 +91,7 @@ update public.trainer_candidates set status = 'approved' where game_id in ('ash-
 commit;
 ```
 
-Os lotes 2 a 6 não trocam ninguém. Para tirar um deles do jogo sem apagar nada,
+Os lotes 2 a 8 não trocam ninguém. Para tirar um deles do jogo sem apagar nada,
 use os identificadores do mapa em `tools/database/batches/`. Exemplo do lote 2:
 
 ```sql

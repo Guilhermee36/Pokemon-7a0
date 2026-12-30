@@ -1,0 +1,248 @@
+{
+  "batch": 7,
+  "migration": "202612300001_add_rosters_batch_07.sql",
+  "description": "30 momentos dos jogos de Sinnoh, Unova, Kalos, Alola e Galar",
+  "replaces": [],
+  "moments": {
+    "roark_game_platinum_oreburgh": {
+      "name": "Roark",
+      "trainerKey": "roark",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "fantina_game_platinum_hearthome": {
+      "name": "Fantina",
+      "trainerKey": "fantina",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "maylene_game_platinum_veilstone": {
+      "name": "Maylene",
+      "trainerKey": "maylene",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "byron_game_platinum_canalave": {
+      "name": "Byron",
+      "trainerKey": "byron",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "mars_game_platinum_lake_verity": {
+      "name": "Mars",
+      "trainerKey": "mars",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "jupiter_game_platinum_spear_pillar": {
+      "name": "Jupiter",
+      "trainerKey": "jupiter",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "saturn_game_platinum_galactic_hq": {
+      "name": "Saturn",
+      "trainerKey": "saturn",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "burgh_game_bw_castelia": {
+      "name": "Burgh",
+      "trainerKey": "burgh",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "clay_game_bw_driftveil": {
+      "name": "Clay",
+      "trainerKey": "clay",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "skyla_game_bw_mistralton": {
+      "name": "Skyla",
+      "trainerKey": "skyla",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "korrina_game_xy_shalour": {
+      "name": "Korrina",
+      "trainerKey": "korrina",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "clemont_game_xy_lumiose": {
+      "name": "Clemont",
+      "trainerKey": "clemont",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "hala_game_usum_iki_town": {
+      "name": "Hala",
+      "trainerKey": "hala",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "nessa_game_swsh_hulbury": {
+      "name": "Nessa",
+      "trainerKey": "nessa",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "kabu_game_swsh_motostoke": {
+      "name": "Kabu",
+      "trainerKey": "kabu",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "candice_game_platinum_snowpoint": {
+      "name": "Candice",
+      "trainerKey": "candice",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "aaron_game_platinum_elite4": {
+      "name": "Aaron",
+      "trainerKey": "aaron",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "bertha_game_platinum_elite4": {
+      "name": "Bertha",
+      "trainerKey": "bertha",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "flint_game_platinum_elite4": {
+      "name": "Flint",
+      "trainerKey": "flint",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "lucian_game_platinum_elite4": {
+      "name": "Lucian",
+      "trainerKey": "lucian",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "shauntal_game_bw_rematch": {
+      "name": "Shauntal",
+      "trainerKey": "shauntal",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "grimsley_game_bw_rematch": {
+      "name": "Grimsley",
+      "trainerKey": "grimsley",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "caitlin_game_bw_rematch": {
+      "name": "Caitlin",
+      "trainerKey": "caitlin",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "marshal_game_bw_rematch": {
+      "name": "Marshal",
+      "trainerKey": "marshal",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "ghetsis_game_bw_castle": {
+      "name": "Ghetsis",
+      "trainerKey": "ghetsis",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "bea_game_sword_stow": {
+      "name": "Bea",
+      "trainerKey": "bea",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "allister_game_shield_stow": {
+      "name": "Allister",
+      "trainerKey": "allister",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "piers_game_swsh_spikemuth": {
+      "name": "Piers",
+      "trainerKey": "piers",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "hau_game_usum_champion": {
+      "name": "Hau",
+      "trainerKey": "hau",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "kukui_game_sm_champion": {
+      "name": "Professor Kukui",
+      "trainerKey": "kukui",
+      "content": "Sun/Moon",
+      "moment": "Alola — desafios das ilhas e Liga",
+      "generation": 7,
+      "apex": false
+    }
+  }
+}

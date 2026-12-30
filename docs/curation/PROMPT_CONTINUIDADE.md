@@ -23,6 +23,6 @@ Use apenas as funções Ofensivo, Defensivo, Veloz e Suporte. Cada momento deve 
 
 Não gere SQL antes da aprovação explícita do usuário. Entregue primeiro os momentos propostos, suas escalações e os ratings para revisão.
 
-Estado atual: o lote 1 contém dez momentos de Ash Ketchum, todos APROVADOS, e aplicados no banco. O lote 2 contém dez momentos de outros treinadores, todos APROVADOS em 29/12/2026 e aplicados. O lote 3 contém dez momentos APROVADOS em 29/12/2026 e aplicados. O lote 4 também contém dez momentos APROVADOS em 29/12/2026, e aplicados. O lote 5 contém trinta momentos APROVADOS em 29/12/2026 e aplicados. O lote 6 contém dezoito momentos APROVADOS em 29/12/2026, ainda não aplicados no banco.
+Estado atual: o lote 1 contém dez momentos de Ash Ketchum, todos APROVADOS, e aplicados no banco. O lote 2 contém dez momentos de outros treinadores, todos APROVADOS em 29/12/2026 e aplicados. O lote 3 contém dez momentos APROVADOS em 29/12/2026 e aplicados. O lote 4 também contém dez momentos APROVADOS em 29/12/2026, e aplicados. O lote 5 contém trinta momentos APROVADOS em 29/12/2026 e aplicados. O lote 6 contém dezoito momentos APROVADOS em 29/12/2026 e aplicados. O lote 7 contém trinta momentos APROVADOS em 30/12/2026 e aplicados. O lote 8 contém trinta momentos APROVADOS em 30/12/2026, ainda não aplicados no banco.
 ```
 
