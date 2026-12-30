@@ -76,6 +76,11 @@ Para voltar a gravar, execute a migração do histórico de novo.
    Lote 6: `migrations/202612290008_add_rosters_batch_06.sql`.
    Lote 7: `migrations/202612300001_add_rosters_batch_07.sql`.
    Lote 8: `migrations/202612300003_add_rosters_batch_08.sql`.
+   Lote 9: `migrations/202612300004_add_rosters_batch_09.sql`.
+   Lote 10: `migrations/202612300005_add_rosters_batch_10.sql`.
+   Lote 11: `migrations/202612300006_add_rosters_batch_11.sql`.
+   Lote 12: `migrations/202612300007_add_rosters_batch_12.sql`.
+   Lote 13: `migrations/202612300008_add_rosters_batch_13.sql`.
    Aplique os lotes em ordem.
 4. Rode `npm run db:verify` de novo. Deve aparecer "Banco conferido".
 
@@ -91,7 +96,7 @@ update public.trainer_candidates set status = 'approved' where game_id in ('ash-
 commit;
 ```
 
-Os lotes 2 a 8 não trocam ninguém. Para tirar um deles do jogo sem apagar nada,
+Os lotes 2 a 13 não trocam ninguém. Para tirar um deles do jogo sem apagar nada,
 use os identificadores do mapa em `tools/database/batches/`. Exemplo do lote 2:
 
 ```sql
@@ -131,6 +136,9 @@ bônus em pontos a partir do campo `value`.
    treinador pelo nome: use o mesmo dos momentos que ele já tem. Se o candidato
    estiver no banco com outro nome, corrija `seed/candidates.csv` e ponha o nome
    antigo em `renamedFrom`.
+   Cada candidato guarda um só elenco. No segundo momento do mesmo treinador no
+   mesmo jogo, use outro texto em `moment` (ex.: "Paldea — revanches dos ginásios")
+   com `newCandidate`.
 3. Formas especiais novas precisam do número do sprite em
    `tools/database/form_sprites.json`. Espécies sem GIF na PokeAPI entram em
    `tools/database/static_sprites.json` e usam a imagem parada.

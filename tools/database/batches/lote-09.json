@@ -1,0 +1,249 @@
+{
+  "batch": 9,
+  "migration": "202612300004_add_rosters_batch_09.sql",
+  "description": "30 momentos dos jogos de Kanto a Paldea",
+  "replaces": [],
+  "moments": {
+    "lacey_game_sv_blueberry": {
+      "name": "Lacey",
+      "trainerKey": "lacey",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    },
+    "carmine_game_sv_blueberry": {
+      "name": "Carmine",
+      "trainerKey": "carmine",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    },
+    "arven_game_sv_blueberry": {
+      "name": "Arven",
+      "trainerKey": "arven",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "clavell_game_sv_blueberry": {
+      "name": "Clavell",
+      "trainerKey": "clavell",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "ryme_game_sv_blueberry": {
+      "name": "Ryme",
+      "trainerKey": "ryme",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "raifort_game_sv_blueberry": {
+      "name": "Raifort",
+      "trainerKey": "raifort",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "tyme_game_sv_blueberry": {
+      "name": "Tyme",
+      "trainerKey": "tyme",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "dendra_game_sv_blueberry": {
+      "name": "Dendra",
+      "trainerKey": "dendra",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "jacq_game_sv_blueberry": {
+      "name": "Jacq",
+      "trainerKey": "jacq",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "saguaro_game_sv_blueberry": {
+      "name": "Saguaro",
+      "trainerKey": "saguaro",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "salvatore_game_sv_blueberry": {
+      "name": "Salvatore",
+      "trainerKey": "salvatore",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "miriam_game_sv_blueberry": {
+      "name": "Miriam",
+      "trainerKey": "miriam",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "trace_game_lgpe_rematch": {
+      "name": "Trace",
+      "trainerKey": "trace",
+      "content": "Let's Go, Pikachu!/Eevee!",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "blue_game_lgpe_viridian": {
+      "name": "Blue Oak",
+      "trainerKey": "blue",
+      "content": "Let's Go, Pikachu!/Eevee!",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 7,
+      "apex": false,
+      "renamedFrom": "Blue"
+    },
+    "n_game_b2w2_summer": {
+      "name": "N",
+      "trainerKey": "n",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "cheren_game_bw_victory": {
+      "name": "Cheren",
+      "trainerKey": "cheren",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "bianca_game_bw_nuvema": {
+      "name": "Bianca",
+      "trainerKey": "bianca",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "gladion_game_sm_title": {
+      "name": "Gladion",
+      "trainerKey": "gladion",
+      "content": "Sun/Moon",
+      "moment": "Alola — desafios das ilhas e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "olivia_game_usum_rematch": {
+      "name": "Olivia",
+      "trainerKey": "olivia",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "sophocles_game_usum_title": {
+      "name": "Sophocles",
+      "trainerKey": "sophocles",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "plumeria_game_usum_title": {
+      "name": "Plumeria",
+      "trainerKey": "plumeria",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "ryuki_game_usum_title": {
+      "name": "Ryuki",
+      "trainerKey": "ryuki",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "lusamine_game_usum_title": {
+      "name": "Lusamine",
+      "trainerKey": "lusamine",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "oleana_game_swsh_rose_tower": {
+      "name": "Oleana",
+      "trainerKey": "oleana",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "rose_game_swsh_energy_plant": {
+      "name": "Rose",
+      "trainerKey": "rose",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "cheryl_game_platinum_battleground": {
+      "name": "Cheryl",
+      "trainerKey": "cheryl",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "mira_game_platinum_battleground": {
+      "name": "Mira",
+      "trainerKey": "mira",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "riley_game_platinum_battleground": {
+      "name": "Riley",
+      "trainerKey": "riley",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "marley_game_platinum_battleground": {
+      "name": "Marley",
+      "trainerKey": "marley",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "buck_game_platinum_battleground": {
+      "name": "Buck",
+      "trainerKey": "buck",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    }
+  }
+}

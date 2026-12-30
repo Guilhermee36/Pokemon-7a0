@@ -1,0 +1,262 @@
+{
+  "batch": 11,
+  "migration": "202612300006_add_rosters_batch_11.sql",
+  "description": "30 momentos dos jogos de Kanto, Johto, Hoenn e Alola",
+  "replaces": [],
+  "moments": {
+    "tate_liza_game_emerald_rematch": {
+      "name": "Tate & Liza",
+      "trainerKey": "tate_liza",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "kimono_girls_game_hgss_ecruteak": {
+      "name": "Kimono Girls",
+      "trainerKey": "kimono_girls",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "jessie_james_game_yellow_silph": {
+      "name": "Jessie & James",
+      "trainerKey": "jessie_james",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false,
+      "newCandidate": true
+    },
+    "cal_game_crystal_trainer_house": {
+      "name": "Cal",
+      "trainerKey": "cal",
+      "content": "Gold/Silver/Crystal",
+      "moment": "Johto — jornada e Liga",
+      "generation": 2,
+      "apex": false
+    },
+    "matt_game_sapphire_aqua_hideout": {
+      "name": "Matt",
+      "trainerKey": "matt",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "norman_game_emerald_rematch": {
+      "name": "Norman",
+      "trainerKey": "norman",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — jornada e Liga",
+      "generation": 3,
+      "apex": false
+    },
+    "flannery_game_emerald_rematch": {
+      "name": "Flannery",
+      "trainerKey": "flannery",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — revanches de Emerald",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "brawly_game_emerald_rematch": {
+      "name": "Brawly",
+      "trainerKey": "brawly",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — revanches de Emerald",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "wattson_game_emerald_rematch": {
+      "name": "Wattson",
+      "trainerKey": "wattson",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — revanches de Emerald",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "roxanne_game_emerald_rematch": {
+      "name": "Roxanne",
+      "trainerKey": "roxanne",
+      "content": "Ruby/Sapphire/Emerald",
+      "moment": "Hoenn — revanches de Emerald",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "whitney_game_hgss_rematch": {
+      "name": "Whitney",
+      "trainerKey": "whitney",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "bugsy_game_hgss_rematch": {
+      "name": "Bugsy",
+      "trainerKey": "bugsy",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "morty_game_hgss_rematch": {
+      "name": "Morty",
+      "trainerKey": "morty",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "jasmine_game_hgss_rematch": {
+      "name": "Jasmine",
+      "trainerKey": "jasmine",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "pryce_game_hgss_rematch": {
+      "name": "Pryce",
+      "trainerKey": "pryce",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "clair_game_hgss_rematch": {
+      "name": "Clair",
+      "trainerKey": "clair",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "brock_game_hgss_rematch": {
+      "name": "Brock",
+      "trainerKey": "brock",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "misty_game_hgss_rematch": {
+      "name": "Misty",
+      "trainerKey": "misty",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "surge_game_hgss_rematch": {
+      "name": "Lt. Surge",
+      "trainerKey": "surge",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "erika_game_hgss_rematch": {
+      "name": "Erika",
+      "trainerKey": "erika",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "sabrina_game_hgss_rematch": {
+      "name": "Sabrina",
+      "trainerKey": "sabrina",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "blaine_game_hgss_rematch": {
+      "name": "Blaine",
+      "trainerKey": "blaine",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "will_game_hgss_rematch": {
+      "name": "Will",
+      "trainerKey": "will",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "koga_game_hgss_rematch": {
+      "name": "Koga",
+      "trainerKey": "koga",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "bruno_game_hgss_rematch": {
+      "name": "Bruno",
+      "trainerKey": "bruno",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "karen_game_hgss_rematch": {
+      "name": "Karen",
+      "trainerKey": "karen",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "wally_game_oras_maison": {
+      "name": "Wally",
+      "trainerKey": "wally",
+      "content": "Omega Ruby/Alpha Sapphire",
+      "moment": "Hoenn — jornada, Liga e Delta Episode",
+      "generation": 6,
+      "apex": false
+    },
+    "archer_game_lgpe_hideout": {
+      "name": "Archer",
+      "trainerKey": "archer",
+      "content": "Let's Go, Pikachu!/Eevee!",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "blue_game_frlg_rematch": {
+      "name": "Blue Oak",
+      "trainerKey": "blue",
+      "content": "Red/Blue/Yellow e FireRed/LeafGreen",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 1,
+      "apex": false,
+      "renamedFrom": "Blue"
+    },
+    "red_game_lgpe_indigo": {
+      "name": "Red",
+      "trainerKey": "red",
+      "content": "Let's Go, Pikachu!/Eevee!",
+      "moment": "Kanto — jornada e Liga",
+      "generation": 7,
+      "apex": false,
+      "newCandidate": true
+    }
+  }
+}

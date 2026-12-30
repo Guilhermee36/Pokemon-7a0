@@ -18,11 +18,16 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de a
 | 6 | Dezoito treinadores para semifinal e final, dos jogos principais | 18 | 108 | APROVADO | `lote_06_roster_progress.csv` e `lote_06_roster_slots.csv` |
 | 7 | Trinta treinadores novos, de Sinnoh a Galar | 30 | 123 | APROVADO | `lote_07_roster_progress.csv` e `lote_07_roster_slots.csv` |
 | 8 | Trinta treinadores novos dos jogos principais | 30 | 134 | APROVADO | `lote_08_roster_progress.csv` e `lote_08_roster_slots.csv` |
+| 9 | Vinte e oito treinadores novos e duas versões novas (Blue Oak e N) | 30 | 167 | APROVADO | `lote_09_roster_progress.csv` e `lote_09_roster_slots.csv` |
+| 10 | Trinta treinadores novos, dezesseis de Legends: Z-A | 30 | 156 | APROVADO | `lote_10_roster_progress.csv` e `lote_10_roster_slots.csv` |
+| 11 | Revanches de Kanto, Johto e Hoenn e cinco nomes novos | 30 | 168 | APROVADO | `lote_11_roster_progress.csv` e `lote_11_roster_slots.csv` |
+| 12 | Torneio Mundial Pokémon, Hisui, Kalos e Sinnoh | 27 | 144 | APROVADO | `lote_12_roster_progress.csv` e `lote_12_roster_slots.csv` |
+| 13 | Alola, Galar, Paldea e Equipe Rainbow Rocket | 28 | 135 | APROVADO | `lote_13_roster_progress.csv` e `lote_13_roster_slots.csv` |
 
 - Cada lote novo é um par `lote_NN_roster_progress.csv` e `lote_NN_roster_slots.csv`. O validador lê todos os pares da pasta.
 - Planilha do lote 1: `outputs/ash-roster-curation-20261110/ash_ketchum_10_momentos_lote_01.xlsx`, gerada por `tools/catalog/build_ash_roster_tracker.mjs`.
-- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. Do lote 3: `outputs/lote-03-curadoria/curadoria_lote_03.xlsx`. Do lote 4: `outputs/lote-04-curadoria/curadoria_lote_04.xlsx`. Do lote 5: `outputs/lote-05-curadoria/curadoria_lote_05.xlsx`. Do lote 6: `outputs/lote-06-curadoria/curadoria_lote_06.xlsx`. Do lote 7: `outputs/lote-07-curadoria/curadoria_lote_07.xlsx`. Do lote 8: `outputs/lote-08-curadoria/curadoria_lote_08.xlsx`. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
-- Migrações: os lotes 1 a 6 foram aplicados no Supabase em 29/12/2026, e o lote 7 em 30/12/2026. O lote 8 está aprovado e ainda não foi aplicado.
+- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. Do lote 3: `outputs/lote-03-curadoria/curadoria_lote_03.xlsx`. Do lote 4: `outputs/lote-04-curadoria/curadoria_lote_04.xlsx`. Do lote 5: `outputs/lote-05-curadoria/curadoria_lote_05.xlsx`. Do lote 6: `outputs/lote-06-curadoria/curadoria_lote_06.xlsx`. Do lote 7: `outputs/lote-07-curadoria/curadoria_lote_07.xlsx`. Do lote 8: `outputs/lote-08-curadoria/curadoria_lote_08.xlsx`. Do lote 9: `outputs/lote-09-curadoria/curadoria_lote_09.xlsx`. Do lote 10: `outputs/lote-10-curadoria/curadoria_lote_10.xlsx`. Os lotes 11, 12 e 13 seguem o mesmo padrão de pasta e nome. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
+- Migrações: os lotes 1 a 6 foram aplicados no Supabase em 29/12/2026, e os lotes 7 e 8 em 30/12/2026. Os lotes 9 a 13 estão aprovados e ainda não foram aplicados.
 - Treinadores substituídos: `ash-kanto` e `ash-journeys` ficam com status `rejected`, sem apagar os elencos. A lista está em `tools/database/seed/retiredTrainers.ts`, usada pela migração e pelo seed.
 - Passivas: Bulbasaur, Squirtle e Lapras do lote 1 herdam as passivas de `ash-kanto`. Bayleef continua sem passiva.
 - Sorteio: o jogo escolhe primeiro o treinador e depois o momento. Cadastrar mais momentos de alguém não aumenta a frequência dessa pessoa.
@@ -34,6 +39,8 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de a
 - Lote 7: só treinadores que ainda não estavam no jogo. Skyla, Clemont e Kabu perderam de 1 a 3 pontos por atributo, porque a fórmula exagera em Pokémon já evoluídos de nível baixo, como ocorreu com a Erika no lote 4.
 - Lote 8: mesma redução, de 2 pontos por atributo, em Crasher Wake, Brycen, Valerie e Kofu.
 - Correção de 30/12/2026: no lote 7, o Pokémon 2 da Shauntal passou de "Jellicent Male" para "Jellicent". O nome da espécie deve ser igual ao nome oficial em inglês da PokeAPI.
+- Lote 9: redução de 1 ponto por atributo em Gladion, Ryuki, Mira e Riley. Um time de cinco Pokémon com média de 90,5 ou mais nunca é sorteado.
+- Lote 10: redução por atributo de 1 ponto em Gwynn e Philippe, 2 em Griselle e Zinnia, e 3 em Lebanne, pelo mesmo motivo do lote 9.
 - Um time com três Pokémon e média acima de 82 não entra em nenhuma faixa de adversários, porque oitavas e quartas exigem quatro.
 
 ## Ordem obrigatória do trabalho

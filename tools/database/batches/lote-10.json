@@ -1,0 +1,248 @@
+{
+  "batch": 10,
+  "migration": "202612300005_add_rosters_batch_10.sql",
+  "description": "30 momentos dos jogos de Hoenn a Lumiose",
+  "replaces": [],
+  "moments": {
+    "taunie_game_za_infinity": {
+      "name": "Taunie",
+      "trainerKey": "taunie",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "urbain_game_za_infinity": {
+      "name": "Urbain",
+      "trainerKey": "urbain",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "naveen_game_za_infinity": {
+      "name": "Naveen",
+      "trainerKey": "naveen",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "lida_game_za_infinity": {
+      "name": "Lida",
+      "trainerKey": "lida",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "canari_game_za_infinity": {
+      "name": "Canari",
+      "trainerKey": "canari",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "ivor_game_za_infinity": {
+      "name": "Ivor",
+      "trainerKey": "ivor",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "corbeau_game_za_infinity": {
+      "name": "Corbeau",
+      "trainerKey": "corbeau",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "jacinthe_game_za_infinity": {
+      "name": "Jacinthe",
+      "trainerKey": "jacinthe",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "grisham_game_za_infinity": {
+      "name": "Grisham",
+      "trainerKey": "grisham",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "xavi_game_za_infinity": {
+      "name": "Xavi",
+      "trainerKey": "xavi",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "vinnie_game_za_infinity": {
+      "name": "Vinnie",
+      "trainerKey": "vinnie",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "tarragon_game_za_infinity": {
+      "name": "Tarragon",
+      "trainerKey": "tarragon",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "gwynn_game_za_infinity": {
+      "name": "Gwynn",
+      "trainerKey": "gwynn",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "philippe_game_za_infinity": {
+      "name": "Philippe",
+      "trainerKey": "philippe",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "lebanne_game_za_infinity": {
+      "name": "Lebanne",
+      "trainerKey": "lebanne",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "griselle_game_za_infinity": {
+      "name": "Griselle",
+      "trainerKey": "griselle",
+      "content": "Legends: Z-A",
+      "moment": "Lumiose — campanha principal",
+      "generation": 9,
+      "apex": false
+    },
+    "giacomo_game_sv_rematch": {
+      "name": "Giacomo",
+      "trainerKey": "giacomo",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "mela_game_sv_rematch": {
+      "name": "Mela",
+      "trainerKey": "mela",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "atticus_game_sv_rematch": {
+      "name": "Atticus",
+      "trainerKey": "atticus",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "ortega_game_sv_rematch": {
+      "name": "Ortega",
+      "trainerKey": "ortega",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "eri_game_sv_rematch": {
+      "name": "Eri",
+      "trainerKey": "eri",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "milo_game_sword_tournament": {
+      "name": "Milo",
+      "trainerKey": "milo",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "sordward_game_sword_energy_plant": {
+      "name": "Sordward",
+      "trainerKey": "sordward",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "shielbert_game_shield_energy_plant": {
+      "name": "Shielbert",
+      "trainerKey": "shielbert",
+      "content": "Sword/Shield",
+      "moment": "Galar — desafio dos ginásios e Liga",
+      "generation": 8,
+      "apex": false
+    },
+    "klara_game_sword_dojo": {
+      "name": "Klara",
+      "trainerKey": "klara",
+      "content": "Sword/Shield Expansion Pass",
+      "moment": "Isle of Armor e Crown Tundra",
+      "generation": 8,
+      "apex": false
+    },
+    "avery_game_shield_dojo": {
+      "name": "Avery",
+      "trainerKey": "avery",
+      "content": "Sword/Shield Expansion Pass",
+      "moment": "Isle of Armor e Crown Tundra",
+      "generation": 8,
+      "apex": false
+    },
+    "peony_game_swsh_max_lair": {
+      "name": "Peony",
+      "trainerKey": "peony",
+      "content": "Sword/Shield Expansion Pass",
+      "moment": "Isle of Armor e Crown Tundra",
+      "generation": 8,
+      "apex": false
+    },
+    "zinnia_game_oras_sky_pillar": {
+      "name": "Zinnia",
+      "trainerKey": "zinnia",
+      "content": "Omega Ruby/Alpha Sapphire",
+      "moment": "Hoenn — jornada, Liga e Delta Episode",
+      "generation": 6,
+      "apex": false
+    },
+    "lysandre_game_xy_flare_hq": {
+      "name": "Lysandre",
+      "trainerKey": "lysandre",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "faba_game_usum_aether": {
+      "name": "Faba",
+      "trainerKey": "faba",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    }
+  }
+}

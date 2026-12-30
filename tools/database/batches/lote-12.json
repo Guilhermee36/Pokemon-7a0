@@ -1,0 +1,230 @@
+{
+  "batch": 12,
+  "migration": "202612300007_add_rosters_batch_12.sql",
+  "description": "27 momentos dos jogos de Sinnoh, Unova, Kalos e Hisui",
+  "replaces": [],
+  "moments": {
+    "lenora_game_b2w2_pwt": {
+      "name": "Lenora",
+      "trainerKey": "lenora",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false,
+      "newCandidate": true
+    },
+    "cilan_game_b2w2_pwt": {
+      "name": "Cilan",
+      "trainerKey": "cilan",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false,
+      "newCandidate": true
+    },
+    "chili_game_b2w2_pwt": {
+      "name": "Chili",
+      "trainerKey": "chili",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false,
+      "newCandidate": true
+    },
+    "cress_game_b2w2_pwt": {
+      "name": "Cress",
+      "trainerKey": "cress",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false,
+      "newCandidate": true
+    },
+    "roxie_game_b2w2_pwt": {
+      "name": "Roxie",
+      "trainerKey": "roxie",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "drayden_game_b2w2_pwt": {
+      "name": "Drayden",
+      "trainerKey": "drayden",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "marlon_game_b2w2_pwt": {
+      "name": "Marlon",
+      "trainerKey": "marlon",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "kamado_game_pla_tenacity": {
+      "name": "Kamado",
+      "trainerKey": "kamado",
+      "content": "Legends: Arceus",
+      "moment": "Hisui — expedição e pós-jogo",
+      "generation": 8,
+      "apex": false
+    },
+    "beni_game_pla_tenacity": {
+      "name": "Beni",
+      "trainerKey": "beni",
+      "content": "Legends: Arceus",
+      "moment": "Hisui — expedição e pós-jogo",
+      "generation": 8,
+      "apex": false
+    },
+    "zisu_game_pla_tenacity": {
+      "name": "Zisu",
+      "trainerKey": "zisu",
+      "content": "Legends: Arceus",
+      "moment": "Hisui — expedição e pós-jogo",
+      "generation": 8,
+      "apex": false
+    },
+    "ingo_game_pla_training": {
+      "name": "Ingo",
+      "trainerKey": "ingo",
+      "content": "Legends: Arceus",
+      "moment": "Hisui — expedição e pós-jogo",
+      "generation": 8,
+      "apex": false,
+      "newCandidate": true
+    },
+    "akari_game_pla_training": {
+      "name": "Akari",
+      "trainerKey": "akari",
+      "content": "Legends: Arceus",
+      "moment": "Hisui — expedição e pós-jogo",
+      "generation": 8,
+      "apex": false
+    },
+    "rei_game_pla_jubilife": {
+      "name": "Rei",
+      "trainerKey": "rei",
+      "content": "Legends: Arceus",
+      "moment": "Hisui — expedição e pós-jogo",
+      "generation": 8,
+      "apex": false
+    },
+    "evelyn_game_xy_maison": {
+      "name": "Evelyn",
+      "trainerKey": "evelyn",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "dana_game_xy_maison": {
+      "name": "Dana",
+      "trainerKey": "dana",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "morgan_game_xy_maison": {
+      "name": "Morgan",
+      "trainerKey": "morgan",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "emmet_game_bw_subway": {
+      "name": "Emmet",
+      "trainerKey": "emmet",
+      "content": "Black/White",
+      "moment": "Unova — jornada e Liga",
+      "generation": 5,
+      "apex": false
+    },
+    "shadow_triad_game_b2w2_opelucid": {
+      "name": "Shadow Triad",
+      "trainerKey": "shadow_triad",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "calem_game_xy_victory": {
+      "name": "Calem",
+      "trainerKey": "calem",
+      "content": "X/Y",
+      "moment": "Kalos — jornada, Liga e pós-jogo",
+      "generation": 6,
+      "apex": false
+    },
+    "gardenia_game_platinum_rematch": {
+      "name": "Gardenia",
+      "trainerKey": "gardenia",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "elesa_game_b2w2_pwt": {
+      "name": "Elesa",
+      "trainerKey": "elesa",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "burgh_game_b2w2_pwt": {
+      "name": "Burgh",
+      "trainerKey": "burgh",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "clay_game_b2w2_pwt": {
+      "name": "Clay",
+      "trainerKey": "clay",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "skyla_game_b2w2_pwt": {
+      "name": "Skyla",
+      "trainerKey": "skyla",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "cheren_game_b2w2_pwt": {
+      "name": "Cheren",
+      "trainerKey": "cheren",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    },
+    "brycen_game_b2w2_pwt": {
+      "name": "Brycen",
+      "trainerKey": "brycen",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false,
+      "newCandidate": true
+    },
+    "alder_game_b2w2_pwt": {
+      "name": "Alder",
+      "trainerKey": "alder",
+      "content": "Black 2/White 2",
+      "moment": "Unova — jornada, Liga e PWT",
+      "generation": 5,
+      "apex": false
+    }
+  }
+}

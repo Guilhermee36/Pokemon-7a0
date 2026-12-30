@@ -1,0 +1,244 @@
+{
+  "batch": 13,
+  "migration": "202612300008_add_rosters_batch_13.sql",
+  "description": "28 momentos dos jogos de Alola, Galar e Paldea",
+  "replaces": [],
+  "moments": {
+    "nanu_game_sm_seafolk": {
+      "name": "Nanu",
+      "trainerKey": "nanu",
+      "content": "Sun/Moon",
+      "moment": "Alola — desafios das ilhas e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "mina_game_sm_poni": {
+      "name": "Mina",
+      "trainerKey": "mina",
+      "content": "Sun/Moon",
+      "moment": "Alola — desafios das ilhas e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "honey_game_ioa_dojo": {
+      "name": "Honey",
+      "trainerKey": "honey",
+      "content": "Sword/Shield Expansion Pass",
+      "moment": "Isle of Armor e Crown Tundra",
+      "generation": 8,
+      "apex": false
+    },
+    "kiawe_game_sun_royal_avenue": {
+      "name": "Kiawe",
+      "trainerKey": "kiawe",
+      "content": "Sun/Moon",
+      "moment": "Alola — desafios das ilhas e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "lana_game_sm_captain": {
+      "name": "Lana",
+      "trainerKey": "lana",
+      "content": "Sun/Moon",
+      "moment": "Alola — desafios das ilhas e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "mallow_game_moon_lush_jungle": {
+      "name": "Mallow",
+      "trainerKey": "mallow",
+      "content": "Sun/Moon",
+      "moment": "Alola — desafios das ilhas e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "ilima_game_usum_mina_trial": {
+      "name": "Ilima",
+      "trainerKey": "ilima",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "giovanni_game_us_rainbow_rocket": {
+      "name": "Giovanni",
+      "trainerKey": "giovanni",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "archie_game_usum_rainbow_rocket": {
+      "name": "Archie",
+      "trainerKey": "archie",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "maxie_game_usum_rainbow_rocket": {
+      "name": "Maxie",
+      "trainerKey": "maxie",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "cyrus_game_us_rainbow_rocket": {
+      "name": "Cyrus",
+      "trainerKey": "cyrus",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "ghetsis_game_us_rainbow_rocket": {
+      "name": "Ghetsis",
+      "trainerKey": "ghetsis",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "lysandre_game_um_rainbow_rocket": {
+      "name": "Lysandre",
+      "trainerKey": "lysandre",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "hala_game_sm_elite4_rematch": {
+      "name": "Hala",
+      "trainerKey": "hala",
+      "content": "Sun/Moon",
+      "moment": "Alola — desafios das ilhas e Liga",
+      "generation": 7,
+      "apex": false
+    },
+    "guzma_game_usum_title": {
+      "name": "Guzma",
+      "trainerKey": "guzma",
+      "content": "Ultra Sun/Ultra Moon",
+      "moment": "Alola — Ultra Recon Squad e Rainbow Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "nessa_game_swsh_tournament": {
+      "name": "Nessa",
+      "trainerKey": "nessa",
+      "content": "Sword/Shield",
+      "moment": "Galar — Torneio dos Campeões",
+      "generation": 8,
+      "apex": false,
+      "newCandidate": true
+    },
+    "kabu_game_swsh_tournament": {
+      "name": "Kabu",
+      "trainerKey": "kabu",
+      "content": "Sword/Shield",
+      "moment": "Galar — Torneio dos Campeões",
+      "generation": 8,
+      "apex": false,
+      "newCandidate": true
+    },
+    "bea_game_sword_tournament": {
+      "name": "Bea",
+      "trainerKey": "bea",
+      "content": "Sword/Shield",
+      "moment": "Galar — Torneio dos Campeões",
+      "generation": 8,
+      "apex": false,
+      "newCandidate": true
+    },
+    "allister_game_shield_tournament": {
+      "name": "Allister",
+      "trainerKey": "allister",
+      "content": "Sword/Shield",
+      "moment": "Galar — Torneio dos Campeões",
+      "generation": 8,
+      "apex": false,
+      "newCandidate": true
+    },
+    "raihan_game_swsh_tournament": {
+      "name": "Raihan",
+      "trainerKey": "raihan",
+      "content": "Sword/Shield",
+      "moment": "Galar — Torneio dos Campeões",
+      "generation": 8,
+      "apex": false,
+      "newCandidate": true
+    },
+    "bede_game_swsh_tournament": {
+      "name": "Bede",
+      "trainerKey": "bede",
+      "content": "Sword/Shield",
+      "moment": "Galar — Torneio dos Campeões",
+      "generation": 8,
+      "apex": false,
+      "newCandidate": true
+    },
+    "marnie_game_swsh_tournament": {
+      "name": "Marnie",
+      "trainerKey": "marnie",
+      "content": "Sword/Shield",
+      "moment": "Galar — Torneio dos Campeões",
+      "generation": 8,
+      "apex": false,
+      "newCandidate": true
+    },
+    "katy_game_sv_rematch": {
+      "name": "Katy",
+      "trainerKey": "katy",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — revanches dos ginásios",
+      "generation": 9,
+      "apex": false,
+      "newCandidate": true
+    },
+    "brassius_game_sv_rematch": {
+      "name": "Brassius",
+      "trainerKey": "brassius",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — revanches dos ginásios",
+      "generation": 9,
+      "apex": false,
+      "newCandidate": true
+    },
+    "kofu_game_sv_rematch": {
+      "name": "Kofu",
+      "trainerKey": "kofu",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — revanches dos ginásios",
+      "generation": 9,
+      "apex": false,
+      "newCandidate": true
+    },
+    "nemona_game_sv_champion": {
+      "name": "Nemona",
+      "trainerKey": "nemona",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "larry_game_sv_elite4": {
+      "name": "Larry",
+      "trainerKey": "larry",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — Elite dos Quatro",
+      "generation": 9,
+      "apex": false,
+      "newCandidate": true
+    },
+    "kieran_game_sv_dreaded_den": {
+      "name": "Kieran",
+      "trainerKey": "kieran",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami — The Teal Mask",
+      "generation": 9,
+      "apex": false,
+      "newCandidate": true
+    }
+  }
+}
