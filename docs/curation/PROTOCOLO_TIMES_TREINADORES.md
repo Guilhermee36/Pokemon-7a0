@@ -23,11 +23,17 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de a
 | 11 | Revanches de Kanto, Johto e Hoenn e cinco nomes novos | 30 | 168 | APROVADO | `lote_11_roster_progress.csv` e `lote_11_roster_slots.csv` |
 | 12 | Torneio Mundial Pokémon, Hisui, Kalos e Sinnoh | 27 | 144 | APROVADO | `lote_12_roster_progress.csv` e `lote_12_roster_slots.csv` |
 | 13 | Alola, Galar, Paldea e Equipe Rainbow Rocket | 28 | 135 | APROVADO | `lote_13_roster_progress.csv` e `lote_13_roster_slots.csv` |
+| 14 | Anime de Kanto a Battle Frontier | 27 | 113 | APROVADO | `lote_14_roster_progress.csv` e `lote_14_roster_slots.csv` |
+| 15 | Anime de Sinnoh, Unova e Kalos | 26 | 113 | APROVADO | `lote_15_roster_progress.csv` e `lote_15_roster_slots.csv` |
+| 16 | Anime de Alola, Journeys e Horizons | 22 | 97 | APROVADO | `lote_16_roster_progress.csv` e `lote_16_roster_slots.csv` |
+| 17 | Pokémon Colosseum e XD: Gale of Darkness | 30 | 165 | APROVADO | `lote_17_roster_progress.csv` e `lote_17_roster_slots.csv` |
+| 18 | Pokémon Battle Revolution e Pokémon GO | 30 | 171 | APROVADO | `lote_18_roster_progress.csv` e `lote_18_roster_slots.csv` |
+| 19 | Pokémon Conquest e Pokémon Ranger | 20 | 103 | APROVADO | `lote_19_roster_progress.csv` e `lote_19_roster_slots.csv` |
 
 - Cada lote novo é um par `lote_NN_roster_progress.csv` e `lote_NN_roster_slots.csv`. O validador lê todos os pares da pasta.
 - Planilha do lote 1: `outputs/ash-roster-curation-20261110/ash_ketchum_10_momentos_lote_01.xlsx`, gerada por `tools/catalog/build_ash_roster_tracker.mjs`.
-- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. Do lote 3: `outputs/lote-03-curadoria/curadoria_lote_03.xlsx`. Do lote 4: `outputs/lote-04-curadoria/curadoria_lote_04.xlsx`. Do lote 5: `outputs/lote-05-curadoria/curadoria_lote_05.xlsx`. Do lote 6: `outputs/lote-06-curadoria/curadoria_lote_06.xlsx`. Do lote 7: `outputs/lote-07-curadoria/curadoria_lote_07.xlsx`. Do lote 8: `outputs/lote-08-curadoria/curadoria_lote_08.xlsx`. Do lote 9: `outputs/lote-09-curadoria/curadoria_lote_09.xlsx`. Do lote 10: `outputs/lote-10-curadoria/curadoria_lote_10.xlsx`. Os lotes 11, 12 e 13 seguem o mesmo padrão de pasta e nome. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
-- Migrações: os lotes 1 a 6 foram aplicados no Supabase em 29/12/2026, e os lotes 7 e 8 em 30/12/2026. Os lotes 9 a 13 estão aprovados e ainda não foram aplicados.
+- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. Do lote 3: `outputs/lote-03-curadoria/curadoria_lote_03.xlsx`. Do lote 4: `outputs/lote-04-curadoria/curadoria_lote_04.xlsx`. Do lote 5: `outputs/lote-05-curadoria/curadoria_lote_05.xlsx`. Do lote 6: `outputs/lote-06-curadoria/curadoria_lote_06.xlsx`. Do lote 7: `outputs/lote-07-curadoria/curadoria_lote_07.xlsx`. Do lote 8: `outputs/lote-08-curadoria/curadoria_lote_08.xlsx`. Do lote 9: `outputs/lote-09-curadoria/curadoria_lote_09.xlsx`. Do lote 10: `outputs/lote-10-curadoria/curadoria_lote_10.xlsx`. Os lotes 11 a 19 seguem o mesmo padrão de pasta e nome. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
+- Migrações: os lotes 1 a 6 foram aplicados no Supabase em 29/12/2026, e os lotes 7 a 13 em 30/12/2026. Os lotes 14 a 19 estão aprovados e ainda não foram aplicados.
 - Treinadores substituídos: `ash-kanto` e `ash-journeys` ficam com status `rejected`, sem apagar os elencos. A lista está em `tools/database/seed/retiredTrainers.ts`, usada pela migração e pelo seed.
 - Passivas: Bulbasaur, Squirtle e Lapras do lote 1 herdam as passivas de `ash-kanto`. Bayleef continua sem passiva.
 - Sorteio: o jogo escolhe primeiro o treinador e depois o momento. Cadastrar mais momentos de alguém não aumenta a frequência dessa pessoa.
@@ -41,6 +47,8 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de a
 - Correção de 30/12/2026: no lote 7, o Pokémon 2 da Shauntal passou de "Jellicent Male" para "Jellicent". O nome da espécie deve ser igual ao nome oficial em inglês da PokeAPI.
 - Lote 9: redução de 1 ponto por atributo em Gladion, Ryuki, Mira e Riley. Um time de cinco Pokémon com média de 90,5 ou mais nunca é sorteado.
 - Lote 10: redução por atributo de 1 ponto em Gwynn e Philippe, 2 em Griselle e Zinnia, e 3 em Lebanne, pelo mesmo motivo do lote 9.
+- Fonte ampliada em 30/12/2026, por escolha da pessoa: a partir do lote 14 entram também anime e spin-offs. A regra anterior, só com jogos principais, vale para os lotes 5 a 13.
+- Nomes iguais de pessoas diferentes: como o sorteio agrupa pelo nome, o segundo recebe um complemento entre parênteses. Exemplo: "Jackson" é o do anime (lote 14) e "Jackson (Pokétopia)" é o de Battle Revolution (lote 18).
 - Um time com três Pokémon e média acima de 82 não entra em nenhuma faixa de adversários, porque oitavas e quartas exigem quatro.
 
 ## Ordem obrigatória do trabalho
@@ -118,7 +126,9 @@ O bônus mede só o que o Pokémon fez na batalha registrada em `battle`:
 
 Registrar em `notes` os adversários vencidos ou, sem vitórias, para quem o Pokémon perdeu.
 
-Exceção: `ash_anime_kanto_indigo` foi aprovado antes desta regra, como campanha sem batalha única, e mantém seus valores. Ainda não há regra de contagem para campanhas; definir com o usuário antes de curar outra.
+Exceção: `ash_anime_kanto_indigo` foi aprovado antes desta regra, como campanha sem batalha única, e mantém seus valores.
+
+Campanhas: quando o time não tem uma batalha única e é montado a partir de vários episódios, o bônus é 0 para todos os Pokémon. As notas devem dizer que é uma campanha e de quais episódios o time vem. Regra aprovada com o lote 16 em 30/12/2026.
 
 O rating mede capacidade de batalha. Confiabilidade narrativa, obediência ou instabilidade devem ficar nas notas. Exemplo: o Charizard de Kanto pode ter capacidade alta e baixa confiabilidade por desobediência.
 

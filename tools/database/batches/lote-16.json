@@ -1,0 +1,185 @@
+{
+  "batch": 16,
+  "migration": "202612300011_add_rosters_batch_16.sql",
+  "description": "22 momentos do anime, de Alola a Paldea",
+  "replaces": [],
+  "moments": {
+    "kukui_anime_manalo_ash": {
+      "name": "Professor Kukui",
+      "trainerKey": "kukui",
+      "content": "Sun & Moon",
+      "moment": "Liga Manalo",
+      "generation": 7,
+      "apex": false
+    },
+    "ash_anime_manalo_kukui": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Sun & Moon",
+      "moment": "Liga Manalo — Exibição",
+      "generation": 7,
+      "apex": false,
+      "newCandidate": true
+    },
+    "leon_anime_masters_ash": {
+      "name": "Leon",
+      "trainerKey": "leon",
+      "content": "Journeys",
+      "moment": "World Coronation Series",
+      "generation": 8,
+      "apex": false
+    },
+    "lusamine_anime_ultradeep": {
+      "name": "Lusamine",
+      "trainerKey": "lusamine",
+      "content": "Sun & Moon",
+      "moment": "Escola Pokémon e desafios das ilhas",
+      "generation": 7,
+      "apex": false
+    },
+    "gladion_anime_manalo": {
+      "name": "Gladion",
+      "trainerKey": "gladion",
+      "content": "Sun & Moon",
+      "moment": "Liga Manalo",
+      "generation": 7,
+      "apex": false
+    },
+    "paul_anime_journeys_ash": {
+      "name": "Paul",
+      "trainerKey": "paul",
+      "content": "Journeys",
+      "moment": "World Coronation Series",
+      "generation": 8,
+      "apex": false
+    },
+    "goh_anime_project_mew": {
+      "name": "Goh",
+      "trainerKey": "goh",
+      "content": "Journeys",
+      "moment": "Project Mew e laboratório Cerise",
+      "generation": 8,
+      "apex": false
+    },
+    "gary_anime_project_mew": {
+      "name": "Gary Oak",
+      "trainerKey": "gary",
+      "content": "Journeys",
+      "moment": "Project Mew e laboratório Cerise",
+      "generation": 8,
+      "apex": false
+    },
+    "horace_anime_project_mew": {
+      "name": "Horace",
+      "trainerKey": "horace",
+      "content": "Journeys",
+      "moment": "Project Mew e laboratório Cerise",
+      "generation": 8,
+      "apex": false
+    },
+    "liko_anime_laqua": {
+      "name": "Liko",
+      "trainerKey": "liko",
+      "content": "Horizons",
+      "moment": "Rising Volt Tacklers",
+      "generation": 9,
+      "apex": false
+    },
+    "roy_anime_explorers_base": {
+      "name": "Roy",
+      "trainerKey": "roy",
+      "content": "Horizons",
+      "moment": "Rising Volt Tacklers",
+      "generation": 9,
+      "apex": false
+    },
+    "dot_anime_gimmighoul": {
+      "name": "Dot",
+      "trainerKey": "dot",
+      "content": "Horizons",
+      "moment": "Rising Volt Tacklers",
+      "generation": 9,
+      "apex": false
+    },
+    "spinel_anime_explorers": {
+      "name": "Spinel",
+      "trainerKey": "spinel",
+      "content": "Horizons",
+      "moment": "Explorers e Laqua",
+      "generation": 9,
+      "apex": false
+    },
+    "diana_anime_horizons": {
+      "name": "Diana",
+      "trainerKey": "diana",
+      "content": "Horizons",
+      "moment": "Explorers e Laqua",
+      "generation": 9,
+      "apex": false
+    },
+    "indi_anime_explorers": {
+      "name": "Indi",
+      "trainerKey": "indi",
+      "content": "Horizons",
+      "moment": "Explorers e Laqua",
+      "generation": 9,
+      "apex": false
+    },
+    "rubina_anime_explorers": {
+      "name": "Rubina",
+      "trainerKey": "rubina",
+      "content": "Horizons",
+      "moment": "Explorers e Laqua",
+      "generation": 9,
+      "apex": false
+    },
+    "lucius_anime_six_heroes": {
+      "name": "Lucius",
+      "trainerKey": "lucius",
+      "content": "Horizons",
+      "moment": "Explorers e Laqua",
+      "generation": 9,
+      "apex": false
+    },
+    "ilima_anime_manalo": {
+      "name": "Ilima",
+      "trainerKey": "ilima",
+      "content": "Sun & Moon",
+      "moment": "Liga Manalo",
+      "generation": 7,
+      "apex": false
+    },
+    "acerola_anime_manalo": {
+      "name": "Acerola",
+      "trainerKey": "acerola",
+      "content": "Sun & Moon",
+      "moment": "Liga Manalo",
+      "generation": 7,
+      "apex": false
+    },
+    "sophocles_anime_guardians": {
+      "name": "Sophocles",
+      "trainerKey": "sophocles",
+      "content": "Sun & Moon",
+      "moment": "Escola Pokémon e desafios das ilhas",
+      "generation": 7,
+      "apex": false
+    },
+    "lana_anime_guardians": {
+      "name": "Lana",
+      "trainerKey": "lana",
+      "content": "Sun & Moon",
+      "moment": "Escola Pokémon e desafios das ilhas",
+      "generation": 7,
+      "apex": false
+    },
+    "lillie_anime_alola": {
+      "name": "Lillie",
+      "trainerKey": "lillie",
+      "content": "Sun & Moon",
+      "moment": "Escola Pokémon e desafios das ilhas",
+      "generation": 7,
+      "apex": false
+    }
+  }
+}

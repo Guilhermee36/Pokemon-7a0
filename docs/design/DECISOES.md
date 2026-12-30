@@ -10,7 +10,7 @@ Registro das regras que valem no motor (`app/src/engine/`). Onde este arquivo e 
 
 ## Catálogo
 
-- São 305 momentos de treinadores, dos lotes 1 a 13 e dos 12 times antigos em uso (30/12/2026). Não há tamanho fixo: o catálogo cresce por lotes, e cada lote só entra depois de aprovado.
+- São 460 momentos de treinadores, dos lotes 1 a 19 e dos 12 times antigos em uso (30/12/2026). Não há tamanho fixo: o catálogo cresce por lotes, e cada lote só entra depois de aprovado.
 - A cada lote, a chance de título é medida de novo. Os números ficam em `BALANCEAMENTO.md`.
 
 ## Campanha

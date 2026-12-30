@@ -1,0 +1,258 @@
+{
+  "batch": 17,
+  "migration": "202612300012_add_rosters_batch_17.sql",
+  "description": "30 momentos de Pokémon Colosseum e XD",
+  "replaces": [],
+  "moments": {
+    "evice_game_colosseum_tower": {
+      "name": "Evice",
+      "trainerKey": "evice",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "nascour_game_colosseum_tower": {
+      "name": "Nascour",
+      "trainerKey": "nascour",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "gonzap_game_colosseum_hideout": {
+      "name": "Gonzap",
+      "trainerKey": "gonzap",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "gonzap_game_xd_orre": {
+      "name": "Gonzap",
+      "trainerKey": "gonzap",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "miror_b_game_colosseum_pyrite": {
+      "name": "Miror B.",
+      "trainerKey": "miror_b",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "dakim_game_colosseum_deep": {
+      "name": "Dakim",
+      "trainerKey": "dakim",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "venus_game_colosseum_deep": {
+      "name": "Venus",
+      "trainerKey": "venus",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "ein_game_colosseum_lab": {
+      "name": "Ein",
+      "trainerKey": "ein",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "fein_game_colosseum_outskirt": {
+      "name": "Fein",
+      "trainerKey": "fein",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "agnol_game_colosseum_deep": {
+      "name": "Agnol",
+      "trainerKey": "agnol",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "justy_game_colosseum_pregym": {
+      "name": "Justy",
+      "trainerKey": "justy",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "mirakle_b_game_colosseum_pyrite": {
+      "name": "Mirakle B.",
+      "trainerKey": "mirakle_b",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "skrub_game_colosseum_hideout": {
+      "name": "Skrub",
+      "trainerKey": "skrub",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "agrev_game_colosseum_hideout": {
+      "name": "Agrev",
+      "trainerKey": "agrev",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "verde_game_colosseum_hideout": {
+      "name": "Verde",
+      "trainerKey": "verde",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "rosso_game_colosseum_hideout": {
+      "name": "Rosso",
+      "trainerKey": "rosso",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "bluno_game_colosseum_hideout": {
+      "name": "Bluno",
+      "trainerKey": "bluno",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "somek_game_colosseum_mt_battle": {
+      "name": "Somek",
+      "trainerKey": "somek",
+      "content": "Pokémon Colosseum",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "greevil_game_xd_citadark": {
+      "name": "Greevil",
+      "trainerKey": "greevil",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "eldes_game_xd_orre": {
+      "name": "Eldes",
+      "trainerKey": "eldes",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "ardos_game_xd_orre": {
+      "name": "Ardos",
+      "trainerKey": "ardos",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "lovrina_game_xd_orre": {
+      "name": "Lovrina",
+      "trainerKey": "lovrina",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "snattle_game_xd_orre": {
+      "name": "Snattle",
+      "trainerKey": "snattle",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "gorigan_game_xd_orre": {
+      "name": "Gorigan",
+      "trainerKey": "gorigan",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "chobin_game_xd_orre": {
+      "name": "Chobin",
+      "trainerKey": "chobin",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false
+    },
+    "biden_game_xd_orre": {
+      "name": "Biden",
+      "trainerKey": "biden",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "jedo_game_xd_orre": {
+      "name": "Jedo",
+      "trainerKey": "jedo",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "wakin_game_xd_orre": {
+      "name": "Wakin",
+      "trainerKey": "wakin",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "eagun_game_xd_hq_lab": {
+      "name": "Eagun",
+      "trainerKey": "eagun",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "battlus_game_xd_mt_battle": {
+      "name": "Battlus",
+      "trainerKey": "battlus",
+      "content": "Pokémon XD: Gale of Darkness",
+      "moment": "Orre",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    }
+  }
+}

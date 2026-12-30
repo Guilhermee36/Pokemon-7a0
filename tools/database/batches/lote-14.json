@@ -1,0 +1,229 @@
+{
+  "batch": 14,
+  "migration": "202612300009_add_rosters_batch_14.sql",
+  "description": "27 momentos do anime, de Kanto a Hoenn",
+  "replaces": [],
+  "moments": {
+    "mandi_anime_indigo_ash": {
+      "name": "Mandi",
+      "trainerKey": "mandi",
+      "content": "The Beginning",
+      "moment": "Kanto e Liga Índigo",
+      "generation": 1,
+      "apex": false
+    },
+    "jeanette_anime_indigo_ash": {
+      "name": "Jeanette Fisher",
+      "trainerKey": "jeanette",
+      "content": "The Beginning",
+      "moment": "Kanto e Liga Índigo",
+      "generation": 1,
+      "apex": false
+    },
+    "giovanni_anime_viridian_gym": {
+      "name": "Giovanni",
+      "trainerKey": "giovanni",
+      "content": "The Beginning",
+      "moment": "Kanto e Liga Índigo",
+      "generation": 1,
+      "apex": false
+    },
+    "aj_anime_kanto_ash": {
+      "name": "A.J.",
+      "trainerKey": "aj",
+      "content": "The Beginning",
+      "moment": "Kanto e Liga Índigo",
+      "generation": 1,
+      "apex": false
+    },
+    "danny_anime_navel_ash": {
+      "name": "Danny",
+      "trainerKey": "danny",
+      "content": "The Beginning",
+      "moment": "Ilhas Laranja",
+      "generation": 1,
+      "apex": false
+    },
+    "rudy_anime_trovita_ash": {
+      "name": "Rudy",
+      "trainerKey": "rudy",
+      "content": "The Beginning",
+      "moment": "Ilhas Laranja",
+      "generation": 1,
+      "apex": false
+    },
+    "tracey_anime_orange_journey": {
+      "name": "Tracey Sketchit",
+      "trainerKey": "tracey",
+      "content": "The Beginning",
+      "moment": "Ilhas Laranja",
+      "generation": 1,
+      "apex": false
+    },
+    "harrison_anime_silver_ash": {
+      "name": "Harrison",
+      "trainerKey": "harrison",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "ash_anime_johto_harrison": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Gold and Silver",
+      "moment": "Conferência Prata — Quartas de final",
+      "generation": 2,
+      "apex": false,
+      "newCandidate": true
+    },
+    "macy_anime_silver_ash": {
+      "name": "Macy",
+      "trainerKey": "macy",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "jackson_anime_silver_ash": {
+      "name": "Jackson",
+      "trainerKey": "jackson",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "misty_anime_whirl_cup": {
+      "name": "Misty",
+      "trainerKey": "misty",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "trinity_anime_whirl_cup": {
+      "name": "Trinity",
+      "trainerKey": "trinity",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false,
+      "newCandidate": true
+    },
+    "falkner_anime_violet_ash": {
+      "name": "Falkner",
+      "trainerKey": "falkner",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "casey_anime_johto_ash": {
+      "name": "Casey",
+      "trainerKey": "casey",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "butch_cassidy_anime_johto": {
+      "name": "Butch & Cassidy",
+      "trainerKey": "butch_cassidy",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false,
+      "newCandidate": true
+    },
+    "brock_anime_johto_journey": {
+      "name": "Brock",
+      "trainerKey": "brock",
+      "content": "Gold and Silver",
+      "moment": "Johto e Conferência Prata",
+      "generation": 2,
+      "apex": false
+    },
+    "katie_anime_hoenn_ash": {
+      "name": "Katie",
+      "trainerKey": "katie",
+      "content": "Ruby and Sapphire",
+      "moment": "Hoenn e Grande Festival",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "morrison_anime_hoenn_ash": {
+      "name": "Morrison",
+      "trainerKey": "morrison",
+      "content": "Ruby and Sapphire",
+      "moment": "Hoenn e Grande Festival",
+      "generation": 3,
+      "apex": false
+    },
+    "juan_anime_sootopolis_ash": {
+      "name": "Juan",
+      "trainerKey": "juan",
+      "content": "Ruby and Sapphire",
+      "moment": "Hoenn e Grande Festival",
+      "generation": 3,
+      "apex": false
+    },
+    "may_anime_hoenn_festival": {
+      "name": "May",
+      "trainerKey": "may",
+      "content": "Ruby and Sapphire",
+      "moment": "Hoenn e Grande Festival",
+      "generation": 3,
+      "apex": false
+    },
+    "jessie_james_anime_hoenn": {
+      "name": "Jessie & James",
+      "trainerKey": "jessie_james",
+      "content": "Ruby and Sapphire",
+      "moment": "Hoenn e Grande Festival",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "spenser_anime_frontier_ash": {
+      "name": "Spenser",
+      "trainerKey": "spenser",
+      "content": "Ruby and Sapphire",
+      "moment": "Battle Frontier de Kanto",
+      "generation": 3,
+      "apex": false
+    },
+    "drew_anime_kanto_festival": {
+      "name": "Drew",
+      "trainerKey": "drew",
+      "content": "Ruby and Sapphire",
+      "moment": "Battle Frontier de Kanto",
+      "generation": 3,
+      "apex": false
+    },
+    "may_anime_kanto_festival": {
+      "name": "May",
+      "trainerKey": "may",
+      "content": "Ruby and Sapphire",
+      "moment": "Battle Frontier de Kanto",
+      "generation": 3,
+      "apex": false
+    },
+    "harley_anime_kanto_festival": {
+      "name": "Harley",
+      "trainerKey": "harley",
+      "content": "Ruby and Sapphire",
+      "moment": "Battle Frontier de Kanto",
+      "generation": 3,
+      "apex": false
+    },
+    "solidad_anime_kanto_festival": {
+      "name": "Solidad",
+      "trainerKey": "solidad",
+      "content": "Ruby and Sapphire",
+      "moment": "Battle Frontier de Kanto",
+      "generation": 3,
+      "apex": false
+    }
+  }
+}

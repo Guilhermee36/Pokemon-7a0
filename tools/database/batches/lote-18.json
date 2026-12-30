@@ -1,0 +1,265 @@
+{
+  "batch": 18,
+  "migration": "202612300013_add_rosters_batch_18.sql",
+  "description": "30 momentos de Pokémon Battle Revolution e GO",
+  "replaces": [],
+  "moments": {
+    "taylor_game_pbr_championship": {
+      "name": "Taylor",
+      "trainerKey": "taylor",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "rosie_game_pbr_championship": {
+      "name": "Rosie",
+      "trainerKey": "rosie",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "voldon_game_pbr_championship": {
+      "name": "Voldon",
+      "trainerKey": "voldon",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "terrell_game_pbr_championship": {
+      "name": "Terrell",
+      "trainerKey": "terrell",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "dusty_game_pbr_championship": {
+      "name": "Dusty",
+      "trainerKey": "dusty",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "marina_game_pbr_waterfall": {
+      "name": "Marina",
+      "trainerKey": "marina",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "joe_game_pbr_masters_1": {
+      "name": "Joe",
+      "trainerKey": "joe",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "joe_game_pbr_masters_5": {
+      "name": "Joe",
+      "trainerKey": "joe",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia — Masters Battle 5",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "sashay_game_pbr_masters_2": {
+      "name": "Sashay",
+      "trainerKey": "sashay",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "sashay_game_pbr_masters_6": {
+      "name": "Sashay",
+      "trainerKey": "sashay",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia — Masters Battle 6",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "kruger_game_pbr_masters_3": {
+      "name": "Kruger",
+      "trainerKey": "kruger",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "kruger_game_pbr_masters_7": {
+      "name": "Kruger",
+      "trainerKey": "kruger",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia — Masters Battle 7",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "mysterial_game_pbr_masters_4": {
+      "name": "Mysterial",
+      "trainerKey": "mysterial",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false
+    },
+    "mysterial_game_pbr_masters_8_palkia": {
+      "name": "Mysterial",
+      "trainerKey": "mysterial",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia — Masters Battle 8 (Palkia)",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "mysterial_game_pbr_masters_8_dialga": {
+      "name": "Mysterial",
+      "trainerKey": "mysterial",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia — Masters Battle 8 (Dialga)",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "kaitlyn_game_pbr_masters_5": {
+      "name": "Kaitlyn",
+      "trainerKey": "kaitlyn",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "lonnie_game_pbr_masters_7": {
+      "name": "Lonnie",
+      "trainerKey": "lonnie",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "cortney_game_pbr_masters_8": {
+      "name": "Cortney",
+      "trainerKey": "cortney",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "jackson_game_pbr_masters_5": {
+      "name": "Jackson (Pokétopia)",
+      "trainerKey": "jackson_pbr",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "ryan_game_pbr_masters_8": {
+      "name": "Ryan",
+      "trainerKey": "ryan",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "preston_game_pbr_masters_7": {
+      "name": "Preston",
+      "trainerKey": "preston",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "tiffany_game_pbr_masters_6": {
+      "name": "Tiffany",
+      "trainerKey": "tiffany",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "kaden_game_pbr_masters_4": {
+      "name": "Kaden",
+      "trainerKey": "kaden",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "monica_game_pbr_masters_6": {
+      "name": "Monica",
+      "trainerKey": "monica",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "keira_game_pbr_masters_4": {
+      "name": "Keira",
+      "trainerKey": "keira",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "jonathan_game_pbr_masters_3": {
+      "name": "Jonathan",
+      "trainerKey": "jonathan",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "joy_game_pbr_masters_2": {
+      "name": "Joy",
+      "trainerKey": "joy",
+      "content": "Pokémon Battle Revolution",
+      "moment": "Pokétopia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "blanche_game_go_great": {
+      "name": "Blanche",
+      "trainerKey": "blanche",
+      "content": "Pokémon GO",
+      "moment": "Equipes e Team GO Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "candela_game_go_great": {
+      "name": "Candela",
+      "trainerKey": "candela",
+      "content": "Pokémon GO",
+      "moment": "Equipes e Team GO Rocket",
+      "generation": 7,
+      "apex": false
+    },
+    "spark_game_go_great": {
+      "name": "Spark",
+      "trainerKey": "spark",
+      "content": "Pokémon GO",
+      "moment": "Equipes e Team GO Rocket",
+      "generation": 7,
+      "apex": false
+    }
+  }
+}

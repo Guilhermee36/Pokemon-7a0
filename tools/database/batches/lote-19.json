@@ -1,0 +1,171 @@
+{
+  "batch": 19,
+  "migration": "202612300014_add_rosters_batch_19.sql",
+  "description": "20 momentos de Pokémon Conquest e Ranger",
+  "replaces": [],
+  "moments": {
+    "hideyoshi_conquest_ignis": {
+      "name": "Hideyoshi",
+      "trainerKey": "hideyoshi",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "motonari_conquest_greenleaf": {
+      "name": "Motonari",
+      "trainerKey": "motonari",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "motochika_conquest_fontaine": {
+      "name": "Motochika",
+      "trainerKey": "motochika",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "ginchiyo_conquest_violight": {
+      "name": "Ginchiyo",
+      "trainerKey": "ginchiyo",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "yoshimoto_conquest_chrysalia": {
+      "name": "Yoshimoto",
+      "trainerKey": "yoshimoto",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "yoshihiro_conquest_pugilis": {
+      "name": "Yoshihiro",
+      "trainerKey": "yoshihiro",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "kenshin_conquest_illusio": {
+      "name": "Kenshin",
+      "trainerKey": "kenshin",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "shingen_conquest_terrera": {
+      "name": "Shingen",
+      "trainerKey": "shingen",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "ujiyasu_conquest_cragspur": {
+      "name": "Ujiyasu",
+      "trainerKey": "ujiyasu",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "kotaro_conquest_yaksha": {
+      "name": "Kotarō",
+      "trainerKey": "kotaro",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "nene_conquest_viperia": {
+      "name": "Nene",
+      "trainerKey": "nene",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "masamune_conquest_avia": {
+      "name": "Masamune",
+      "trainerKey": "masamune",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "ieyasu_conquest_valora": {
+      "name": "Ieyasu",
+      "trainerKey": "ieyasu",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "no_conquest_spectra": {
+      "name": "Nō",
+      "trainerKey": "no",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "mitsuhide_conquest_nixtorm": {
+      "name": "Mitsuhide",
+      "trainerKey": "mitsuhide",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "nobunaga_conquest_dragnor": {
+      "name": "Nobunaga",
+      "trainerKey": "nobunaga",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei",
+      "generation": 5,
+      "apex": false
+    },
+    "nobunaga_conquest_final": {
+      "name": "Nobunaga",
+      "trainerKey": "nobunaga",
+      "content": "Pokémon Conquest",
+      "moment": "Ransei — batalha final",
+      "generation": 5,
+      "apex": false,
+      "newCandidate": true
+    },
+    "billy_ranger_gorock_base": {
+      "name": "Billy",
+      "trainerKey": "billy",
+      "content": "Pokémon Ranger",
+      "moment": "Fiore",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "clyde_ranger_gorock_base": {
+      "name": "Clyde",
+      "trainerKey": "clyde",
+      "content": "Pokémon Ranger",
+      "moment": "Fiore",
+      "generation": 3,
+      "apex": false,
+      "newCandidate": true
+    },
+    "ice_ranger_altru_tower": {
+      "name": "Ice",
+      "trainerKey": "ice",
+      "content": "Ranger: Shadows of Almia",
+      "moment": "Almia",
+      "generation": 4,
+      "apex": false
+    }
+  }
+}

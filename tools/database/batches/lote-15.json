@@ -1,0 +1,227 @@
+{
+  "batch": 15,
+  "migration": "202612300010_add_rosters_batch_15.sql",
+  "description": "26 momentos do anime, de Sinnoh a Kalos",
+  "replaces": [],
+  "moments": {
+    "sawyer_anime_kalos_ash": {
+      "name": "Sawyer",
+      "trainerKey": "sawyer",
+      "content": "XY",
+      "moment": "Kalos e Liga Lumiose",
+      "generation": 6,
+      "apex": false
+    },
+    "virgil_anime_unova_dino": {
+      "name": "Virgil",
+      "trainerKey": "virgil",
+      "content": "Black & White",
+      "moment": "Unova e Liga Vertress",
+      "generation": 5,
+      "apex": false
+    },
+    "zoey_anime_sinnoh_festival": {
+      "name": "Zoey",
+      "trainerKey": "zoey",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "dawn_anime_sinnoh_festival": {
+      "name": "Dawn",
+      "trainerKey": "dawn",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "jessilina_anime_sinnoh_festival": {
+      "name": "Jessilina",
+      "trainerKey": "jessilina",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "ursula_anime_sinnoh_festival": {
+      "name": "Ursula",
+      "trainerKey": "ursula",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "nando_anime_sinnoh_ash": {
+      "name": "Nando",
+      "trainerKey": "nando",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "conway_anime_sinnoh_ash": {
+      "name": "Conway",
+      "trainerKey": "conway",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "reggie_anime_veilstone_ash": {
+      "name": "Reggie",
+      "trainerKey": "reggie",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "candice_anime_snowpoint_ash": {
+      "name": "Candice",
+      "trainerKey": "candice",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh, Grande Festival e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "paul_anime_acuity_ash": {
+      "name": "Paul",
+      "trainerKey": "paul",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh — Lago Acuity",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "paul_anime_pyramid_brandon": {
+      "name": "Paul",
+      "trainerKey": "paul",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh — Pirâmide da Batalha",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "paul_anime_sinnoh_cynthia": {
+      "name": "Paul",
+      "trainerKey": "paul",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh — Desafio a Cynthia",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "paul_anime_oreburgh_roark": {
+      "name": "Paul",
+      "trainerKey": "paul",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh — Ginásio de Oreburgh",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "trip_anime_unova_ash": {
+      "name": "Trip",
+      "trainerKey": "trip",
+      "content": "Black & White",
+      "moment": "Unova e Liga Vertress",
+      "generation": 5,
+      "apex": false
+    },
+    "stephan_anime_unova_ash": {
+      "name": "Stephan",
+      "trainerKey": "stephan",
+      "content": "Black & White",
+      "moment": "Unova e Liga Vertress",
+      "generation": 5,
+      "apex": false
+    },
+    "roxie_anime_virbank_ash": {
+      "name": "Roxie",
+      "trainerKey": "roxie",
+      "content": "Black & White",
+      "moment": "Unova e Liga Vertress",
+      "generation": 5,
+      "apex": false
+    },
+    "wulfric_anime_snowbelle_ash": {
+      "name": "Wulfric",
+      "trainerKey": "wulfric",
+      "content": "XY",
+      "moment": "Kalos e Liga Lumiose",
+      "generation": 6,
+      "apex": false
+    },
+    "clemont_anime_lumiose_ash": {
+      "name": "Clemont",
+      "trainerKey": "clemont",
+      "content": "XY",
+      "moment": "Kalos e Liga Lumiose",
+      "generation": 6,
+      "apex": false
+    },
+    "sawyer_anime_kalos_rival": {
+      "name": "Sawyer",
+      "trainerKey": "sawyer",
+      "content": "XY",
+      "moment": "Kalos — Rivalidade com Ash",
+      "generation": 6,
+      "apex": false,
+      "newCandidate": true
+    },
+    "ash_anime_sinnoh_tobias": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Diamond and Pearl",
+      "moment": "Liga Lily of the Valley — Semifinal",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "ash_anime_kalos_sawyer": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "XY",
+      "moment": "Liga Lumiose — Semifinal",
+      "generation": 6,
+      "apex": false,
+      "newCandidate": true
+    },
+    "ash_anime_acuity_paul": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Diamond and Pearl",
+      "moment": "Sinnoh — Lago Acuity",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    },
+    "ash_anime_virbank_roxie": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Black & White",
+      "moment": "Unova — Ginásio de Virbank",
+      "generation": 5,
+      "apex": false,
+      "newCandidate": true
+    },
+    "ash_anime_unova_trip": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Black & White",
+      "moment": "Unova — Clube de Batalha",
+      "generation": 5,
+      "apex": false,
+      "newCandidate": true
+    },
+    "ash_anime_sinnoh_conway": {
+      "name": "Ash Ketchum",
+      "trainerKey": "ash",
+      "content": "Diamond and Pearl",
+      "moment": "Liga Lily of the Valley — Terceira rodada",
+      "generation": 4,
+      "apex": false,
+      "newCandidate": true
+    }
+  }
+}
