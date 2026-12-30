@@ -29,7 +29,7 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
       <div className="bg-[#FFFFFF] border border-[#D5CFB1] rounded-xl p-3 flex items-center justify-between shadow-xs">
         <div>
           <span className="text-xs font-black text-[#111111] uppercase tracking-wide">
-            Estádio da Liga Pokémon (Grid 3x2)
+            Estádio da Liga Pokémon <span className="hidden sm:inline">(Grid 3x2)</span>
           </span>
           <p className="text-[11px] text-[#736E58]">
             {movingPokemon
@@ -49,7 +49,7 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
       </div>
 
       {/* O Campo / Estádio */}
-      <div className="relative rounded-2xl overflow-hidden border-4 border-[#3D5A40] shadow-lg min-h-[460px] flex flex-col justify-center p-2 sm:p-4">
+      <div className="relative rounded-2xl overflow-hidden border-4 border-[#3D5A40] shadow-lg sm:min-h-[460px] flex flex-col justify-center p-2 sm:p-4">
         <div 
           className="absolute inset-0 bg-cover bg-center brightness-90 saturate-110"
           style={{ backgroundImage: `url('/stadium.jpg')` }}
@@ -71,7 +71,7 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
                 type="button"
                 key={idx}
                 onClick={() => onSlotClick(idx)}
-                className={`min-w-0 rounded-xl border-2 transition-all p-1.5 sm:p-2 flex flex-col items-center justify-between backdrop-blur-md cursor-pointer ${
+                className={`min-w-0 min-h-28 rounded-xl border-2 transition-all p-1.5 sm:p-2 flex flex-col items-center justify-between backdrop-blur-md cursor-pointer ${
                   isMoving
                     ? 'bg-[#1A251E]/85 border-amber-300 ring-2 ring-amber-400 shadow-md'
                     : poke && canFit
@@ -102,7 +102,7 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
 
                 {poke ? (
                   <div className="flex flex-col items-center text-center">
-                    <PokemonSprite src={poke.sprite} className="w-16 h-16 object-contain filter drop-shadow-md my-0.5" />
+                    <PokemonSprite src={poke.sprite} className="w-12 h-12 sm:w-16 sm:h-16 object-contain filter drop-shadow-md my-0.5" />
                     <p className="text-[11px] font-black text-white leading-tight">{poke.species}</p>
                     {poke.primaryRole === role && (
                       <span className="text-[8px] font-black text-amber-300 uppercase sm:tracking-widest mt-0.5">
@@ -123,7 +123,7 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
                   </div>
                 )}
 
-                <div className="w-full text-center">
+                <div className={`w-full text-center ${poke ? '' : 'hidden sm:block'}`}>
                   <span className="text-[9px] text-white/60 font-semibold">
                     {poke ? poke.roles.join(' / ') : role}
                   </span>

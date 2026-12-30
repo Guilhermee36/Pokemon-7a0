@@ -73,6 +73,7 @@ Para voltar a gravar, execute a migração do histórico de novo.
    Lote 3: `migrations/202612290004_add_rosters_batch_03.sql`.
    Lote 4: `migrations/202612290005_add_rosters_batch_04.sql`.
    Lote 5: `migrations/202612290006_add_rosters_batch_05.sql`.
+   Lote 6: `migrations/202612290008_add_rosters_batch_06.sql`.
    Aplique os lotes em ordem.
 4. Rode `npm run db:verify` de novo. Deve aparecer "Banco conferido".
 
@@ -88,7 +89,7 @@ update public.trainer_candidates set status = 'approved' where game_id in ('ash-
 commit;
 ```
 
-Os lotes 2 a 5 não trocam ninguém. Para tirar um deles do jogo sem apagar nada,
+Os lotes 2 a 6 não trocam ninguém. Para tirar um deles do jogo sem apagar nada,
 use os identificadores do mapa em `tools/database/batches/`. Exemplo do lote 2:
 
 ```sql
@@ -107,6 +108,14 @@ where game_id in (
 );
 ```
 
+## Corrigir os textos das habilidades
+
+Em um banco que já tinha elencos, execute
+`migrations/202612290007_fix_passive_descriptions.sql` uma vez, da mesma forma que
+um lote. Ele troca só a descrição das habilidades de suporte; os bônus não mudam.
+Os textos ficam em `tools/database/seed/*.ts`, sem números: a tela já mostra o
+bônus em pontos a partir do campo `value`.
+
 ## Preparar um lote novo
 
 1. A curadoria grava um par de arquivos em `data/curation/`, terminados em
@@ -116,9 +125,13 @@ where game_id in (
    migração. Em `replaces` ficam as versões antigas que saem do jogo,
    com o motivo em `tools/database/seed/retiredTrainers.ts`. Em
    `inheritPassivesFrom` fica o elenco antigo que empresta as passivas. Use
-   `"newCandidate": true` quando o candidato ainda não existir.
+   `"newCandidate": true` quando o candidato ainda não existir. O jogo reconhece o
+   treinador pelo nome: use o mesmo dos momentos que ele já tem. Se o candidato
+   estiver no banco com outro nome, corrija `seed/candidates.csv` e ponha o nome
+   antigo em `renamedFrom`.
 3. Formas especiais novas precisam do número do sprite em
-   `tools/database/form_sprites.json`.
+   `tools/database/form_sprites.json`. Espécies sem GIF na PokeAPI entram em
+   `tools/database/static_sprites.json` e usam a imagem parada.
 4. Gere e teste, a partir da raiz do projeto:
 
 ```powershell

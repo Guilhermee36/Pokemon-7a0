@@ -5,7 +5,7 @@ import { createCampaign, getAutoLineup, playRound } from '../../app/src/engine/c
 import { DIFFICULTY_CONFIG, SUPPORT_CONFIG } from '../../app/src/engine/config.ts'
 import * as draft from '../../app/src/engine/draft.ts'
 import { createSeededRng } from '../../app/src/engine/rng.ts'
-import { loadCuration } from '../database/lib/curation.mjs'
+import { loadBatches, loadCuration } from '../database/lib/curation.mjs'
 import { EXPANDED_TRAINER_ROSTER } from '../database/seed/expandedTrainers.ts'
 import { RETIRED_TRAINERS } from '../database/seed/retiredTrainers.ts'
 import { POKEMON_DATASET } from '../database/seed/trainers.ts'
@@ -39,9 +39,11 @@ async function loadCatalog() {
   const passives = Object.fromEntries(POKEMON_DATASET.find((trainer) => trainer.id === 'ash-kanto').roster
     .map((pokemon) => [pokemon.species, pokemon.passive]))
   const { progress, slots } = await loadCuration()
+  // O nome que vai para o banco é o do mapa do lote; o do CSV é o reserva.
+  const batchMoments = Object.assign({}, ...(await loadBatches()).map((batch) => batch.moments))
   const curated = progress.filter((row) => row.status === 'APROVADO').map((row) => ({
     id: row.trainer_moment_id,
-    trainerName: row.trainer_name.split(' — ')[0],
+    trainerName: batchMoments[row.trainer_moment_id]?.name ?? row.trainer_name.split(' — ')[0],
     roster: slots.filter((slot) => slot.trainer_moment_id === row.trainer_moment_id).map((slot) => ({
       id: Number(slot.pokedex_id),
       species: slot.species,
@@ -63,7 +65,7 @@ async function loadCatalog() {
 function draftTeam(catalog, formation, runSeed, rng, onDraw) {
   let state = draft.startDraft(catalog, formation, runSeed)
   let seenDraws = 0
-  for (let step = 0; step < 100 && !draft.isDraftComplete(state); step += 1) {
+  for (let step = 0; step < 1000 && !draft.isDraftComplete(state); step += 1) {
     if (state.draws > seenDraws) { onDraw(state.current); seenDraws = state.draws }
     if (draft.isDraftStuck(state, catalog)) { state = draft.forceDraw(state, catalog); continue }
     const options = draft.getRosterCandidates(state.current).flatMap((pokemon) => formation.slots

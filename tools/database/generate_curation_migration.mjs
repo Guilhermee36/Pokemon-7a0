@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import {
-  candidateKey, loadBatches, loadCandidates, loadCuration, loadFormSprites, migrationsDir,
+  candidateKey, loadBatches, loadCandidates, loadCuration, loadFormSprites, loadStaticSprites, migrationsDir,
 } from './lib/curation.mjs'
 import { POKEMON_DATASET } from './seed/trainers.ts'
 import { EXPANDED_TRAINER_ROSTER } from './seed/expandedTrainers.ts'
@@ -10,7 +10,7 @@ import { RETIRED_TRAINERS } from './seed/retiredTrainers.ts'
 // Gera a migração de um lote de curadoria. Só momentos APROVADO entram.
 // Uso: node --experimental-strip-types tools/database/generate_curation_migration.mjs --batch 1
 
-const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown'
+const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other'
 const ROLES = ['Ofensivo', 'Defensivo', 'Veloz', 'Suporte']
 
 const batchArgument = process.argv.indexOf('--batch')
@@ -19,8 +19,8 @@ if (batchArgument === -1 || !Number.isInteger(batchNumber) || batchNumber < 1) {
   throw new Error('Informe o lote. Exemplo: node --experimental-strip-types tools/database/generate_curation_migration.mjs --batch 1')
 }
 
-const [batches, curation, knownCandidates, formSprites] = await Promise.all([
-  loadBatches(), loadCuration(), loadCandidates(), loadFormSprites(),
+const [batches, curation, knownCandidates, formSprites, staticSprites] = await Promise.all([
+  loadBatches(), loadCuration(), loadCandidates(), loadFormSprites(), loadStaticSprites(),
 ])
 const batch = batches.find((entry) => entry.batch === batchNumber)
 if (!batch) {
@@ -112,12 +112,25 @@ for (const row of moments) {
       text(id), integer(slot.slot, 1, 6, `${label}/slot`), integer(slot.pokedex_id, 1, 9999, `${label}/pokedex_id`),
       text(slot.species), text(slot.display_name), nullable(slot.form), text(slot.source_kind.toLowerCase()),
       stat('rating'), stat('offense'), stat('defense'), stat('speed'), textArray(types), textArray(roles),
-      text(slot.primary_role), text(`${SPRITES}/${sprite}.gif`), text(target.trainerKey),
+      text(slot.primary_role), text(`${SPRITES}/${staticSprites.has(Number(sprite)) ? `home/${sprite}.png` : `showdown/${sprite}.gif`}`), text(target.trainerKey),
       slot.is_apex.toLowerCase() === 'true' ? 'true' : 'false', nullable(slot.notes),
       passives[slot.species] ? `${text(JSON.stringify(passives[slot.species]))}::jsonb` : 'null::jsonb',
     ].join(', ')})`)
   }
 }
+
+// Candidato que já está no banco com outro nome: muda o nome antes, para não criar uma segunda linha.
+const renames = moments.map((row) => momentTargets.get(row.trainer_moment_id)).filter((target) => target?.renamedFrom)
+const renaming = renames.length === 0 ? '' : `-- O jogo reconhece o treinador pelo nome. Estes candidatos passam a usar o nome que já está no jogo.
+update public.trainer_candidates as candidate
+set name = renamed.name
+from (values
+${renames.map((target) => `  (${[target.media, target.content, target.moment, target.renamedFrom, target.name].map(text).join(', ')})`).join(',\n')}
+) as renamed (media, content, moment, old_name, name)
+where (candidate.media, candidate.content, candidate.moment, candidate.name)
+  = (renamed.media, renamed.content, renamed.moment, renamed.old_name);
+
+`
 
 const replaces = batch.replaces ?? []
 for (const id of replaces) {
@@ -155,7 +168,7 @@ ${replaces.length === 0
 
 begin;
 
-insert into public.trainer_candidates
+${renaming}insert into public.trainer_candidates
   (game_id, media, content, moment, name, title, generation, is_trainer_apex, status, notes)
 values
 ${candidateValues.join(',\n')}

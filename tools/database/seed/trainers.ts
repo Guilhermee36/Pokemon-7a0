@@ -55,7 +55,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'leech_seed',
           name: 'Semente Sanguessuga',
-          description: '+3% de Probabilidade para toda a equipe em todos os duelos e amortece fadiga no modo contínuo.',
+          description: 'Planta sementes que drenam a energia do rival e fortalecem os aliados.',
           effectType: 'team_rating',
           value: 3
         }
@@ -76,7 +76,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'rain_dish',
           name: 'Escudo Aquático',
-          description: 'Anula até 5% das penalidades de desvantagem de tipos que a sua equipe sofrer.',
+          description: 'Aproveita a água da chuva para recuperar o fôlego e proteger os aliados.',
           effectType: 'type_shield',
           value: 5
         }
@@ -111,7 +111,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'mist_barrier',
           name: 'Névoa Protetora',
-          description: 'Aumenta a probabilidade de vitória de aliados mais lentos em +4%.',
+          description: 'Cobre os aliados com uma névoa que atrapalha a mira do rival.',
           effectType: 'speed_boost',
           value: 4
         }
@@ -267,7 +267,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'chlorophyll',
           name: 'Clorofila Estratégica',
-          description: '+3% de bônus na eficácia ofensiva de todos os ataques da sua equipe.',
+          description: 'Absorve a luz do sol e divide essa energia com os aliados.',
           effectType: 'team_rating',
           value: 3
         }
@@ -288,7 +288,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'iron_defense',
           name: 'Casco Impenetrável',
-          description: '+4% de sobrevivência geral para o time contra atacantes de alto poder.',
+          description: 'Endurece o casco e serve de escudo para os aliados.',
           effectType: 'team_rating',
           value: 4
         }
@@ -323,7 +323,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'water_veil',
           name: 'Véu D’Água',
-          description: 'Mitiga penalidades de fadiga e repetição de tipos da sua equipe.',
+          description: 'Envolve os aliados em um véu de água que os protege.',
           effectType: 'type_shield',
           value: 4
         }
@@ -383,7 +383,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'marvel_scale',
           name: 'Escama Especial',
-          description: '+4% de resistência geral da equipe contra oponentes com rating maior.',
+          description: 'As escamas brilham e dão resistência aos aliados.',
           effectType: 'team_rating',
           value: 4
         }
@@ -404,7 +404,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'pressure',
           name: 'Pressão Fantasmagórica',
-          description: 'Diminui em 3% a probabilidade de vitória de todos os Pokémon do adversário.',
+          description: 'A presença assustadora deixa os rivais tensos e abre espaço para os aliados.',
           effectType: 'team_rating',
           value: 3
         }
@@ -425,7 +425,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'natural_cure',
           name: 'Cura Natural',
-          description: '+5% de amortecimento contra fadiga acumulada em lutas contínuas.',
+          description: 'Cuida dos aliados e ajuda todos a recuperar o fôlego.',
           effectType: 'heal_fatigue',
           value: 5
         }
@@ -446,7 +446,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'serene_grace',
           name: 'Graça Serena',
-          description: '+3% de bônus absoluto em todas as rolagens de sorte da sua equipe.',
+          description: 'Traz boa sorte aos aliados com a sua calma.',
           effectType: 'team_rating',
           value: 3
         }
@@ -492,7 +492,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'spikes',
           name: 'Espinhos Protetores',
-          description: '+3% de chance de vencer duelos contra Pokémon da função Veloz.',
+          description: 'Espalha espinhos pelo campo e atrapalha a entrada dos rivais.',
           effectType: 'team_rating',
           value: 3
         }
@@ -527,7 +527,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'reflect',
           name: 'Barreira Reflexiva',
-          description: 'Absorve até 4% da vantagem ofensiva dos Pokémon adversários.',
+          description: 'Ergue uma barreira de luz que protege os aliados dos golpes.',
           effectType: 'team_rating',
           value: 4
         }
@@ -548,7 +548,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'ingrain',
           name: 'Enraizamento',
-          description: '+3% de sustain e reduz o desgaste de rodadas consecutivas.',
+          description: 'Finca raízes no chão e passa a energia da terra para os aliados.',
           effectType: 'heal_fatigue',
           value: 3
         }
@@ -650,7 +650,7 @@ export const POKEMON_DATASET: TrainerMoment[] = [
         passive: {
           id: 'tangled_feet',
           name: 'Dança Confusa',
-          description: '+4% de chance de desviar ou neutralizar ataques de oponentes velozes.',
+          description: 'A dança desajeitada confunde os rivais e ajuda os aliados.',
           effectType: 'speed_boost',
           value: 4
         }

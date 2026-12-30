@@ -33,7 +33,7 @@ export const TRAINER_MOMENT_TEMPLATE: TrainerMoment = {
       speed: 92, // Velocidade normalizada
       types: ['electric'],
       roles: ['Veloz', 'Ofensivo'], // Funções compatíveis
-      primaryRole: 'Veloz', // Posição favorita que concede +3.5% de buff!
+      primaryRole: 'Veloz', // Posição favorita que vale +3,5 pontos
       trainerId: 'id-do-treinador',
       sprite: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/25.gif',
       isApex: false,
@@ -41,9 +41,9 @@ export const TRAINER_MOMENT_TEMPLATE: TrainerMoment = {
       passive: {
         id: 'identificador_passiva',
         name: 'Nome da Habilidade',
-        description: 'Descrição concisa do efeito passivo.',
+        description: 'Frase curta sobre o golpe, sem números.',
         effectType: 'team_rating', // 'team_rating' | 'type_shield' | 'speed_boost' | 'heal_fatigue'
-        value: 3 // Valor percentual
+        value: 3 // Pontos de margem para o time todo. A tela já mostra o número
       }
     }
   ]

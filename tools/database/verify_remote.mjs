@@ -65,7 +65,7 @@ const registered = await fetchRows(
 )
 const rosters = await fetchRows(
   'trainer_pokemon',
-  'select=trainer_candidate_id,slot,species&order=trainer_candidate_id,slot',
+  'select=trainer_candidate_id,slot,species,passive&order=trainer_candidate_id,slot',
 )
 
 for (const trainer of approved) {
@@ -113,6 +113,10 @@ for (const batch of await loadBatches()) {
     if (status && status !== 'rejected') problems.push(`${gameId}: deveria estar rejected, está ${status}.`)
   }
   if (problems.length === before) appliedBatches.push(batch.batch)
+}
+
+if (rosters.some((pokemon) => pokemon.passive?.description.includes('%'))) {
+  problems.push('Textos antigos nas habilidades. Execute supabase/migrations/202612290007_fix_passive_descriptions.sql.')
 }
 
 // O histórico é opcional: sem ele o jogo funciona, só não salva as partidas.

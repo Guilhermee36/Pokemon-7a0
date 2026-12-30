@@ -62,4 +62,9 @@ export async function loadFormSprites() {
   return JSON.parse(await readFile(path.join(databaseDir, 'form_sprites.json'), 'utf8'))
 }
 
+/** Espécies sem GIF animado na PokeAPI: usam a imagem parada. */
+export async function loadStaticSprites() {
+  return new Set(JSON.parse(await readFile(path.join(databaseDir, 'static_sprites.json'), 'utf8')))
+}
+
 export const candidateKey = ({ media, content, moment, name }) => [media, content, moment, name].join(' | ')

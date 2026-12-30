@@ -1,0 +1,153 @@
+{
+  "batch": 6,
+  "migration": "202612290008_add_rosters_batch_06.sql",
+  "description": "18 momentos de semifinal e final dos jogos principais",
+  "replaces": [],
+  "moments": {
+    "drayton_game_sv_blueberry": {
+      "name": "Drayton",
+      "trainerKey": "drayton",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    },
+    "cyrano_game_sv_blueberry": {
+      "name": "Cyrano",
+      "trainerKey": "cyrano",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    },
+    "nemona_game_sv_blueberry": {
+      "name": "Nemona",
+      "trainerKey": "nemona",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    },
+    "penny_game_sv_blueberry": {
+      "name": "Penny",
+      "trainerKey": "penny",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    },
+    "geeta_game_sv_blueberry": {
+      "name": "Geeta",
+      "trainerKey": "geeta",
+      "content": "The Hidden Treasure of Area Zero",
+      "moment": "Kitakami e Blueberry Academy",
+      "generation": 9,
+      "apex": false
+    },
+    "hassel_game_sv_blueberry": {
+      "name": "Hassel",
+      "trainerKey": "hassel",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "larry_game_sv_blueberry": {
+      "name": "Larry",
+      "trainerKey": "larry",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "tulip_game_sv_blueberry": {
+      "name": "Tulip",
+      "trainerKey": "tulip",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "iono_game_sv_blueberry": {
+      "name": "Iono",
+      "trainerKey": "iono",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "grusha_game_sv_blueberry": {
+      "name": "Grusha",
+      "trainerKey": "grusha",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "sada_game_scarlet_zero_lab": {
+      "name": "Professor Sada",
+      "trainerKey": "sada",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "turo_game_violet_zero_lab": {
+      "name": "Professor Turo",
+      "trainerKey": "turo",
+      "content": "Scarlet/Violet",
+      "moment": "Paldea — três rotas e Area Zero",
+      "generation": 9,
+      "apex": false
+    },
+    "mustard_game_ioa_dojo": {
+      "name": "Mustard",
+      "trainerKey": "mustard",
+      "content": "Sword/Shield Expansion Pass",
+      "moment": "Isle of Armor e Crown Tundra",
+      "generation": 8,
+      "apex": false
+    },
+    "steven_game_oras_rematch": {
+      "name": "Steven Stone",
+      "trainerKey": "steven",
+      "content": "Omega Ruby/Alpha Sapphire",
+      "moment": "Hoenn — jornada, Liga e Delta Episode",
+      "generation": 6,
+      "apex": false
+    },
+    "cynthia_game_platinum_rematch": {
+      "name": "Cynthia",
+      "trainerKey": "cynthia",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "barry_game_platinum_survival": {
+      "name": "Barry",
+      "trainerKey": "barry",
+      "content": "Diamond/Pearl/Platinum",
+      "moment": "Sinnoh — jornada e Liga",
+      "generation": 4,
+      "apex": false
+    },
+    "lance_game_hgss_rematch": {
+      "name": "Lance",
+      "trainerKey": "lance",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    },
+    "blue_game_hgss_rematch": {
+      "name": "Blue Oak",
+      "renamedFrom": "Blue",
+      "trainerKey": "blue",
+      "content": "HeartGold/SoulSilver",
+      "moment": "Johto/Kanto — jornada, revanche e Mt. Silver",
+      "generation": 4,
+      "apex": false
+    }
+  }
+}

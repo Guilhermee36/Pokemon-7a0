@@ -885,7 +885,7 @@ values
   ('Jogos principais', 'Gold/Silver/Crystal', 'Johto — jornada e Liga', 'Will', 'candidate'),
   ('Jogos principais', 'HeartGold/SoulSilver', 'Johto/Kanto — jornada, revanche e Mt. Silver', 'Archer', 'candidate'),
   ('Jogos principais', 'HeartGold/SoulSilver', 'Johto/Kanto — jornada, revanche e Mt. Silver', 'Ariana', 'candidate'),
-  ('Jogos principais', 'HeartGold/SoulSilver', 'Johto/Kanto — jornada, revanche e Mt. Silver', 'Blue', 'candidate'),
+  ('Jogos principais', 'HeartGold/SoulSilver', 'Johto/Kanto — jornada, revanche e Mt. Silver', 'Blue Oak', 'candidate'),
   ('Jogos principais', 'HeartGold/SoulSilver', 'Johto/Kanto — jornada, revanche e Mt. Silver', 'Bruno', 'candidate'),
   ('Jogos principais', 'HeartGold/SoulSilver', 'Johto/Kanto — jornada, revanche e Mt. Silver', 'Bugsy', 'candidate'),
   ('Jogos principais', 'HeartGold/SoulSilver', 'Johto/Kanto — jornada, revanche e Mt. Silver', 'Chuck', 'candidate'),
@@ -1539,7 +1539,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 3, 1, 'Bulbasaur', 'Bulbasaur do Ash (Kanto)', null, 'canonical', 82, 74, 76, 68, array['grass', 'poison']::text[], array['Suporte', 'Defensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/1.gif', 'ash', false, '{"id":"leech_seed","name":"Semente Sanguessuga","description":"+3% de Probabilidade para toda a equipe em todos os duelos e amortece fadiga no modo contínuo.","effectType":"team_rating","value":3}'::jsonb
+  id, 3, 1, 'Bulbasaur', 'Bulbasaur do Ash (Kanto)', null, 'canonical', 82, 74, 76, 68, array['grass', 'poison']::text[], array['Suporte', 'Defensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/1.gif', 'ash', false, '{"id":"leech_seed","name":"Semente Sanguessuga","description":"Planta sementes que drenam a energia do rival e fortalecem os aliados.","effectType":"team_rating","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'ash-kanto'
 on conflict (trainer_candidate_id, slot) do update set
@@ -1561,7 +1561,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 4, 7, 'Squirtle', 'Squirtle do Ash (Kanto)', null, 'canonical', 81, 70, 84, 65, array['water']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/7.gif', 'ash', false, '{"id":"rain_dish","name":"Escudo Aquático","description":"Anula até 5% das penalidades de desvantagem de tipos que a sua equipe sofrer.","effectType":"type_shield","value":5}'::jsonb
+  id, 4, 7, 'Squirtle', 'Squirtle do Ash (Kanto)', null, 'canonical', 81, 70, 84, 65, array['water']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/7.gif', 'ash', false, '{"id":"rain_dish","name":"Escudo Aquático","description":"Aproveita a água da chuva para recuperar o fôlego e proteger os aliados.","effectType":"type_shield","value":5}'::jsonb
 from public.trainer_candidates
 where game_id = 'ash-kanto'
 on conflict (trainer_candidate_id, slot) do update set
@@ -1605,7 +1605,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 6, 131, 'Lapras', 'Lapras do Ash (Ilhas Laranja)', null, 'canonical', 84, 79, 86, 62, array['water', 'ice']::text[], array['Suporte', 'Defensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/131.gif', 'ash', false, '{"id":"mist_barrier","name":"Névoa Protetora","description":"Aumenta a probabilidade de vitória de aliados mais lentos em +4%.","effectType":"speed_boost","value":4}'::jsonb
+  id, 6, 131, 'Lapras', 'Lapras do Ash (Ilhas Laranja)', null, 'canonical', 84, 79, 86, 62, array['water', 'ice']::text[], array['Suporte', 'Defensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/131.gif', 'ash', false, '{"id":"mist_barrier","name":"Névoa Protetora","description":"Cobre os aliados com uma névoa que atrapalha a mira do rival.","effectType":"speed_boost","value":4}'::jsonb
 from public.trainer_candidates
 where game_id = 'ash-kanto'
 on conflict (trainer_candidate_id, slot) do update set
@@ -1825,7 +1825,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 3, 3, 'Venusaur', 'Venusaur do Red', null, 'canonical', 92, 89, 91, 80, array['grass', 'poison']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/3.gif', 'red', false, '{"id":"chlorophyll","name":"Clorofila Estratégica","description":"+3% de bônus na eficácia ofensiva de todos os ataques da sua equipe.","effectType":"team_rating","value":3}'::jsonb
+  id, 3, 3, 'Venusaur', 'Venusaur do Red', null, 'canonical', 92, 89, 91, 80, array['grass', 'poison']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/3.gif', 'red', false, '{"id":"chlorophyll","name":"Clorofila Estratégica","description":"Absorve a luz do sol e divide essa energia com os aliados.","effectType":"team_rating","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'red-hgss'
 on conflict (trainer_candidate_id, slot) do update set
@@ -1847,7 +1847,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 4, 9, 'Blastoise', 'Blastoise do Red', null, 'canonical', 92, 86, 95, 78, array['water']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/9.gif', 'red', false, '{"id":"iron_defense","name":"Casco Impenetrável","description":"+4% de sobrevivência geral para o time contra atacantes de alto poder.","effectType":"team_rating","value":4}'::jsonb
+  id, 4, 9, 'Blastoise', 'Blastoise do Red', null, 'canonical', 92, 86, 95, 78, array['water']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/9.gif', 'red', false, '{"id":"iron_defense","name":"Casco Impenetrável","description":"Endurece o casco e serve de escudo para os aliados.","effectType":"team_rating","value":4}'::jsonb
 from public.trainer_candidates
 where game_id = 'red-hgss'
 on conflict (trainer_candidate_id, slot) do update set
@@ -1891,7 +1891,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 6, 131, 'Lapras', 'Lapras do Red', null, 'canonical', 90, 85, 90, 64, array['water', 'ice']::text[], array['Suporte', 'Defensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/131.gif', 'red', false, '{"id":"water_veil","name":"Véu D’Água","description":"Mitiga penalidades de fadiga e repetição de tipos da sua equipe.","effectType":"type_shield","value":4}'::jsonb
+  id, 6, 131, 'Lapras', 'Lapras do Red', null, 'canonical', 90, 85, 90, 64, array['water', 'ice']::text[], array['Suporte', 'Defensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/131.gif', 'red', false, '{"id":"water_veil","name":"Véu D’Água","description":"Envolve os aliados em um véu de água que os protege.","effectType":"type_shield","value":4}'::jsonb
 from public.trainer_candidates
 where game_id = 'red-hgss'
 on conflict (trainer_candidate_id, slot) do update set
@@ -1968,7 +1968,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 3, 350, 'Milotic', 'Milotic da Cynthia', null, 'canonical', 93, 84, 96, 81, array['water']::text[], array['Defensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/350.gif', 'cynthia', false, '{"id":"marvel_scale","name":"Escama Especial","description":"+4% de resistência geral da equipe contra oponentes com rating maior.","effectType":"team_rating","value":4}'::jsonb
+  id, 3, 350, 'Milotic', 'Milotic da Cynthia', null, 'canonical', 93, 84, 96, 81, array['water']::text[], array['Defensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/350.gif', 'cynthia', false, '{"id":"marvel_scale","name":"Escama Especial","description":"As escamas brilham e dão resistência aos aliados.","effectType":"team_rating","value":4}'::jsonb
 from public.trainer_candidates
 where game_id = 'cynthia-dp'
 on conflict (trainer_candidate_id, slot) do update set
@@ -1990,7 +1990,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 4, 442, 'Spiritomb', 'Spiritomb da Cynthia', null, 'canonical', 88, 85, 92, 55, array['ghost', 'dark']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/442.gif', 'cynthia', false, '{"id":"pressure","name":"Pressão Fantasmagórica","description":"Diminui em 3% a probabilidade de vitória de todos os Pokémon do adversário.","effectType":"team_rating","value":3}'::jsonb
+  id, 4, 442, 'Spiritomb', 'Spiritomb da Cynthia', null, 'canonical', 88, 85, 92, 55, array['ghost', 'dark']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/442.gif', 'cynthia', false, '{"id":"pressure","name":"Pressão Fantasmagórica","description":"A presença assustadora deixa os rivais tensos e abre espaço para os aliados.","effectType":"team_rating","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'cynthia-dp'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2012,7 +2012,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 5, 407, 'Roserade', 'Roserade da Cynthia', null, 'canonical', 89, 92, 78, 88, array['grass', 'poison']::text[], array['Ofensivo', 'Suporte']::text[], 'Ofensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/407.gif', 'cynthia', false, '{"id":"natural_cure","name":"Cura Natural","description":"+5% de amortecimento contra fadiga acumulada em lutas contínuas.","effectType":"heal_fatigue","value":5}'::jsonb
+  id, 5, 407, 'Roserade', 'Roserade da Cynthia', null, 'canonical', 89, 92, 78, 88, array['grass', 'poison']::text[], array['Ofensivo', 'Suporte']::text[], 'Ofensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/407.gif', 'cynthia', false, '{"id":"natural_cure","name":"Cura Natural","description":"Cuida dos aliados e ajuda todos a recuperar o fôlego.","effectType":"heal_fatigue","value":5}'::jsonb
 from public.trainer_candidates
 where game_id = 'cynthia-dp'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2034,7 +2034,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 6, 468, 'Togekiss', 'Togekiss da Cynthia', null, 'canonical', 91, 89, 93, 80, array['fairy', 'flying']::text[], array['Suporte', 'Defensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/468.gif', 'cynthia', false, '{"id":"serene_grace","name":"Graça Serena","description":"+3% de bônus absoluto em todas as rolagens de sorte da sua equipe.","effectType":"team_rating","value":3}'::jsonb
+  id, 6, 468, 'Togekiss', 'Togekiss da Cynthia', null, 'canonical', 91, 89, 93, 80, array['fairy', 'flying']::text[], array['Suporte', 'Defensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/468.gif', 'cynthia', false, '{"id":"serene_grace","name":"Graça Serena","description":"Traz boa sorte aos aliados com a sua calma.","effectType":"team_rating","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'cynthia-dp'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2089,7 +2089,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 2, 227, 'Skarmory', 'Skarmory do Steven', null, 'canonical', 87, 75, 97, 75, array['steel', 'flying']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/227.gif', 'steven', false, '{"id":"spikes","name":"Espinhos Protetores","description":"+3% de chance de vencer duelos contra Pokémon da função Veloz.","effectType":"team_rating","value":3}'::jsonb
+  id, 2, 227, 'Skarmory', 'Skarmory do Steven', null, 'canonical', 87, 75, 97, 75, array['steel', 'flying']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/227.gif', 'steven', false, '{"id":"spikes","name":"Espinhos Protetores","description":"Espalha espinhos pelo campo e atrapalha a entrada dos rivais.","effectType":"team_rating","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'steven-rse'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2133,7 +2133,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 4, 344, 'Claydol', 'Claydol do Steven', null, 'canonical', 85, 74, 91, 73, array['ground', 'psychic']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/344.gif', 'steven', false, '{"id":"reflect","name":"Barreira Reflexiva","description":"Absorve até 4% da vantagem ofensiva dos Pokémon adversários.","effectType":"team_rating","value":4}'::jsonb
+  id, 4, 344, 'Claydol', 'Claydol do Steven', null, 'canonical', 85, 74, 91, 73, array['ground', 'psychic']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/344.gif', 'steven', false, '{"id":"reflect","name":"Barreira Reflexiva","description":"Ergue uma barreira de luz que protege os aliados dos golpes.","effectType":"team_rating","value":4}'::jsonb
 from public.trainer_candidates
 where game_id = 'steven-rse'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2155,7 +2155,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 5, 346, 'Cradily', 'Cradily do Steven', null, 'canonical', 86, 78, 92, 52, array['rock', 'grass']::text[], array['Defensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/346.gif', 'steven', false, '{"id":"ingrain","name":"Enraizamento","description":"+3% de sustain e reduz o desgaste de rodadas consecutivas.","effectType":"heal_fatigue","value":3}'::jsonb
+  id, 5, 346, 'Cradily', 'Cradily do Steven', null, 'canonical', 86, 78, 92, 52, array['rock', 'grass']::text[], array['Defensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/346.gif', 'steven', false, '{"id":"ingrain","name":"Enraizamento","description":"Finca raízes no chão e passa a energia da terra para os aliados.","effectType":"heal_fatigue","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'steven-rse'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2298,7 +2298,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 5, 866, 'Mr. Rime', 'Mr. Rime do Leon', null, 'canonical', 87, 88, 86, 72, array['ice', 'psychic']::text[], array['Suporte', 'Ofensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/866.gif', 'leon', false, '{"id":"tangled_feet","name":"Dança Confusa","description":"+4% de chance de desviar ou neutralizar ataques de oponentes velozes.","effectType":"speed_boost","value":4}'::jsonb
+  id, 5, 866, 'Mr. Rime', 'Mr. Rime do Leon', null, 'canonical', 87, 88, 86, 72, array['ice', 'psychic']::text[], array['Suporte', 'Ofensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/866.gif', 'leon', false, '{"id":"tangled_feet","name":"Dança Confusa","description":"A dança desajeitada confunde os rivais e ajuda os aliados.","effectType":"speed_boost","value":4}'::jsonb
 from public.trainer_candidates
 where game_id = 'leon-swsh'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2375,7 +2375,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 2, 31, 'Nidoqueen', 'Nidoqueen do Giovanni', null, 'canonical', 86, 84, 88, 76, array['poison', 'ground']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/31.gif', 'giovanni', false, '{"id":"toxic_spikes","name":"Púas Tóxicas","description":"+3% de dano residual contra atacantes da equipe adversária.","effectType":"team_rating","value":3}'::jsonb
+  id, 2, 31, 'Nidoqueen', 'Nidoqueen do Giovanni', null, 'canonical', 86, 84, 88, 76, array['poison', 'ground']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/31.gif', 'giovanni', false, '{"id":"toxic_spikes","name":"Púas Tóxicas","description":"Espalha espinhos venenosos que enfraquecem os rivais.","effectType":"team_rating","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'giovanni-viridian'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2562,7 +2562,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 4, 103, 'Exeggutor', 'Exeggutor do Blue', null, 'canonical', 89, 91, 80, 55, array['grass', 'psychic']::text[], array['Ofensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/103.gif', 'blue', false, '{"id":"hypnosis","name":"Hipnose Psíquica","description":"+4% de chance de vitória para aliados mais lentos.","effectType":"speed_boost","value":4}'::jsonb
+  id, 4, 103, 'Exeggutor', 'Exeggutor do Blue', null, 'canonical', 89, 91, 80, 55, array['grass', 'psychic']::text[], array['Ofensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/103.gif', 'blue', false, '{"id":"hypnosis","name":"Hipnose Psíquica","description":"Deixa os rivais sonolentos e dá tempo para os aliados agirem.","effectType":"speed_boost","value":4}'::jsonb
 from public.trainer_candidates
 where game_id = 'blue-champion'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2749,7 +2749,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 6, 149, 'Dragonite', 'Dragonite do Lance (Barreira)', null, 'canonical', 92, 91, 91, 80, array['dragon', 'flying']::text[], array['Defensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/149.gif', 'lance', false, '{"id":"dragon_roar","name":"Rugido Dracônico","description":"+3% de moral e chance de crítico para toda a equipe.","effectType":"team_rating","value":3}'::jsonb
+  id, 6, 149, 'Dragonite', 'Dragonite do Lance (Barreira)', null, 'canonical', 92, 91, 91, 80, array['dragon', 'flying']::text[], array['Defensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/149.gif', 'lance', false, '{"id":"dragon_roar","name":"Rugido Dracônico","description":"O rugido enche os aliados de coragem.","effectType":"team_rating","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'lance-johto'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2782,7 +2782,7 @@ on conflict (game_id) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 1, 95, 'Onix', 'Onix do Brock', null, 'canonical', 79, 65, 96, 70, array['rock', 'ground']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/95.gif', 'brock', false, '{"id":"rock_armor","name":"Pele Rochosa","description":"+4% de proteção defensiva geral para os aliados.","effectType":"team_rating","value":4}'::jsonb
+  id, 1, 95, 'Onix', 'Onix do Brock', null, 'canonical', 79, 65, 96, 70, array['rock', 'ground']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/95.gif', 'brock', false, '{"id":"rock_armor","name":"Pele Rochosa","description":"A pele de pedra absorve golpes no lugar dos aliados.","effectType":"team_rating","value":4}'::jsonb
 from public.trainer_candidates
 where game_id = 'brock-pewter'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2848,7 +2848,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 4, 37, 'Vulpix', 'Vulpix do Brock', null, 'canonical', 76, 72, 70, 78, array['fire']::text[], array['Ofensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/37.gif', 'brock', false, '{"id":"will_o_wisp","name":"Fogo-Fátuo","description":"Diminui em 3% o poder de ataque físico dos oponentes.","effectType":"team_rating","value":3}'::jsonb
+  id, 4, 37, 'Vulpix', 'Vulpix do Brock', null, 'canonical', 76, 72, 70, 78, array['fire']::text[], array['Ofensivo', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/37.gif', 'brock', false, '{"id":"will_o_wisp","name":"Fogo-Fátuo","description":"Chamas azuladas queimam os rivais e tiram a força deles.","effectType":"team_rating","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'brock-pewter'
 on conflict (trainer_candidate_id, slot) do update set
@@ -2925,7 +2925,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 3, 54, 'Psyduck', 'Psyduck da Misty', null, 'canonical', 78, 78, 68, 55, array['water']::text[], array['Suporte', 'Ofensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/54.gif', 'misty', false, '{"id":"headache_confusion","name":"Enxaqueca Confusa","description":"Gera surpresa no combate, concedendo +4% de chance em rolagens de azar.","effectType":"team_rating","value":4}'::jsonb
+  id, 3, 54, 'Psyduck', 'Psyduck da Misty', null, 'canonical', 78, 78, 68, 55, array['water']::text[], array['Suporte', 'Ofensivo']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/54.gif', 'misty', false, '{"id":"headache_confusion","name":"Enxaqueca Confusa","description":"A dor de cabeça vira poder psíquico e deixa os rivais confusos.","effectType":"team_rating","value":4}'::jsonb
 from public.trainer_candidates
 where game_id = 'misty-cerulean'
 on conflict (trainer_candidate_id, slot) do update set
@@ -3046,7 +3046,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 4, 26, 'Raichu', 'Raichu do Volkner', null, 'canonical', 88, 89, 72, 93, array['electric']::text[], array['Veloz', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/26.gif', 'volkner', false, '{"id":"lightning_rod","name":"Para-Raios","description":"+3% de reforço de velocidade para todos os companheiros de equipe.","effectType":"speed_boost","value":3}'::jsonb
+  id, 4, 26, 'Raichu', 'Raichu do Volkner', null, 'canonical', 88, 89, 72, 93, array['electric']::text[], array['Veloz', 'Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/26.gif', 'volkner', false, '{"id":"lightning_rod","name":"Para-Raios","description":"Atrai a eletricidade do campo e passa a carga para os aliados.","effectType":"speed_boost","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'volkner-sunyshore'
 on conflict (trainer_candidate_id, slot) do update set
@@ -3123,7 +3123,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 3, 109, 'Koffing', 'Koffing do Recruta', null, 'canonical', 72, 75, 85, 40, array['poison']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/109.gif', 'rocket_grunt', false, '{"id":"smokescreen","name":"Cortina de Fumaça","description":"+3% de esquiva em rolagens de defesa.","effectType":"team_rating","value":3}'::jsonb
+  id, 3, 109, 'Koffing', 'Koffing do Recruta', null, 'canonical', 72, 75, 85, 40, array['poison']::text[], array['Defensivo', 'Suporte']::text[], 'Defensivo', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/109.gif', 'rocket_grunt', false, '{"id":"smokescreen","name":"Cortina de Fumaça","description":"Solta uma fumaça que esconde os aliados do rival.","effectType":"team_rating","value":3}'::jsonb
 from public.trainer_candidates
 where game_id = 'rocket-grunt-kanto'
 on conflict (trainer_candidate_id, slot) do update set
@@ -3200,7 +3200,7 @@ on conflict (trainer_candidate_id, slot) do update set
 insert into public.trainer_pokemon
   (trainer_candidate_id, slot, pokedex_id, species, display_name, form, source_kind, rating, offense, defense, speed, types, roles, primary_role, sprite_url, trainer_key, is_apex, passive)
 select
-  id, 3, 10, 'Caterpie', 'Caterpie do Joey', null, 'canonical', 64, 55, 60, 50, array['bug']::text[], array['Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10.gif', 'joey', false, '{"id":"string_shot","name":"Tiro de Estilingue","description":"Reduz em 2% a velocidade do primeiro oponente.","effectType":"speed_boost","value":2}'::jsonb
+  id, 3, 10, 'Caterpie', 'Caterpie do Joey', null, 'canonical', 64, 55, 60, 50, array['bug']::text[], array['Suporte']::text[], 'Suporte', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10.gif', 'joey', false, '{"id":"string_shot","name":"Tiro de Estilingue","description":"Prende os rivais com fios de seda e ajuda os aliados.","effectType":"speed_boost","value":2}'::jsonb
 from public.trainer_candidates
 where game_id = 'youngster-joey'
 on conflict (trainer_candidate_id, slot) do update set

@@ -15,11 +15,12 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de a
 | 3 | Seis adversários de oitavas e quartas e quatro de semifinal e final | 10 | 55 | APROVADO | `lote_03_roster_progress.csv` e `lote_03_roster_slots.csv` |
 | 4 | Dez treinadores dos jogos principais, para as três faixas | 10 | 45 | APROVADO | `lote_04_roster_progress.csv` e `lote_04_roster_slots.csv` |
 | 5 | Trinta treinadores dos jogos principais (Kanto, Johto e Hoenn) | 30 | 127 | APROVADO | `lote_05_roster_progress.csv` e `lote_05_roster_slots.csv` |
+| 6 | Dezoito treinadores para semifinal e final, dos jogos principais | 18 | 108 | APROVADO | `lote_06_roster_progress.csv` e `lote_06_roster_slots.csv` |
 
 - Cada lote novo é um par `lote_NN_roster_progress.csv` e `lote_NN_roster_slots.csv`. O validador lê todos os pares da pasta.
 - Planilha do lote 1: `outputs/ash-roster-curation-20261110/ash_ketchum_10_momentos_lote_01.xlsx`, gerada por `tools/catalog/build_ash_roster_tracker.mjs`.
-- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. Do lote 3: `outputs/lote-03-curadoria/curadoria_lote_03.xlsx`. Do lote 4: `outputs/lote-04-curadoria/curadoria_lote_04.xlsx`. Do lote 5: `outputs/lote-05-curadoria/curadoria_lote_05.xlsx`. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
-- Migrações: os lotes 1 a 4 foram aplicados no Supabase em 29/12/2026. O lote 5 está aprovado e ainda não foi aplicado.
+- Planilha do lote 2: `outputs/lote-02-curadoria/curadoria_lote_02.xlsx`. Do lote 3: `outputs/lote-03-curadoria/curadoria_lote_03.xlsx`. Do lote 4: `outputs/lote-04-curadoria/curadoria_lote_04.xlsx`. Do lote 5: `outputs/lote-05-curadoria/curadoria_lote_05.xlsx`. Do lote 6: `outputs/lote-06-curadoria/curadoria_lote_06.xlsx`. A partir do lote 2, os CSVs são a fonte e a planilha é gerada por `python tools/catalog/build_roster_workbook.py lote_NN <saida.xlsx>` (requer `openpyxl`).
+- Migrações: os lotes 1 a 5 foram aplicados no Supabase em 29/12/2026. O lote 6 está aprovado e ainda não foi aplicado.
 - Treinadores substituídos: `ash-kanto` e `ash-journeys` ficam com status `rejected`, sem apagar os elencos. A lista está em `tools/database/seed/retiredTrainers.ts`, usada pela migração e pelo seed.
 - Passivas: Bulbasaur, Squirtle e Lapras do lote 1 herdam as passivas de `ash-kanto`. Bayleef continua sem passiva.
 - Sorteio: o jogo escolhe primeiro o treinador e depois o momento. Cadastrar mais momentos de alguém não aumenta a frequência dessa pessoa.
@@ -27,6 +28,7 @@ Definir times de Pokémon por **treinador e momento específico**, em lotes de a
 - Lotes de até trinta: aprovados pela pessoa em 29/12/2026, a partir do lote 5, só com jogos principais. Cada planilha continua passando pela aprovação dela.
 - Atributos do lote 5: ponto de partida por regressão sobre os times de jogo dos lotes 3 e 4. Ofensa usa 80% do maior e 20% do menor entre Attack e Sp. Atk; defesa usa a média de HP, Defense e Sp. Def; velocidade usa Speed. Cada um entra com o valor, o quadrado dele e o logaritmo do maior nível do time. Deixando um time de fora por vez, o erro médio do rating foi 1,3 e o maior foi 6. Depois os valores são revistos à mão.
 - Times das gerações 1 a 3: lidos nos dados dos jogos dos projetos pret (pokered, pokecrystal e pokeemerald) no GitHub.
+- Lote 6: só entrou time de seis Pokémon com média de pelo menos 90,5 (faixa de semifinal e final) sem empurrar rating para alcançá-la. Na fórmula, o nível foi limitado a 82, o maior já calibrado. Drayton, Nemona e Hassel perderam 1 ponto por atributo, para ficarem coerentes com o Kieran do lote 3.
 - Um time com três Pokémon e média acima de 82 não entra em nenhuma faixa de adversários, porque oitavas e quartas exigem quatro.
 
 ## Ordem obrigatória do trabalho

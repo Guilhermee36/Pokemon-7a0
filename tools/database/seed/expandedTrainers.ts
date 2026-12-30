@@ -40,7 +40,7 @@ export const EXPANDED_TRAINER_ROSTER: TrainerMoment[] = [
         passive: {
           id: 'toxic_spikes',
           name: 'Púas Tóxicas',
-          description: '+3% de dano residual contra atacantes da equipe adversária.',
+          description: 'Espalha espinhos venenosos que enfraquecem os rivais.',
           effectType: 'team_rating',
           value: 3
         }
@@ -171,7 +171,7 @@ export const EXPANDED_TRAINER_ROSTER: TrainerMoment[] = [
         passive: {
           id: 'hypnosis',
           name: 'Hipnose Psíquica',
-          description: '+4% de chance de vitória para aliados mais lentos.',
+          description: 'Deixa os rivais sonolentos e dá tempo para os aliados agirem.',
           effectType: 'speed_boost',
           value: 4
         }
@@ -303,7 +303,7 @@ export const EXPANDED_TRAINER_ROSTER: TrainerMoment[] = [
         passive: {
           id: 'dragon_roar',
           name: 'Rugido Dracônico',
-          description: '+3% de moral e chance de crítico para toda a equipe.',
+          description: 'O rugido enche os aliados de coragem.',
           effectType: 'team_rating',
           value: 3
         }
@@ -336,7 +336,7 @@ export const EXPANDED_TRAINER_ROSTER: TrainerMoment[] = [
         passive: {
           id: 'rock_armor',
           name: 'Pele Rochosa',
-          description: '+4% de proteção defensiva geral para os aliados.',
+          description: 'A pele de pedra absorve golpes no lugar dos aliados.',
           effectType: 'team_rating',
           value: 4
         }
@@ -385,7 +385,7 @@ export const EXPANDED_TRAINER_ROSTER: TrainerMoment[] = [
         passive: {
           id: 'will_o_wisp',
           name: 'Fogo-Fátuo',
-          description: 'Diminui em 3% o poder de ataque físico dos oponentes.',
+          description: 'Chamas azuladas queimam os rivais e tiram a força deles.',
           effectType: 'team_rating',
           value: 3
         }
@@ -446,7 +446,7 @@ export const EXPANDED_TRAINER_ROSTER: TrainerMoment[] = [
         passive: {
           id: 'headache_confusion',
           name: 'Enxaqueca Confusa',
-          description: 'Gera surpresa no combate, concedendo +4% de chance em rolagens de azar.',
+          description: 'A dor de cabeça vira poder psíquico e deixa os rivais confusos.',
           effectType: 'team_rating',
           value: 4
         }
@@ -535,7 +535,7 @@ export const EXPANDED_TRAINER_ROSTER: TrainerMoment[] = [
         passive: {
           id: 'lightning_rod',
           name: 'Para-Raios',
-          description: '+3% de reforço de velocidade para todos os companheiros de equipe.',
+          description: 'Atrai a eletricidade do campo e passa a carga para os aliados.',
           effectType: 'speed_boost',
           value: 3
         }
@@ -596,7 +596,7 @@ export const EXPANDED_TRAINER_ROSTER: TrainerMoment[] = [
         passive: {
           id: 'smokescreen',
           name: 'Cortina de Fumaça',
-          description: '+3% de esquiva em rolagens de defesa.',
+          description: 'Solta uma fumaça que esconde os aliados do rival.',
           effectType: 'team_rating',
           value: 3
         }
@@ -657,7 +657,7 @@ export const EXPANDED_TRAINER_ROSTER: TrainerMoment[] = [
         passive: {
           id: 'string_shot',
           name: 'Tiro de Estilingue',
-          description: 'Reduz em 2% a velocidade do primeiro oponente.',
+          description: 'Prende os rivais com fios de seda e ajuda os aliados.',
           effectType: 'speed_boost',
           value: 2
         }
