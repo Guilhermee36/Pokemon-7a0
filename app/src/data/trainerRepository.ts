@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase'
+import { loadAllRows } from './loadAllRows'
 import type { TrainerMoment } from '../types/game'
 import type { TrainerCandidateRow, TrainerPokemonRow } from '../types/database'
 
@@ -32,36 +33,34 @@ const POKEMON_COLUMNS = [
   'passive',
 ].join(',')
 
+const failWith = (context: string) => (error: unknown): never => {
+  throw new Error(`${context}: ${error instanceof Error ? error.message : String(error)}`)
+}
+
 export async function loadPlayableTrainers(): Promise<TrainerMoment[]> {
-  const { data: candidateData, error: candidateError } = await supabase
+  const candidates = await loadAllRows<TrainerCandidateRow>((from, to) => supabase
     .from('trainer_candidates')
-    .select(CANDIDATE_COLUMNS)
+    .select(CANDIDATE_COLUMNS, { count: 'exact' })
     .eq('status', 'approved')
     .not('game_id', 'is', null)
     .order('game_id')
+    .range(from, to),
+  ).catch(failWith('Falha ao carregar treinadores'))
 
-  if (candidateError) {
-    throw new Error(`Falha ao carregar treinadores: ${candidateError.message}`)
-  }
-
-  const candidates = (candidateData ?? []) as unknown as TrainerCandidateRow[]
   if (candidates.length === 0) {
     throw new Error('O banco não possui treinadores aprovados para o jogo.')
   }
 
   const candidateIds = candidates.map((candidate) => candidate.id)
-  const { data: pokemonData, error: pokemonError } = await supabase
+  const pokemonRows = await loadAllRows<TrainerPokemonRow>((from, to) => supabase
     .from('trainer_pokemon')
-    .select(POKEMON_COLUMNS)
+    .select(POKEMON_COLUMNS, { count: 'exact' })
     .in('trainer_candidate_id', candidateIds)
     .order('trainer_candidate_id')
     .order('slot')
+    .range(from, to),
+  ).catch(failWith('Falha ao carregar elencos'))
 
-  if (pokemonError) {
-    throw new Error(`Falha ao carregar elencos: ${pokemonError.message}`)
-  }
-
-  const pokemonRows = (pokemonData ?? []) as unknown as TrainerPokemonRow[]
   const rosterByCandidate = new Map<number, TrainerPokemonRow[]>()
 
   for (const pokemon of pokemonRows) {

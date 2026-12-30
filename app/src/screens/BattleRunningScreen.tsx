@@ -82,7 +82,7 @@ export function BattleRunningScreen({
         <div className="flex items-center justify-around">
           <div className="w-1/3 text-left">
             <p className="text-[10px] font-bold text-[#736E58] uppercase">Seu Time</p>
-            <h3 className="text-lg font-black text-[#111111]">Treinador</h3>
+            <h3 className="text-base sm:text-lg font-black text-[#111111]">Treinador</h3>
           </div>
 
           <div className="flex items-center gap-3">
@@ -93,7 +93,7 @@ export function BattleRunningScreen({
 
           <div className="w-1/3 text-right">
             <p className="text-[10px] font-bold text-[#736E58] uppercase">Oponente</p>
-            <h3 className="text-lg font-black text-[#111111]">{opponent.trainerName}</h3>
+            <h3 className="text-base sm:text-lg font-black text-[#111111]">{opponent.trainerName}</h3>
           </div>
         </div>
         {tiebreakScore && (

@@ -131,14 +131,14 @@ export function TrainerDraftPanel({
                   disabled={isUnavailable}
                   aria-pressed={isSelected}
                   onClick={() => onSelectPokemon(poke)}
-                  className="w-full p-2.5 rounded-lg text-left flex items-center justify-between gap-2 cursor-pointer disabled:cursor-not-allowed"
+                  className="w-full p-2.5 max-sm:px-1.5 rounded-lg text-left flex items-center justify-between gap-2 cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <span className="flex items-center gap-2.5 min-w-0">
-                    <PokemonSprite src={poke.sprite} className="w-10 h-10 shrink-0 object-contain" />
+                  <span className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+                    <PokemonSprite src={poke.sprite} className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 object-contain" />
                     <span className="min-w-0">
                       <span className="block text-xs font-black text-[#111111]">{poke.species}</span>
                       {poke.name !== poke.species && (
-                        <span className="text-[9px] font-semibold text-[#736E58] block truncate max-w-52">
+                        <span className="text-[9px] font-semibold text-[#736E58] block wrap-break-word max-w-52">
                           {poke.name}
                         </span>
                       )}

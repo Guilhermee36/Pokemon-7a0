@@ -1,4 +1,5 @@
 import { Swords } from 'lucide-react'
+import { PokemonName } from '../components/PokemonName'
 import { PokemonSprite } from '../components/PokemonSprite'
 import type { Campaign } from '../engine/campaign'
 import { formatTypes } from './labels'
@@ -80,7 +81,7 @@ export function BattleStrategyScreen({
                   aria-pressed={isSelected}
                   key={idx}
                   onClick={() => onTogglePokemon(idx)}
-                  className={`p-2 rounded-xl border-2 flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
+                  className={`min-w-0 p-2 max-sm:px-0.5 max-sm:py-1 rounded-xl border-2 flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-[#FDF3E7] border-[#E24E34] shadow-xs scale-102'
                       : 'bg-[#FAF8F2] border-[#E5E0C8] hover:border-[#B5B095] opacity-70'
@@ -90,7 +91,7 @@ export function BattleStrategyScreen({
                     {poke.rating}
                   </span>
                   <PokemonSprite src={poke.sprite} className="w-12 h-12 object-contain my-1" />
-                  <p className="text-xs font-black text-[#111111] truncate w-full">{poke.species}</p>
+                  <PokemonName species={poke.species} className="text-[10px] sm:text-xs text-[#111111]" />
                   <span className="text-[9px] font-bold text-[#736E58] uppercase">
                     {formatTypes(poke.types)}
                   </span>
@@ -124,13 +125,13 @@ export function BattleStrategyScreen({
             {match.opponent.roster.map((oppPoke, oIdx) => (
               <div
                 key={oIdx}
-                className="p-2 rounded-xl border border-[#D5CFB1] bg-white flex flex-col items-center justify-between text-center shadow-2xs"
+                className="min-w-0 p-2 max-sm:p-1 rounded-xl border border-[#D5CFB1] bg-white flex flex-col items-center justify-between text-center shadow-2xs"
               >
                 <span className="text-[10px] font-black text-[#111] bg-[#EDE8D0] px-1 py-0.2 rounded">
                   {oppPoke.rating}
                 </span>
                 <PokemonSprite src={oppPoke.sprite} className="w-12 h-12 object-contain my-1" />
-                <p className="text-xs font-black text-[#111111] truncate w-full">{oppPoke.species}</p>
+                <PokemonName species={oppPoke.species} className="text-[10px] sm:text-xs text-[#111111]" />
                 <span className="text-[9px] font-bold text-[#736E58] uppercase">
                   {formatTypes(oppPoke.types)}
                 </span>

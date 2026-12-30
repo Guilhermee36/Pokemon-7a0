@@ -37,12 +37,23 @@ async function countRows(resource, query = '') {
   return count
 }
 
+// O Supabase entrega no máximo 1.000 linhas por busca, então a leitura é em partes.
+// A ordem pedida em "query" não pode ter empates.
 async function fetchRows(resource, query) {
-  const response = await fetch(`${baseUrl}/rest/v1/${resource}?${query}`, {
-    headers: { apikey: publishableKey, Authorization: `Bearer ${publishableKey}` },
-  })
-  if (!response.ok) throw new Error(`${resource}: HTTP ${response.status} ${await response.text()}`)
-  return response.json()
+  const rows = []
+  while (true) {
+    const response = await fetch(`${baseUrl}/rest/v1/${resource}?${query}&limit=1000&offset=${rows.length}`, {
+      headers: { apikey: publishableKey, Authorization: `Bearer ${publishableKey}`, Prefer: 'count=exact' },
+    })
+    if (!response.ok) throw new Error(`${resource}: HTTP ${response.status} ${await response.text()}`)
+
+    const page = await response.json()
+    const total = Number(response.headers.get('content-range')?.split('/')[1])
+    if (!Number.isFinite(total)) throw new Error(`${resource}: total ausente em Content-Range.`)
+    rows.push(...page)
+    if (rows.length >= total) return rows
+    if (page.length === 0) throw new Error(`${resource}: ${rows.length} de ${total} linhas recebidas.`)
+  }
 }
 
 const result = {

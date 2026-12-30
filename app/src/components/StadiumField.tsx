@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { isCompatible, movePokemon, type Team } from '../engine/draft'
 import { revealOnStackedLayout } from '../screens/motion'
 import type { Formation, Pokemon } from '../types/game'
+import { PokemonName } from './PokemonName'
 import { PokemonSprite } from './PokemonSprite'
 
 interface StadiumFieldProps {
@@ -71,7 +72,7 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
                 type="button"
                 key={idx}
                 onClick={() => onSlotClick(idx)}
-                className={`min-w-0 min-h-28 rounded-xl border-2 transition-all p-1.5 sm:p-2 flex flex-col items-center justify-between backdrop-blur-md cursor-pointer ${
+                className={`min-w-0 min-h-28 rounded-xl border-2 transition-all px-0.5 py-1.5 sm:p-2 flex flex-col items-center justify-between backdrop-blur-md cursor-pointer ${
                   isMoving
                     ? 'bg-[#1A251E]/85 border-amber-300 ring-2 ring-amber-400 shadow-md'
                     : poke && canFit
@@ -101,9 +102,9 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
                 </div>
 
                 {poke ? (
-                  <div className="flex flex-col items-center text-center">
+                  <div className="w-full flex flex-col items-center text-center">
                     <PokemonSprite src={poke.sprite} className="w-12 h-12 sm:w-16 sm:h-16 object-contain filter drop-shadow-md my-0.5" />
-                    <p className="text-[11px] font-black text-white leading-tight">{poke.species}</p>
+                    <PokemonName species={poke.species} className="text-[10px] sm:text-[11px] text-white" />
                     {poke.primaryRole === role && (
                       <span className="text-[8px] font-black text-amber-300 uppercase sm:tracking-widest mt-0.5">
                         Função ideal
