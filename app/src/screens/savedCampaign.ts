@@ -41,6 +41,8 @@ export function restoreCampaign(stored: unknown): SavedCampaign | null {
     && isObject(raw.elimination)
     && Array.isArray(raw.rounds) && raw.rounds.length === ROUNDS.length && raw.rounds.every(isRound)
     && isIndex(raw.currentRound, ROUNDS.length)
+    && (raw.swaps === undefined || (Array.isArray(raw.swaps) && raw.swaps.every(swap => isObject(swap) && isPokemon(swap.given))))
+    && (raw.seed === undefined || typeof raw.seed === 'string')
   if (!isValid) return null
 
   const campaign = raw as unknown as Campaign

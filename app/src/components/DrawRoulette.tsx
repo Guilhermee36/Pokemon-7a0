@@ -28,7 +28,7 @@ export function DrawRoulette({ catalog, current, kind, seed, onDone }: DrawRoule
   return (
     <div className="bg-[#FFFFFF] border border-[#D5CFB1] rounded-xl p-4 shadow-sm space-y-3">
       <div className="flex items-center justify-between">
-        <span role="status" className="text-[10px] font-black uppercase text-[#736E58] tracking-widest">
+        <span role="status" className="text-[10px] font-black uppercase text-[#645F4B] tracking-widest">
           {kind === 'momento' ? 'Sorteando o momento…' : 'Sorteando o treinador…'}
         </span>
         <button
@@ -41,7 +41,7 @@ export function DrawRoulette({ catalog, current, kind, seed, onDone }: DrawRoule
       </div>
 
       <div className="relative h-48 overflow-hidden rounded-lg border-2 border-[#1A1A1A] bg-[#FAF8F2]" aria-hidden>
-        <div className="absolute inset-x-0 top-16 h-16 bg-[#FDF3E7] border-y-2 border-[#E24E34]" />
+        <div className="absolute inset-x-0 top-16 h-16 bg-[#FDF3E7] border-y-2 border-[#C2371F]" />
         {/* Cada nome tem 4rem; a janela mostra 3 e o sorteado para no meio. */}
         <div
           className="roulette-reel relative pt-16"
@@ -50,7 +50,7 @@ export function DrawRoulette({ catalog, current, kind, seed, onDone }: DrawRoule
           {reel.map((moment, index) => (
             <div key={index} className="h-16 px-3 flex flex-col items-center justify-center text-center">
               <span className="text-lg font-black text-[#111111] leading-tight truncate max-w-full">{moment.trainerName}</span>
-              <span className="text-xs font-bold text-[#E24E34] truncate max-w-full">{moment.momentName}</span>
+              <span className="text-xs font-bold text-[#C2371F] truncate max-w-full">{moment.momentName}</span>
             </div>
           ))}
         </div>

@@ -8,6 +8,9 @@ de sete partidas.
 3. Dispute três partidas de grupo, oitavas, quartas, semifinal e final.
 4. Veja o resultado. Uma derrota no mata-mata encerra a campanha.
 
+Há também o Desafio do Dia, igual para todos, 11 copas temáticas e uma carreira com 18
+conquistas, guardada no navegador.
+
 As regras que valem estão em [`docs/design/DECISOES.md`](docs/design/DECISOES.md).
 
 ## Rodar no seu computador

@@ -14,15 +14,18 @@ interface SavedDraft {
   currentId: string
   difficulty: Difficulty
   battleMode: BattleMode
+  cupId?: string | null
 }
 
 export interface ResumableDraft {
   draft: DraftState
   difficulty: Difficulty
   battleMode: BattleMode
+  /** Copa do draft, ou `null` na Liga Aberta. Ausente nos drafts salvos antes desta regra. */
+  cupId?: string | null
 }
 
-export function toSavedDraft({ draft, difficulty, battleMode }: ResumableDraft): SavedDraft {
+export function toSavedDraft({ draft, difficulty, battleMode, cupId }: ResumableDraft): SavedDraft {
   return {
     seed: draft.seed,
     draws: draft.draws,
@@ -33,6 +36,7 @@ export function toSavedDraft({ draft, difficulty, battleMode }: ResumableDraft):
     currentId: draft.current.id,
     difficulty,
     battleMode,
+    cupId,
   }
 }
 
@@ -69,5 +73,6 @@ export function restoreDraft(stored: unknown, catalog: readonly TrainerMoment[])
     current,
   }
   if (isDraftComplete(draft)) return null
-  return { draft, difficulty: saved.difficulty!, battleMode: saved.battleMode! }
+  const hasCup = saved.cupId === null || typeof saved.cupId === 'string'
+  return { draft, difficulty: saved.difficulty!, battleMode: saved.battleMode!, ...(hasCup && { cupId: saved.cupId }) }
 }

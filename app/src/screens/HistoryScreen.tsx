@@ -17,21 +17,21 @@ const formatBalance = (value: number) => (value > 0 ? `+${value}` : String(value
 function RunCard({ run }: { run: HistoryRun }) {
   const formation = FORMATIONS.find(item => item.id === run.formation_id)?.name ?? run.formation_id
   return (
-    <li className={`bg-[#FFFFFF] border-2 rounded-xl p-4 shadow-xs space-y-3 ${run.champion ? 'border-[#E24E34]' : 'border-[#D5CFB1]'}`}>
+    <li className={`bg-[#FFFFFF] border-2 rounded-xl p-4 shadow-xs space-y-3 ${run.champion ? 'border-[#C2371F]' : 'border-[#D5CFB1]'}`}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
         <div>
           <h3 className="text-sm font-black text-[#111111] flex items-center gap-1.5">
-            {run.champion && <Trophy className="w-4 h-4 text-[#E24E34]" />}
+            {run.champion && <Trophy className="w-4 h-4 text-[#C2371F]" />}
             {describeOutcome(run)}
           </h3>
-          <p className="text-[11px] font-semibold text-[#736E58]">
+          <p className="text-[11px] font-semibold text-[#645F4B]">
             {formatDate(run.created_at)} • {DIFFICULTY_LABELS[run.difficulty]} • {MODE_LABELS[run.battle_mode]} • {formation}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-black uppercase">
           {run.perfect
-            ? <span className="px-2 py-0.5 rounded bg-[#E24E34] text-white">Run perfeita</span>
-            : run.unbeaten && <span className="px-2 py-0.5 rounded bg-[#27AE60] text-white">Invicto</span>}
+            ? <span className="px-2 py-0.5 rounded bg-[#C2371F] text-white">Run perfeita</span>
+            : run.unbeaten && <span className="px-2 py-0.5 rounded bg-[#1E7A44] text-white">Invicto</span>}
           <span className="px-2 py-0.5 rounded bg-[#EDE8D0] text-[#4A4533]">{run.wins}V {run.losses}D</span>
           <span className="px-2 py-0.5 rounded bg-[#EDE8D0] text-[#4A4533]">KOs {formatBalance(run.ko_balance)}</span>
         </div>
@@ -49,7 +49,7 @@ function RunCard({ run }: { run: HistoryRun }) {
           {run.rounds.map((round, index) => (
             <li key={index} className="flex items-baseline justify-between gap-3 border-t border-[#E5E0C8] pt-1">
               <span>
-                <strong>{round.opponentName}</strong> <span className="text-[#736E58]">({round.name.split(' - ').at(-1)})</span>
+                <strong>{round.opponentName}</strong> <span className="text-[#645F4B]">({round.name.split(' - ').at(-1)})</span>
               </span>
               <span className={`font-black whitespace-nowrap ${round.won ? 'text-[#1E8449]' : 'text-[#C0392B]'}`}>
                 {round.playerScore} x {round.opponentScore}
@@ -106,7 +106,7 @@ export function HistoryScreen({ onBack }: { onBack: () => void }) {
       </div>
 
       {status === 'falhou' && (
-        <div role="alert" className="bg-[#FDF3E7] border border-[#E24E34] rounded-xl p-3 flex items-center justify-between gap-3 text-xs font-semibold text-[#4A4533]">
+        <div role="alert" className="bg-[#FDF3E7] border border-[#C2371F] rounded-xl p-3 flex items-center justify-between gap-3 text-xs font-semibold text-[#4A4533]">
           <span>Não consegui buscar o histórico na internet, então as partidas salvas lá não aparecem agora.{runs.length > 0 && ' Abaixo estão só as deste navegador.'}</span>
           <button
             onClick={() => {
@@ -126,13 +126,13 @@ export function HistoryScreen({ onBack }: { onBack: () => void }) {
           <dl className="grid grid-cols-3 gap-2 text-center">
             {stats.map(({ label, value }) => (
               <div key={label} className="bg-[#F7F4E9] border border-[#D5CFB1] rounded-xl p-3 flex flex-col justify-between">
-                <dt className="text-[10px] font-black uppercase text-[#736E58]">{label}</dt>
+                <dt className="text-[10px] font-black uppercase text-[#645F4B]">{label}</dt>
                 <dd className="text-xl font-black text-[#111111]">{value}</dd>
               </div>
             ))}
           </dl>
           {runs.some(run => run.onlyHere) && status !== 'falhou' && (
-            <p className="text-[11px] font-semibold text-[#736E58]">
+            <p className="text-[11px] font-semibold text-[#645F4B]">
               Parte das partidas está guardada só neste navegador. Limpar os dados do navegador apaga essas partidas.
             </p>
           )}
@@ -143,7 +143,7 @@ export function HistoryScreen({ onBack }: { onBack: () => void }) {
       )}
 
       {status === 'carregando' && (
-        <p role="status" className="flex items-center justify-center gap-2 text-xs font-bold text-[#736E58]">
+        <p role="status" className="flex items-center justify-center gap-2 text-xs font-bold text-[#645F4B]">
           <RefreshCw className="w-4 h-4 animate-spin" />
           Buscando suas partidas…
         </p>
@@ -151,7 +151,7 @@ export function HistoryScreen({ onBack }: { onBack: () => void }) {
       {runs.length === 0 && status === 'pronto' && (
         <div className="bg-[#F7F4E9] border border-[#D5CFB1] rounded-xl p-8 text-center">
           <p className="text-sm font-black text-[#111111]">Nenhuma partida por aqui ainda</p>
-          <p className="mt-1 text-xs text-[#736E58]">Termine uma campanha e ela aparece nesta tela.</p>
+          <p className="mt-1 text-xs text-[#645F4B]">Termine uma campanha e ela aparece nesta tela.</p>
         </div>
       )}
     </div>

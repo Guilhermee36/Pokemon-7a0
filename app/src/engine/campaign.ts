@@ -1,13 +1,21 @@
-import { getOpponentForRound, getTrainerKey } from '../data/trainerRegistry.ts'
+import { getCupOpponent, type Cup } from '../data/cups.ts'
+import { getTrainerKey } from '../data/trainerRegistry.ts'
 import type { BattleMode, Difficulty, Formation, Pokemon, TrainerMoment } from '../types/game.ts'
 import { chooseOpponentTrio } from './ai.ts'
+import { getArena, pickArena } from './arena.ts'
 import { ELIMINATION_CONFIG, ROUNDS, type EliminationConfig, type RoundConfig } from './config.ts'
+import { planHappenings, type PlannedHappening } from './happenings.ts'
 import { playMatch, type MatchResult } from './match.ts'
-import type { Rng } from './rng.ts'
+import { createSeededRng, type Rng } from './rng.ts'
+import type { SwapRecord } from './troca.ts'
 
 export interface CampaignRound extends RoundConfig {
   readonly opponent: TrainerMoment
   readonly opponentLineup: readonly number[]
+  /** Ausente nas campanhas salvas antes das arenas. */
+  readonly arenaId?: string
+  /** Pontos que um acontecimento deu ou tirou do jogador nesta partida. */
+  readonly happeningBonus?: number
   /** Preenchidos quando a partida é jogada. */
   readonly playerLineup: readonly number[] | null
   readonly result: MatchResult | null
@@ -26,6 +34,14 @@ export interface Campaign {
   /** Próxima partida, ou a última jogada quando a campanha acabou. */
   readonly currentRound: number
   readonly status: CampaignStatus
+  /** Semente do Desafio do Dia. Sem ela, a campanha usa sorteio comum. */
+  readonly seed?: string
+  /** Trocas da Fábrica já feitas. Ausente nas campanhas salvas antes da regra. */
+  readonly swaps?: readonly SwapRecord[]
+  /** Copa escolhida. Ausente na Liga Aberta. */
+  readonly cupId?: string
+  /** Ausente nas campanhas salvas antes dos acontecimentos. */
+  readonly happenings?: readonly PlannedHappening[]
 }
 
 export interface CampaignSetup {
@@ -35,6 +51,10 @@ export interface CampaignSetup {
   difficulty: Difficulty
   mode: BattleMode
   elimination?: EliminationConfig
+  seed?: string
+  cup?: Cup
+  /** Liga os acontecimentos entre as partidas. */
+  withHappenings?: boolean
 }
 
 /** Completa a escalação de elencos curtos repetindo a ordem, para o adversário nunca faltar. */
@@ -43,26 +63,33 @@ function fillLineup(lineup: number[], size: number): number[] {
 }
 
 export function createCampaign(setup: CampaignSetup, rng: Rng): Campaign {
-  const { team, formation, trainers, difficulty, mode, elimination = ELIMINATION_CONFIG } = setup
+  const { team, formation, trainers, difficulty, mode, elimination = ELIMINATION_CONFIG, seed, cup, withHappenings = false } = setup
   if (team.length !== formation.slots.length) throw new Error('O time precisa estar completo.')
 
   const usedTrainers = new Set<string>()
   const rounds = ROUNDS.map((round, index): CampaignRound => {
-    const opponent = getOpponentForRound(index, trainers, rng, usedTrainers)
+    const opponent = getCupOpponent(cup, index, trainers, rng, usedTrainers)
     usedTrainers.add(getTrainerKey(opponent))
+    const arena = pickArena(rng)
     const lineup = round.slotsCount === 6
       ? opponent.roster.map((_, slot) => slot)
-      : chooseOpponentTrio(opponent.roster, [...team], difficulty, rng)
+      : chooseOpponentTrio(opponent.roster, [...team], difficulty, rng, arena)
     return {
       ...round,
       opponent,
       opponentLineup: fillLineup(lineup, round.slotsCount),
+      arenaId: arena.id,
       playerLineup: null,
       result: null,
     }
   })
 
-  return { team, formation, difficulty, mode, elimination, rounds, currentRound: 0, status: 'em-andamento' }
+  return {
+    team, formation, difficulty, mode, elimination, rounds, currentRound: 0, status: 'em-andamento',
+    ...(seed && { seed }),
+    ...(cup && { cupId: cup.id }),
+    ...(withHappenings && { happenings: planHappenings(rng, cup?.id) }),
+  }
 }
 
 /** Escalação automática: os melhores ratings, ou o time todo na ordem dos slots na final. */
@@ -82,8 +109,11 @@ function isEliminated(rounds: readonly CampaignRound[], playedIndex: number, rul
   return groupWins < rules.groupWinsNeeded
 }
 
-/** Joga a partida atual com a escalação recebida e devolve a campanha atualizada. */
-export function playRound(campaign: Campaign, playerLineup: readonly number[], rng: Rng): Campaign {
+/**
+ * Joga a partida atual com a escalação recebida e devolve a campanha atualizada.
+ * No Desafio do Dia, a sorte de cada partida vem da semente: recarregar não muda o resultado.
+ */
+export function playRound(campaign: Campaign, playerLineup: readonly number[], fallbackRng: Rng): Campaign {
   if (campaign.status !== 'em-andamento') throw new Error('A campanha já terminou.')
   const index = campaign.currentRound
   const round = campaign.rounds[index]
@@ -92,6 +122,7 @@ export function playRound(campaign: Campaign, playerLineup: readonly number[], r
     && playerLineup.every(slot => campaign.team[slot] !== undefined)
   if (!isValid) throw new Error(`Escale ${round.slotsCount} Pokémon diferentes do time.`)
 
+  const rng = campaign.seed ? createSeededRng(`${campaign.seed}:partida:${index}`) : fallbackRng
   const result = playMatch({
     playerTeam: campaign.team,
     formation: campaign.formation,
@@ -100,6 +131,8 @@ export function playRound(campaign: Campaign, playerLineup: readonly number[], r
     opponentLineup: round.opponentLineup,
     mode: campaign.mode,
     difficulty: campaign.difficulty,
+    arena: getArena(round.arenaId),
+    happeningBonus: round.happeningBonus,
   }, rng)
   const rounds = campaign.rounds.map((item, i) => (i === index ? { ...item, playerLineup, result } : item))
 

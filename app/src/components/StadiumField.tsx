@@ -1,9 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { isCompatible, movePokemon, type Team } from '../engine/draft'
+import { getBestSlot } from '../screens/draftHints'
 import { revealOnStackedLayout } from '../screens/motion'
 import type { Formation, Pokemon } from '../types/game'
 import { PokemonName } from './PokemonName'
 import { PokemonSprite } from './PokemonSprite'
+import { PokemonStats } from './PokemonStats'
+import { RoleIcon } from './RoleIcon'
+import { TypeChips } from './TypeChips'
 
 interface StadiumFieldProps {
   formation: Formation
@@ -29,22 +33,24 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
     <div ref={fieldRef} className="scroll-mt-3 md:col-span-7 flex flex-col space-y-3">
       <div className="bg-[#FFFFFF] border border-[#D5CFB1] rounded-xl p-3 flex items-center justify-between shadow-xs">
         <div>
-          <span className="text-xs font-black text-[#111111] uppercase tracking-wide">
-            Estádio da Liga Pokémon <span className="hidden sm:inline">(Grid 3x2)</span>
+          <span className="text-base font-black text-[#111111]">
+            Seu time
           </span>
-          <p className="text-[11px] text-[#736E58]">
+          <p className="text-sm text-[#645F4B]">
             {movingPokemon
-              ? `Mova ${movingPokemon.species} para um slot destacado, ou clique nele de novo para cancelar`
+              ? `Toque na vaga para onde ${movingPokemon.species} vai`
               : selectedPokemonToPlace
-              ? `Encaixe ${selectedPokemonToPlace.species} em um slot compatível (${selectedPokemonToPlace.roles.join(', ')})`
+              ? getBestSlot(team, formation, selectedPokemonToPlace) === null
+                ? `Sem vaga livre para ${selectedPokemonToPlace.species}. Toque em alguém do time e mude de lugar`
+                : `Toque em uma vaga acesa para ${selectedPokemonToPlace.species}`
               : isDrawing
-              ? 'Sorteando quem oferece o próximo Pokémon…'
+              ? 'Sorteando…'
               : filledCount > 0
-              ? 'Escolha um Pokémon da lista, ou clique em um do campo para mudá-lo de lugar'
-              : 'Escolha um Pokémon da lista para alocar no campo'}
+              ? 'Escolha o próximo, ou toque em alguém para mudar de lugar'
+              : 'Faltam 6. Escolha o primeiro na lista'}
           </p>
         </div>
-        <span className="shrink-0 whitespace-nowrap text-xs font-black bg-[#E24E34] text-white px-2.5 py-1 rounded-md">
+        <span className="shrink-0 whitespace-nowrap text-base font-black bg-[#C2371F] text-white px-3 py-1 rounded-md">
           {filledCount} / 6
         </span>
       </div>
@@ -92,7 +98,7 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
                       ? 'bg-amber-400 text-slate-950 border-amber-300 font-black'
                       : 'text-white bg-black/60 border-white/20'
                   }`}>
-                    {role} {poke && poke.primaryRole === role && '★'}
+                    {role}{poke && poke.primaryRole === role && ' ★'}
                   </span>
                   {poke && (
                     <span className="text-xs font-black text-amber-300 bg-black/70 px-1.5 py-0.5 rounded">
@@ -105,30 +111,15 @@ export function StadiumField({ formation, team, selectedPokemonToPlace, movingSl
                   <div className="w-full flex flex-col items-center text-center">
                     <PokemonSprite src={poke.sprite} className="w-12 h-12 sm:w-16 sm:h-16 object-contain filter drop-shadow-md my-0.5" />
                     <PokemonName species={poke.species} className="text-[10px] sm:text-[11px] text-white" />
-                    {poke.primaryRole === role && (
-                      <span className="text-[8px] font-black text-amber-300 uppercase sm:tracking-widest mt-0.5">
-                        Função ideal
-                      </span>
-                    )}
+                    <span className="my-1"><TypeChips types={poke.types} /></span>
+                    <PokemonStats pokemon={poke} onDark />
                   </div>
                 ) : (
                   <div className="my-auto flex flex-col items-center text-center">
-                    <div className={`w-12 h-12 rounded-full border-2 border-dashed flex items-center justify-center text-[10px] font-bold ${
-                      isPreferred ? 'border-amber-300 text-amber-300 bg-amber-400/20' : 'border-white/50 text-white/70'
-                    }`}>
-                      Slot {idx + 1}
-                    </div>
-                    <span className="text-[10px] text-white/80 font-bold mt-1">
-                      {isPreferred ? 'IDEAL' : canFit ? 'COMPATÍVEL' : role}
-                    </span>
+                    <RoleIcon role={role} className={`w-12 h-12 ${pokemonToFit && !canFit ? 'opacity-40' : ''}`} />
+                    <span className="min-h-5 text-xs text-white font-black mt-1">{isPreferred ? 'Ideal ★' : canFit ? 'Cabe' : ''}</span>
                   </div>
                 )}
-
-                <div className={`w-full text-center ${poke ? '' : 'hidden sm:block'}`}>
-                  <span className="text-[9px] text-white/60 font-semibold">
-                    {poke ? poke.roles.join(' / ') : role}
-                  </span>
-                </div>
               </button>
             )
           })}

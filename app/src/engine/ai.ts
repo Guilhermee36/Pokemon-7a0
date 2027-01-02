@@ -1,5 +1,6 @@
 import type { Difficulty, Pokemon } from '../types/game.ts'
 import { AI_CONFIG, DIFFICULTY_CONFIG } from './config.ts'
+import { getArenaPoints, type Arena } from './arena.ts'
 import { shuffle, type Rng } from './rng.ts'
 import { TYPE_CHART } from './types.ts'
 
@@ -26,12 +27,15 @@ function getCounterScore(attackerTypes: string[], targetTypes: string[]): number
  * - Médio: melhores ratings e vantagens de tipo contra o time do jogador.
  * - Difícil: peso maior para as vantagens de tipo, Velozes e Tanques contra
  *   times muito ofensivos, e preferência por Suportes.
+ *
+ * No médio e no difícil, a arena da partida também pesa.
  */
 export function chooseOpponentTrio(
   oppRoster: Pokemon[],
   playerTeam: (Pokemon | null)[],
   difficulty: Difficulty,
-  rng: Rng = Math.random
+  rng: Rng = Math.random,
+  arena: Arena | null = null
 ): number[] {
   const config = DIFFICULTY_CONFIG[difficulty]
   const indices = oppRoster.map((_, idx) => idx)
@@ -48,8 +52,12 @@ export function chooseOpponentTrio(
     if (playerIsOffensive && pokemon.speed >= AI_CONFIG.fastMinSpeed) score += config.fastBonus
     if (playerIsOffensive && pokemon.defense >= AI_CONFIG.tankMinDefense) score += config.tankBonus
     if (pokemon.roles.includes('Suporte')) score += config.supportBonus
+    score += getArenaPoints(pokemon, arena) * config.arenaWeight
+    score += (rng() - 0.5) * 2 * config.surprise
     return { idx, score }
   })
 
-  return scored.sort((a, b) => b.score - a.score).slice(0, 3).map(s => s.idx)
+  // A ordem de entrada também é segredo: em ordem de nota, dava para prever cada duelo.
+  const trio = scored.sort((a, b) => b.score - a.score).slice(0, 3).map(s => s.idx)
+  return shuffle(trio, rng)
 }

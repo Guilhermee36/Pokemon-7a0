@@ -82,6 +82,47 @@ function checkAccess(database) {
   }
 }
 
+function checkRatings(database) {
+  const as = (sql) => psql(database, ['-At', '-c', 'set role anon', '-c', sql])
+  const read = (sql) => {
+    const run = as(sql)
+    assert.ok(run.ok, run.err)
+    return run.out
+  }
+  // Refaz a conta fora do banco e compara linha por linha.
+  const teams = JSON.parse(query(database, `select json_agg(t) from (select c.game_id, c.name, json_agg(p.rating) as ratings
+    from public.trainer_candidates c join public.trainer_pokemon p on p.trainer_candidate_id = c.id
+    where c.status = 'approved' and c.game_id is not null group by c.id) t`))
+  const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length
+  const near = (actual, expected, label) => assert.ok(Math.abs(actual - expected) <= 0.0501, `${label}: ${actual}, esperado ${expected}`)
+  const byMoment = new Map(JSON.parse(read('select json_agg(v) from public.trainer_moment_ratings v')).map((row) => [row.game_id, row]))
+  const byName = new Map(JSON.parse(read('select json_agg(v) from public.trainer_ratings v')).map((row) => [row.name, row]))
+  assert.equal(byMoment.size, teams.length)
+  assert.equal(byName.size, new Set(teams.map((team) => team.name)).size)
+  for (const team of teams) {
+    const row = byMoment.get(team.game_id)
+    near(row.rating_avg, mean(team.ratings), team.game_id)
+    assert.deepEqual([row.pokemon_count, row.rating_max], [team.ratings.length, Math.max(...team.ratings)], team.game_id)
+    assert.ok(row.main_type, `${team.game_id} sem tipo principal`)
+  }
+  for (const [name, row] of byName) {
+    const averages = teams.filter((team) => team.name === name).map((team) => mean(team.ratings))
+    assert.equal(row.moments, averages.length, name)
+    near(row.rating_avg, mean(averages), name)
+    near(row.rating_low, Math.min(...averages), name)
+    near(row.rating_high, Math.max(...averages), name)
+  }
+  // Um momento que sai do jogo muda o resultado na hora.
+  const ash = "select moments from public.trainer_ratings where name = 'Ash Ketchum'"
+  const [before, after] = query(database, `begin; ${ash}; update public.trainer_candidates set status = 'rejected'
+    where game_id = 'ash_anime_johto_gary'; ${ash}; rollback`).split('\n')
+  assert.equal(Number(after), Number(before) - 1)
+  for (const view of ['trainer_moment_ratings', 'trainer_ratings']) {
+    assert.ok(as(`delete from public.${view}`).err, `${view} deveria ser só leitura`)
+    assert.equal(query(database, `select has_table_privilege('anon', 'public.${view}', 'insert, update, delete, truncate')`), 'f')
+  }
+}
+
 // Imita o login do Supabase: o jogador vem do token, aqui guardado em request.jwt.claims.
 const AUTH_STUB = `
   create schema auth;
@@ -166,6 +207,7 @@ for (const [name, files] of Object.entries(orders)) {
     assert.deepEqual(check(database), totals)
     assert.equal(query(database, SNAPSHOT), first, 'a segunda execução mudou os dados')
     checkAccess(database)
+    checkRatings(database)
     checkRuns(database)
     // O histórico não pode sumir se a migração for executada outra vez.
     for (const file of schema) apply(database, file)
@@ -178,4 +220,5 @@ for (const [name, files] of Object.entries(orders)) {
 }
 assert.equal(new Set(snapshots).size, 1, 'a ordem de execução mudou o resultado')
 console.log('ok: histórico, cada jogador só alcança as próprias partidas')
+console.log('ok: rating médio, por momento e por treinador, só leitura')
 console.log('ok: as duas ordens dão o mesmo conteúdo')

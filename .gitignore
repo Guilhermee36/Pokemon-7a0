@@ -16,3 +16,6 @@ artifacts/**/*.inspect.ndjson
 __pycache__/
 *.pyc
 
+
+# Copias de seguranca locais
+backup/

@@ -1,12 +1,16 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import confetti from 'canvas-confetti'
 import { GameHeader } from './components/GameHeader'
 import { PassiveTooltip } from './components/PassiveTooltip'
 import { RulebookModal } from './components/RulebookModal'
+import { findCup } from './data/cups'
 import { toRunInsert } from './data/runHistory'
 import { saveRun } from './data/runRepository'
 import { loadPlayableTrainers } from './data/trainerRepository'
 import { createCampaign, playRound, skipCampaign, type Campaign } from './engine/campaign'
+import { chooseHappening } from './engine/happenings'
+import { addCampaign, getNextGoals, restoreCareer, trainerKey, type CareerUpdate } from './engine/career'
+import { addDailyResult, countDailyDays, getDailyChallenge, getDailyKey, getDayKey, restoreDailyLog } from './engine/daily'
 import {
   canRerollMoment,
   canRerollTrainer,
@@ -20,10 +24,13 @@ import {
   startDraft,
   type DraftState,
 } from './engine/draft'
+import { createSeededRng } from './engine/rng'
+import { swapPokemon } from './engine/troca'
 import { exportBattleLog } from './screens/battleLog'
 import { readStored, writeStored } from './screens/browserStorage'
 import { BattleRunningScreen } from './screens/BattleRunningScreen'
 import { BattleStrategyScreen } from './screens/BattleStrategyScreen'
+import { CareerScreen } from './screens/CareerScreen'
 import { CatalogErrorScreen } from './screens/CatalogErrorScreen'
 import { CatalogLoadingScreen } from './screens/CatalogLoadingScreen'
 import { DraftScreen } from './screens/DraftScreen'
@@ -39,14 +46,30 @@ import { restoreCampaign, SAVED_CAMPAIGN_KEY, type SavedCampaign } from './scree
 import { restoreDraft, SAVED_DRAFT_KEY, toSavedDraft } from './screens/savedDraft'
 import type { BattleMode, Difficulty, Formation, Pokemon, TrainerMoment } from './types/game'
 
+const CAREER_KEY = '7a0:carreira:v1'
+const DAILY_KEY = '7a0:diario:v1'
+/** Cópia do draft do desafio, que sobrevive a um jogo comum no meio do caminho. */
+const DAILY_DRAFT_KEY = '7a0:diario-draft:v1'
+const CUP_KEY = '7a0:copa:v1'
+/** Logo depois de trocar de tela, um clique é a sobra do clique duplo na tela anterior. */
+const SCREEN_SWITCH_MS = 350
+
+const getToday = () => getDailyChallenge(getDayKey(new Date()))
+
 /** As telas só guardam o estado e mostram o resultado: as regras ficam em `engine/`. */
 export function App() {
   const [trainers, setTrainers] = useState<TrainerMoment[]>([])
   const [isCatalogLoading, setIsCatalogLoading] = useState(true)
   const [catalogError, setCatalogError] = useState<string | null>(null)
   const [phase, setPhase] = useState<GamePhase>('formation')
-  const [battleMode, setBattleMode] = useState<BattleMode>('x1')
-  const [difficulty, setDifficulty] = useState<Difficulty>('medio')
+  const [chosenMode, setBattleMode] = useState<BattleMode>('x1')
+  const [chosenDifficulty, setDifficulty] = useState<Difficulty>('medio')
+
+  /** Guardada à parte: vale também para o draft retomado depois de recarregar a página. */
+  const [cupId, setCupId] = useState(() => {
+    const stored = readStored(CUP_KEY)
+    return typeof stored === 'string' ? stored : null
+  })
 
   // Draft
   const [draft, setDraft] = useState<DraftState | null>(null)
@@ -69,8 +92,23 @@ export function App() {
   const [playerLineup, setPlayerLineup] = useState<number[]>([])
   const [currentDuelStep, setCurrentDuelStep] = useState(0)
   const [saveStatus, setSaveStatus] = useState<{ campaign: Campaign | null; status: SaveStatus }>({ campaign: null, status: 'salvando' })
-  /** Tela para onde o histórico volta. */
+  // Progresso entre campanhas, só neste navegador.
+  const [career, setCareer] = useState(() => restoreCareer(readStored(CAREER_KEY)))
+  const [careerNews, setCareerNews] = useState<CareerUpdate | null>(null)
+  const [dailyLog, setDailyLog] = useState(() => restoreDailyLog(readStored(DAILY_KEY)))
+  const [today, setToday] = useState(getToday)
+  const [isDailyRepeat, setIsDailyRepeat] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
+  /** Tela para onde o histórico e a carreira voltam. */
   const [historyOrigin, setHistoryOrigin] = useState<GamePhase>('formation')
+
+  const isMenu = phase === 'formation' || phase === 'history' || phase === 'career'
+
+  // No Desafio do Dia as regras vêm da data, sem mexer no que a pessoa escolheu para os outros jogos.
+  const dailyKey = getDailyKey(draft?.seed ?? campaign?.seed)
+  const dailyRules = dailyKey && !isMenu ? getDailyChallenge(dailyKey) : null
+  const difficulty = dailyRules?.difficulty ?? chosenDifficulty
+  const battleMode = dailyRules?.mode ?? chosenMode
 
   const reloadCatalog = useCallback(async () => {
     try {
@@ -95,9 +133,17 @@ export function App() {
   // Fechar ou recarregar a página no meio do draft não perde o time.
   useEffect(() => {
     if (phase === 'draft' && draft) {
-      writeStored(SAVED_DRAFT_KEY, toSavedDraft({ draft, difficulty, battleMode }))
+      const saved = toSavedDraft({ draft, difficulty, battleMode, cupId })
+      writeStored(SAVED_DRAFT_KEY, saved)
+      if (getDailyKey(draft.seed)) writeStored(DAILY_DRAFT_KEY, saved)
     }
-  }, [phase, draft, difficulty, battleMode])
+  }, [phase, draft, difficulty, battleMode, cupId])
+
+  useEffect(() => {
+    if (!notice) return
+    const timer = setTimeout(() => setNotice(null), 5000)
+    return () => clearTimeout(timer)
+  }, [notice])
 
   useEffect(() => {
     if (campaign && (phase === 'battle-strategy' || phase === 'battle-running')) {
@@ -106,11 +152,50 @@ export function App() {
     }
   }, [phase, campaign, shownRound, currentDuelStep])
 
+  // Cada tela nova abre do topo: a anterior pode ter ficado rolada até o botão.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [phase, campaign?.currentRound])
+
+  // Só trocas de tela contam: ao abrir a página, o primeiro clique vale na hora.
+  const lastScreen = useRef({ phase, openedAt: -Infinity })
+  useEffect(() => {
+    if (lastScreen.current.phase !== phase) lastScreen.current = { phase, openedAt: performance.now() }
+  }, [phase])
+
+  /** Sem isto, o segundo clique em "Continuar" poderia decidir um acontecimento, que não volta atrás. */
+  const ignoreLeftoverClick = (event: MouseEvent) => {
+    if (performance.now() - lastScreen.current.openedAt > SCREEN_SWITCH_MS) return
+    event.preventDefault()
+    event.stopPropagation()
+  }
+
   const forgetSavedGame = () => {
     writeStored(SAVED_DRAFT_KEY, null)
     setStoredDraft(null)
     writeStored(SAVED_CAMPAIGN_KEY, null)
     setSavedCampaign(null)
+  }
+
+  const changeCup = (id: string | null) => {
+    setCupId(id)
+    writeStored(CUP_KEY, id)
+  }
+
+  /** Volta ao menu sem encerrar nada: o jogo em andamento aparece lá para continuar. */
+  const goToMenu = () => {
+    if (phase === 'draft' && draft) {
+      setStoredDraft(toSavedDraft({ draft, difficulty, battleMode, cupId }))
+    } else if (campaign && (phase === 'battle-strategy' || phase === 'battle-running')) {
+      setSavedCampaign({ campaign, phase, shownRound, currentDuelStep })
+    }
+    setShowRulebook(false)
+    setHoveredPassive(null)
+    setNotice(null)
+    confetti.reset()
+    setToday(getToday())
+    setPhase('formation')
+    window.scrollTo(0, 0)
   }
 
   const retryCatalog = () => {
@@ -126,31 +211,71 @@ export function App() {
     setSelectedPokemonToPlace(null)
     setMovingSlot(null)
     setHoveredPassive(null)
+    setNotice(null)
   }
 
-  const startNewRun = (formation: Formation) => {
+  /** Vale também para o desafio abandonado no meio, senão bastaria recomeçar já sabendo os sorteios. */
+  const recordDaily = (played: Campaign) => {
+    const log = restoreDailyLog(readStored(DAILY_KEY))
+    const nextLog = addDailyResult(log, played)
+    writeStored(DAILY_KEY, nextLog)
+    setDailyLog(nextLog)
+    setIsDailyRepeat(nextLog === log)
+  }
+
+  const abandonSavedGame = () => {
+    if (savedCampaign) recordDaily(savedCampaign.campaign)
     forgetSavedGame()
-    updateDraft(startDraft(trainers, formation, `${Date.now()}-${Math.random()}`), 'treinador')
+  }
+
+  const startNewRun = (formation: Formation, seed = `${Date.now()}-${Math.random()}`) => {
+    abandonSavedGame()
+    updateDraft(startDraft(trainers, formation, seed), 'treinador')
     setCampaign(null)
     setPhase('draft')
+  }
+
+  /** Consulta a data no clique: a página pode ter ficado aberta desde ontem. */
+  const startDaily = () => {
+    const challenge = getToday()
+    setToday(challenge)
+    if (!Object.hasOwn(dailyLog, challenge.key)) {
+      // Desafio já começado continua de onde parou: recomeçar seria jogar já sabendo os sorteios.
+      if (savedCampaign?.campaign.seed === challenge.seed) return resumeGame()
+      const started = restoreDraft(readStored(DAILY_DRAFT_KEY), trainers)
+      if (started?.draft.seed === challenge.seed) {
+        abandonSavedGame()
+        updateDraft(started.draft, null)
+        setCampaign(null)
+        setPhase('draft')
+        return
+      }
+    }
+    startNewRun(challenge.formation, challenge.seed)
   }
 
   const resumeGame = () => {
     if (savedCampaign) {
       const { campaign: saved } = savedCampaign
-      setDifficulty(saved.difficulty)
-      setBattleMode(saved.mode)
+      if (!getDailyKey(saved.seed)) {
+        setDifficulty(saved.difficulty)
+        setBattleMode(saved.mode)
+      }
       setDraft(null)
       setCampaign(saved)
       setShownRound(savedCampaign.shownRound)
       setCurrentDuelStep(savedCampaign.currentDuelStep)
-      setPlayerLineup([])
+      // Quem só passou pelo menu reencontra a escalação que estava montando.
+      if (saved !== campaign) setPlayerLineup([])
       setPhase(savedCampaign.phase)
       return
     }
     if (!savedDraft) return
-    setDifficulty(savedDraft.difficulty)
-    setBattleMode(savedDraft.battleMode)
+    if (!getDailyKey(savedDraft.draft.seed)) {
+      setDifficulty(savedDraft.difficulty)
+      setBattleMode(savedDraft.battleMode)
+      if (savedDraft.cupId !== undefined) changeCup(savedDraft.cupId)
+    }
     updateDraft(savedDraft.draft, null)
     setCampaign(null)
     setPhase('draft')
@@ -164,7 +289,7 @@ export function App() {
       if (movingSlot !== slotIndex) {
         const change = movePokemon(draft.team, draft.formation, movingSlot, slotIndex)
         if (!change.ok) {
-          alert('As funções não permitem essa mudança de lugar.')
+          setNotice('As funções não permitem essa mudança de lugar.')
           return
         }
         setDraft({ ...draft, team: change.team })
@@ -181,7 +306,7 @@ export function App() {
 
     const pick = pickPokemon(draft, trainers, selectedPokemonToPlace, slotIndex)
     if (!pick.ok) {
-      alert(pick.reason === 'repetido'
+      setNotice(pick.reason === 'repetido'
         ? 'Este exemplar já está no seu time. Escolha outra vaga do elenco.'
         : `Este Pokémon (${selectedPokemonToPlace.species}) não é compatível com o slot ${draft.formation.slots[slotIndex]}!`)
       return
@@ -192,14 +317,20 @@ export function App() {
     if (isComplete) startCampaign(pick.state)
   }
 
-  const startCampaign = ({ team, formation }: DraftState) => {
+  const startCampaign = ({ team, formation, seed }: DraftState) => {
+    const isDaily = getDailyKey(seed) !== null
     setCampaign(createCampaign({
       team: team.filter((pokemon): pokemon is Pokemon => pokemon !== null),
       formation,
       trainers,
       difficulty,
       mode: battleMode,
-    }, Math.random))
+      seed: isDaily ? seed : undefined,
+      cup: isDaily ? undefined : findCup(cupId),
+      withHappenings: true,
+    }, isDaily ? createSeededRng(`${seed}:campanha`) : Math.random))
+    setDraft(null)
+    if (isDaily) writeStored(DAILY_DRAFT_KEY, null)
     forgetSavedGame()
     setPlayerLineup([])
     setPhase('battle-strategy')
@@ -215,6 +346,10 @@ export function App() {
     } else if (playerLineup.length < slotsCount) {
       setPlayerLineup([...playerLineup, teamIndex])
     }
+  }
+
+  const decideHappening = (choice: 0 | 1) => {
+    if (campaign) setCampaign(chooseHappening(campaign, choice, trainers, Math.random))
   }
 
   const startMatch = () => {
@@ -241,13 +376,31 @@ export function App() {
     setSaveStatus(current => (current.campaign === finished ? { campaign: finished, status } : current))
   }
 
-  const openHistory = () => {
+  const openFromHere = (screen: 'history' | 'career') => {
     setHistoryOrigin(phase)
-    setPhase('history')
+    setPhase(screen)
+  }
+
+  const swapInCampaign = (rosterSlotId: string, slotIndex: number) => {
+    if (!campaign) return
+    const swap = swapPokemon(campaign, rosterSlotId, slotIndex)
+    if (swap.ok) setCampaign(swap.campaign)
+    else setNotice('Esta troca não está mais disponível.')
+  }
+
+  /** Lê de novo do navegador, para não apagar o que outra aba guardou. */
+  const recordProgress = (finished: Campaign) => {
+    const update = addCampaign(restoreCareer(readStored(CAREER_KEY)), finished)
+    writeStored(CAREER_KEY, update.career)
+    setCareer(update.career)
+    setCareerNews(update)
+
+    recordDaily(finished)
   }
 
   const showResults = (finished: Campaign) => {
     void storeRun(finished)
+    recordProgress(finished)
     forgetSavedGame()
     setPhase('results')
     if (finished.status === 'campeao') {
@@ -272,12 +425,14 @@ export function App() {
     showResults(finished)
   }
 
+  const savedSeed = savedCampaign?.campaign.seed ?? savedDraft?.draft.seed
   const savedGame = savedCampaign
     ? {
         title: 'Você tem uma campanha em andamento',
         description: `${savedCampaign.campaign.rounds[
           savedCampaign.phase === 'battle-running' ? savedCampaign.shownRound : savedCampaign.campaign.currentRound
-        ].name}, com o time já montado.`,
+        ].name}, com o time já montado.${
+          getDailyKey(savedCampaign.campaign.seed) ? ' É o Desafio do Dia: descartar vale como resultado.' : ''}`,
         resumeLabel: 'Continuar campanha',
       }
     : savedDraft && {
@@ -293,34 +448,56 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#EDE8D0] text-[#1A1A1A] flex flex-col font-sans select-none relative">
+    <div className="min-h-screen bg-[#EDE8D0] text-[#1A1A1A] flex flex-col font-sans select-none relative" onClickCapture={ignoreLeftoverClick}>
       {hoveredPassive && <PassiveTooltip passive={hoveredPassive} />}
 
       <GameHeader
         team={draft?.team ?? campaign?.team ?? []}
         difficulty={difficulty}
         battleMode={battleMode}
-        showTeamStatus={phase !== 'formation' && phase !== 'history'}
-        isLocked={phase === 'battle-strategy' || phase === 'battle-running'}
-        onDifficultyChange={setDifficulty}
-        onBattleModeChange={setBattleMode}
+        showTeamStatus={!isMenu}
+        isHome={phase === 'formation'}
+        onGoToMenu={goToMenu}
         onOpenRulebook={() => setShowRulebook(true)}
       />
 
       {showRulebook && <RulebookModal onClose={() => setShowRulebook(false)} />}
 
+      {notice && (
+        <p role="alert" className="fixed z-40 bottom-4 inset-x-4 mx-auto max-w-md bg-[#1A1A1A] text-white text-sm font-bold text-center rounded-xl px-4 py-3 shadow-lg">
+          {notice}
+        </p>
+      )}
+
       <main className="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
         {phase === 'formation' && (
           <FormationScreen
-            onSelectFormation={startNewRun}
+            onStart={formation => startNewRun(formation)}
+            difficulty={chosenDifficulty}
+            onDifficultyChange={setDifficulty}
+            battleMode={chosenMode}
+            onBattleModeChange={setBattleMode}
             savedGame={savedGame}
+            isDailySaved={savedSeed === today.seed}
             onResume={resumeGame}
-            onDiscard={forgetSavedGame}
-            onOpenHistory={openHistory}
+            onDiscard={abandonSavedGame}
+            onOpenHistory={() => openFromHere('history')}
+            daily={today}
+            dailyResult={dailyLog[today.key] ?? null}
+            dailyDays={countDailyDays(dailyLog)}
+            onStartDaily={startDaily}
+            goals={getNextGoals(career, chosenMode, chosenDifficulty)}
+            onOpenCareer={() => openFromHere('career')}
+            cup={findCup(cupId)}
+            onCupChange={cup => changeCup(cup?.id ?? null)}
           />
         )}
 
         {phase === 'history' && <HistoryScreen onBack={() => setPhase(historyOrigin)} />}
+
+        {phase === 'career' && (
+          <CareerScreen career={career} trainers={trainers} onBack={() => setPhase(historyOrigin)} />
+        )}
 
         {phase === 'draft' && draft && (
           <DraftScreen
@@ -354,9 +531,12 @@ export function App() {
           <BattleStrategyScreen
             campaign={campaign}
             playerLineup={playerLineup}
+            isRematch={career.rivals.includes(trainerKey(campaign.rounds[campaign.currentRound].opponent.trainerName))}
+            onSwap={swapInCampaign}
             onTogglePokemon={togglePlayerSelection}
             onStartMatch={startMatch}
             onSkipCampaign={skipToFinalResults}
+            onChooseHappening={decideHappening}
           />
         )}
 
@@ -374,8 +554,12 @@ export function App() {
           <ResultsScreen
             campaign={campaign}
             saveStatus={saveStatus.status}
-            onOpenHistory={openHistory}
-            onPlayAgain={() => setPhase('formation')}
+            careerNews={careerNews}
+            dailyText={dailyKey ? dailyLog[dailyKey]?.text ?? null : null}
+            isDailyRepeat={isDailyRepeat}
+            onOpenCareer={() => openFromHere('career')}
+            onOpenHistory={() => openFromHere('history')}
+            onPlayAgain={goToMenu}
             onExportLog={() => exportBattleLog(campaign)}
           />
         )}

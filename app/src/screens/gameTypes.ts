@@ -1,4 +1,4 @@
-export type GamePhase = 'formation' | 'draft' | 'battle-strategy' | 'battle-running' | 'results' | 'history'
+export type GamePhase = 'formation' | 'draft' | 'battle-strategy' | 'battle-running' | 'results' | 'history' | 'career'
 
 export interface HoveredPassive {
   name: string

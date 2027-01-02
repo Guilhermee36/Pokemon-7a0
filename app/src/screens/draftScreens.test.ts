@@ -34,6 +34,16 @@ test('o draft salvo volta igual e segue com os mesmos sorteios', () => {
   assert.deepEqual(rerollTrainer(restored!.draft, catalog), rerollTrainer(draft, catalog))
 })
 
+test('o draft salvo guarda a copa, e um draft antigo, sem ela, ainda abre', () => {
+  const draft = draftWithOnePick()
+  const restore = (cupId?: string | null) => (
+    restoreDraft(JSON.parse(JSON.stringify(toSavedDraft({ draft, difficulty: 'medio', battleMode: 'x1', cupId }))), catalog)
+  )
+  assert.equal(restore('kanto')?.cupId, 'kanto')
+  assert.equal(restore(null)?.cupId, null)
+  assert.ok(restore() && !('cupId' in restore()!))
+})
+
 test('o draft salvo é descartado quando não serve para o catálogo atual', () => {
   const draft = draftWithOnePick()
   const saved = toSavedDraft({ draft, difficulty: 'medio', battleMode: 'x1' })

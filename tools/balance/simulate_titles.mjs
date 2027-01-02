@@ -1,6 +1,7 @@
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
 import { FORMATIONS } from '../../app/src/types/game.ts'
 import { getOpponentPoolForRound, getTrainerKey } from '../../app/src/data/trainerRegistry.ts'
+import { getArena, getArenaPoints } from '../../app/src/engine/arena.ts'
 import { simulateDuel } from '../../app/src/engine/battle.ts'
 import { createCampaign, getAutoLineup, playRound } from '../../app/src/engine/campaign.ts'
 import { DIFFICULTY_CONFIG, SUPPORT_CONFIG } from '../../app/src/engine/config.ts'
@@ -91,11 +92,12 @@ function draftTeam(catalog, formation, runSeed, rng, onDraw) {
   return draft.isDraftComplete(state) ? state : null
 }
 
-/** Escalação de quem lê o elenco adversário: os 3 com maior chance média contra ele. */
-function readOpponent(campaign, { slotsCount, opponent }) {
+/** Escalação de quem lê o elenco adversário e a arena: os 3 com maior chance média. */
+function readOpponent(campaign, { slotsCount, opponent, arenaId }) {
   if (slotsCount === campaign.team.length) return getAutoLineup(campaign.team, slotsCount)
   const chances = campaign.team.map((pokemon, slot) => opponent.roster.reduce((sum, rival) => (
-    sum + simulateDuel(pokemon, rival, campaign.formation.slots[slot], rival.primaryRole).playerProb
+    sum + simulateDuel(pokemon, rival, campaign.formation.slots[slot], rival.primaryRole, 0, 0, 0, 0, 0, 0, undefined, 0,
+      getArenaPoints(pokemon, getArena(arenaId)) - getArenaPoints(rival, getArena(arenaId))).playerProb
   ), 0))
   return campaign.team.map((_, slot) => slot).sort((a, b) => chances[b] - chances[a]).slice(0, slotsCount)
 }

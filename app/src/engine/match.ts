@@ -1,6 +1,7 @@
 import type { BattleMode, Difficulty, Formation, Pokemon, SlotRole, TrainerMoment } from '../types/game.ts'
 import { calculateTypeRedundancyPenalty, simulateDuel, type DuelResult } from './battle.ts'
 import { DIFFICULTY_CONFIG } from './config.ts'
+import { getArenaPoints, type Arena } from './arena.ts'
 import type { Rng } from './rng.ts'
 import { getOpponentSlotRoles, getSupportBonus } from './support.ts'
 
@@ -13,6 +14,8 @@ export interface MatchInput {
   opponentLineup: readonly number[]
   mode: BattleMode
   difficulty: Difficulty
+  arena?: Arena | null
+  happeningBonus?: number
 }
 
 export interface DuelSeries {
@@ -45,7 +48,9 @@ function createFight(input: MatchInput, rng: Rng): Fight {
   return (player, opponent, playerWins, opponentWins) => simulateDuel(
     player.pokemon, opponent.pokemon, player.role, opponent.role,
     playerSupport, opponentSupport, playerWins, opponentWins,
-    playerPenalty, opponentPenalty, rng, playerBonus
+    playerPenalty, opponentPenalty, rng, playerBonus,
+    getArenaPoints(player.pokemon, input.arena ?? null) - getArenaPoints(opponent.pokemon, input.arena ?? null),
+    input.happeningBonus ?? 0
   )
 }
 

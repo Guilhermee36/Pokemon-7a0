@@ -32,6 +32,10 @@ export interface DuelBreakdown {
   difficultyBonus: number
   fatiguePenalty: number
   redundancyDiff: number
+  /** Vantagem da arena. Não existe nas campanhas salvas antes das arenas. */
+  arenaDiff?: number
+  /** Pontos de um acontecimento. Ausente nas partidas salvas antes de eles existirem. */
+  happeningBonus?: number
   totalMargin: number
   reasons: string[]
 }
@@ -59,7 +63,9 @@ export function simulateDuel(
   playerTypePenalty: number = 0,
   opponentTypePenalty: number = 0,
   rng: Rng = Math.random,
-  difficultyBonus: number = 0
+  difficultyBonus: number = 0,
+  arenaDiff: number = 0,
+  happeningBonus: number = 0
 ): DuelResult {
   const notes: string[] = []
   const reasons: string[] = []
@@ -134,7 +140,16 @@ export function simulateDuel(
     reasons.push(`Redundância de Tipos (3+ iguais): Penalidade=${redundancyDiff.toFixed(1)}`)
   }
 
-  const totalMargin = ratingDiff + statDiff + tacticalDiff + speedDiff + positionDiff + typeDiff + supportBonus + difficultyBonus - fatiguePenalty + redundancyDiff
+  // 9. Arena da partida
+  if (arenaDiff !== 0) {
+    reasons.push(`Arena: ${arenaDiff > 0 ? 'favorece o Jogador' : 'favorece o Oponente'} -> Margem: ${arenaDiff.toFixed(1)}`)
+  }
+
+  if (happeningBonus !== 0) {
+    reasons.push(`Acontecimento: ajuste para o Jogador -> Margem: ${happeningBonus.toFixed(1)}`)
+  }
+
+  const totalMargin = ratingDiff + statDiff + tacticalDiff + speedDiff + positionDiff + typeDiff + supportBonus + difficultyBonus - fatiguePenalty + redundancyDiff + arenaDiff + happeningBonus
 
   const prob = 1 / (1 + Math.exp(-totalMargin / DUEL_CONFIG.logisticScale))
   const playerProbPercent = Math.min(DUEL_CONFIG.maxChance, Math.max(DUEL_CONFIG.minChance, Math.round(prob * 100)))
@@ -162,6 +177,8 @@ export function simulateDuel(
       difficultyBonus,
       fatiguePenalty,
       redundancyDiff,
+      arenaDiff,
+      happeningBonus,
       totalMargin,
       reasons
     }

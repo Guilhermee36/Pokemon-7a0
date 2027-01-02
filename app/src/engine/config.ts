@@ -45,6 +45,11 @@ export const SUPPORT_CONFIG = {
   extraSupportShare: 0.25,
 }
 
+export const ARENA_CONFIG = {
+  /** Pontos que um tipo favorecido ganha, ou um prejudicado perde, na arena da partida. */
+  points: 5,
+} as const
+
 export const DRAFT_CONFIG = {
   trainerRerolls: 2,
   momentRerolls: 2,
@@ -61,6 +66,10 @@ export interface DifficultyConfig {
   fastBonus: number
   tankBonus: number
   supportBonus: number
+  /** Quanto o adversário leva em conta os pontos da arena ao escalar. */
+  arenaWeight: number
+  /** Variação ao acaso na nota de cada Pokémon, para o trio não ser previsível. */
+  surprise: number
 }
 
 /**
@@ -68,9 +77,9 @@ export interface DifficultyConfig {
  * Ao mudar pesos ou catálogo, meça de novo com `tools/balance/simulate_titles.mjs`.
  */
 export const DIFFICULTY_CONFIG: Record<Difficulty, DifficultyConfig> = {
-  facil: { playerBonus: 3, smartLineup: false, counterWeight: 0, fastBonus: 0, tankBonus: 0, supportBonus: 0 },
-  medio: { playerBonus: -1, smartLineup: true, counterWeight: 6, fastBonus: 0, tankBonus: 0, supportBonus: 0 },
-  dificil: { playerBonus: -6, smartLineup: true, counterWeight: 10, fastBonus: 6, tankBonus: 5, supportBonus: 4 },
+  facil: { playerBonus: 3, smartLineup: false, counterWeight: 0, fastBonus: 0, tankBonus: 0, supportBonus: 0, arenaWeight: 0, surprise: 0 },
+  medio: { playerBonus: -1, smartLineup: true, counterWeight: 6, fastBonus: 0, tankBonus: 0, supportBonus: 0, arenaWeight: 0.5, surprise: 6 },
+  dificil: { playerBonus: -6, smartLineup: true, counterWeight: 10, fastBonus: 6, tankBonus: 5, supportBonus: 4, arenaWeight: 2, surprise: 8 },
 }
 
 export const AI_CONFIG = {

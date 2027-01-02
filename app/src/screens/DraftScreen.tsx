@@ -69,6 +69,7 @@ export function DraftScreen({
             formation={formation}
             team={team}
             selectedPokemonToPlace={selectedPokemonToPlace}
+            onSlotClick={onSlotClick}
             {...trainerPanelProps}
           />
         )}
